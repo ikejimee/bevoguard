@@ -1,5 +1,5 @@
 # Name of the Project
-# Map My Meal 
+# BevoWatch
 
 
 ## Canvas / Slack group number 
@@ -14,48 +14,54 @@ Gautham Saravanan gs32497 gautham.saravanan
 
 
 ## The Proposed Project
-
+BevoWatch is a web application that helps UT Austin students to track and understand safety issues in their neighborhoods. By combining official city crime data, live traffic conditions, and real-time weather alerts, the app provides a comprehensive view of hazards that affect daily life. Residents can use BevoWatch to:
+- Stay informed about crime trends in their area.
+- View current traffic disruptions and hazards.
+- Get instant updates on weather alerts (like flooding or storms) that may affect student resident safety.
+This platform promotes civic engagement by making city data accessible, actionable, and transparent, helping students stay safe and advocate for improvements.
 
 ## Three data sources 
-- https://apiportal.211.org/ - 211 National Data Platform (we can use this to find information on programs, hotlines, services) [Organizations and Resources]
-- Trip Advisor API https://www.tripadvisor.com/developers - Used to get reviews and locations of places
-- Eventbrite API https://eventbrite.com - Used to scrape information on food and drink events
-- Place Reviews | Maps JavaScript API https://developers.google.com/maps/documentation/javascript/place-reviews - Used to get reviews and locations of places
+- Austin City Data (RESTful) – incident reports, traffic, public safety data https://data.austintexas.gov/ (Socrata API)
+- SpotCrime API - https://spotcrime.com/
+- Google Maps API (RESTful) – Traffic layer for geocoding + maps for reported issues https://developers.google.com/maps/documentation/javascript/trafficlayer
+- National weather service API www.weather.gov
+- Waze API - https://developers.google.com/waze
+FBI Crime Data API (RESTful) – nationwide crime statistics https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/docApi
 
-## Three Models
-- Cheapest groceries
-- Cheapest eateries/restaurants
-- Cheapest meal prep recipes
+## Model Pages
+- Crime
+- Alerts (weather, sidewalk hazards, transit issues)
+- Construction/Traffic
 
 ## Number of instances of each model
-- Organizations: 20
-- Resources: 50
-- Events: 50
+- 100 a week for crime
+- 50 alerts a week
+- 50 a day for traffic
 
 ## Five Attributes per Model
-- Organizations: location, capacity, services, online availability, type of organization
-- Resources: org name, services (includes medical services nearby, education, financial aid, legal assistance), eligibility, languages supported, location, topic
-- Events: name, location, start time, date, duration, type of event, in person/online, registration open
+Crime: The type of crime, Location, Date, Severity level, Active/Fixed
+Alerts: Type of alert, Severity/urgency level, Time period, Response type (shelter, evacuate), Status (active/resolved)
+Construction/Traffic: Road/Intersection/Location, Severity, Time stamp, Active/Resolved, Type
 
 ## Instances of each model must connect to instances of at least two other models
-**Organizations**
-- Connect to resources: any resources put out by the organization
-- Any events held by the organization
-**Resources**
-- Connect to organizations that are referenced by resources
-- Connect to events related to the resource article
-**Events**
-- Connect to resources event may be promoting
-- Connect to organization that is hosting event
+**Crime:**
+- Crimes causing traffic disruptions
+- Weather affects incidents such as car accidents
+**Alerts:**
+- There could be an alert for crime and you get more info from other crime instance pages
+- There could be an alert for traffic disruptions/accidents
+**Construction/Traffic:**
+- There could be an alert for traffic disruptions/accidents
+- Crimes causing traffic disruptions
 
 
 ## Describe two types of media for each model
-- **Organizations:** Link to organization, image of organization, text describing organization
-- **Resources:** link to resource, text, images
-- **Events:** link to event page, images of event, map for event location, countdown till event start
+**Crime:** Interactive maps, Text reports
+**Alerts:** Map, Text alerts
+**Construction/Traffic** Live traffic maps, Congestion visual (colour map)
 
 
 ## Describe three questions that your site will answer
-- What are the most affordable restaurants or eateries near me?
-- Where can I find the best deals on groceries in my area?
-- What are some budget-friendly meal prep recipes I can make at home?
+- What recent crimes have been reported in neighbourhood?
+- What current traffic hazards might affect my commute?
+- Are there any active alerts that pose risk to safety?

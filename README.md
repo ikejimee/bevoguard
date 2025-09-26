@@ -39,9 +39,24 @@ FBI Crime Data API (RESTful) – nationwide crime statistics https://cde.ucr.cji
 - 50 a day for traffic
 
 ## Five Attributes per Model
-Crime: The type of crime, Location, Date, Severity level, Active/Fixed
-Alerts: Type of alert, Severity/urgency level, Time period, Response type (shelter, evacuate), Status (active/resolved)
-Construction/Traffic: Road/Intersection/Location, Severity, Time stamp, Active/Resolved, Type
+**Crime:** 
+- The type of crime
+- Location
+- Date
+- Severity level
+- Active/Fixed
+**Alerts:** 
+- Type of alert
+- Severity/urgency level
+- Time period
+- Response type (shelter, evacuate)
+- Status (active/resolved)
+**Construction/Traffic:** 
+- Road/Intersection/Location
+- Severity
+- Time stamp
+- Active/Resolved
+- Type
 
 ## Instances of each model must connect to instances of at least two other models
 **Crime:**
@@ -56,9 +71,15 @@ Construction/Traffic: Road/Intersection/Location, Severity, Time stamp, Active/R
 
 
 ## Describe two types of media for each model
-**Crime:** Interactive maps, Text reports
-**Alerts:** Map, Text alerts
-**Construction/Traffic** Live traffic maps, Congestion visual (colour map)
+**Crime:** 
+- Interactive maps
+- Text reports
+**Alerts:** 
+- Map
+- Text alerts
+**Construction/Traffic** 
+- Live traffic maps
+- Congestion visual (colour map)
 
 
 ## Describe three questions that your site will answer

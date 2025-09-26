@@ -45,12 +45,14 @@ FBI Crime Data API (RESTful) – nationwide crime statistics https://cde.ucr.cji
 - Date
 - Severity level
 - Active/Fixed
+
 **Alerts:** 
 - Type of alert
 - Severity/urgency level
 - Time period
 - Response type (shelter, evacuate)
 - Status (active/resolved)
+
 **Construction/Traffic:** 
 - Road/Intersection/Location
 - Severity
@@ -62,9 +64,11 @@ FBI Crime Data API (RESTful) – nationwide crime statistics https://cde.ucr.cji
 **Crime:**
 - Crimes causing traffic disruptions
 - Weather affects incidents such as car accidents
+
 **Alerts:**
 - There could be an alert for crime and you get more info from other crime instance pages
 - There could be an alert for traffic disruptions/accidents
+
 **Construction/Traffic:**
 - There could be an alert for traffic disruptions/accidents
 - Crimes causing traffic disruptions
@@ -74,9 +78,11 @@ FBI Crime Data API (RESTful) – nationwide crime statistics https://cde.ucr.cji
 **Crime:** 
 - Interactive maps
 - Text reports
+
 **Alerts:** 
 - Map
 - Text alerts
+
 **Construction/Traffic** 
 - Live traffic maps
 - Congestion visual (colour map)

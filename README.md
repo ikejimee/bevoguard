@@ -7,10 +7,10 @@
 
 
 ## Member Names
-Daniel Nguyen dhn565 DanielNguyen5
-Bethany Aung bla2258 bethany.aung
-Seher Taneja st37674 seher.taneja
-Gautham Saravanan gs32497 gautham.saravanan
+- Daniel Nguyen / dhn565 / DanielNguyen5
+- Bethany Aung / bla2258 / bethany.aung
+- Seher Taneja / st37674 / seher.taneja
+- Gautham Saravanan / gs32497 / gautham.saravanan
 
 
 ## The Proposed Project

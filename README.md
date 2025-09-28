@@ -14,81 +14,84 @@ Gautham Saravanan gs32497 gautham.saravanan
 
 
 ## The Proposed Project
-BevoWatch is a web application that helps UT Austin students to track and understand safety issues in their neighborhoods. By combining official city crime data, live traffic conditions, and real-time weather alerts, the app provides a comprehensive view of hazards that affect daily life. Residents can use BevoWatch to:
-- Stay informed about crime trends in their area.
-- View current traffic disruptions and hazards.
-- Get instant updates on weather alerts (like flooding or storms) that may affect student resident safety.
-This platform promotes civic engagement by making city data accessible, actionable, and transparent, helping students stay safe and advocate for improvements.
+BevoWatch is a web application designed to help new Texas residents like students who are new to a city, or elderly populations track and understand safety issues in their neighbourhoods. These groups often face barriers to accessing reliable safety information, and BevoWatch provides a centralized, accessible platform to meet that need.
+By combining official city incident data, alerts, and curated safety resources, BevoWatch provides a comprehensive view of local safety conditions. Residents can use BevoWatch to:
+- Stay informed about incident events (crime reports, accidents, weather-related incidents) happening around them.
+- Access resources such as safety guides, checklists, and hotlines tailored to specific risks.
+- Explore locations (neighbourhoods, streets) with safety scores that reflect the frequency and type of incidents in that area.
+This platform promotes civic engagement by making city data accessible, actionable, and transparent, helping underserved groups feel safer and better prepared in unfamiliar environments.
 
 ## Three data sources 
 - Austin City Data (RESTful) – incident reports, traffic, public safety data https://data.austintexas.gov/ (Socrata API)
-- SpotCrime API - https://spotcrime.com/
-- Google Maps API (RESTful) – Traffic layer for geocoding + maps for reported issues https://developers.google.com/maps/documentation/javascript/trafficlayer
-- National weather service API www.weather.gov
-- Waze API - https://developers.google.com/waze
-FBI Crime Data API (RESTful) – nationwide crime statistics https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/docApi
+- SpotCrime API https://spotcrime.com/
+- Google Maps API (RESTful) – Traffic layer for geocoding + maps for reported issues
+https://developers.google.com/maps/documentation/javascript/trafficlayer
+- National Weather Service API – real-time weather alerts https://www.weather.gov
+- FEMA Preparedness Guides – curated safety resources https://www.ready.gov
 
 ## Model Pages
-- Crime
-- Alerts (weather, sidewalk hazards, transit issues)
-- Construction/Traffic
+- Location (Neighbourhood or street, with safety data calculated into a score.)
+- Events (weather, sidewalk hazards, transit issues)
+- Resources (guides, checklists or safety materials linked to certain events or incidents)
 
 ## Number of instances of each model
-- 100 a week for crime
-- 50 alerts a week
-- 50 a day for traffic
+- Location: ~500 instances
+- Events: ~100 instances a week
+- Resources: 50-70 instances
 
 ## Five Attributes per Model
-**Crime:** 
-- The type of crime
-- Location
-- Date
-- Severity level
-- Active/Fixed
+**Locations:** 
+- Name
+- Type (street, neighbourhood)
+- Latitude/Longitude
+- Safety score (calculated)
+- Common area risks
 
-**Alerts:** 
-- Type of alert
-- Severity/urgency level
-- Time period
-- Response type (shelter, evacuate)
+**Events:** 
+- Type of event (crime, weather, traffic incident)
+- Date and time of the event
+- Location (linked to the location model)
+- Severity level
 - Status (active/resolved)
 
-**Construction/Traffic:** 
-- Road/Intersection/Location
-- Severity
-- Time stamp
-- Active/Resolved
-- Type
+**Resources:** 
+- Title
+- Type (checklist, guide, etc.)
+- Source
+- Topics
+- Last updated
 
 ## Instances of each model must connect to instances of at least two other models
-**Crime:**
-- Crimes causing traffic disruptions
-- Weather affects incidents such as car accidents
+**Locations:**
+- Each event occurs at a certain location
+- Each location suggests resources based on the most common risks/incidents in that area
 
-**Alerts:**
-- There could be an alert for crime and you get more info from other crime instance pages
-- There could be an alert for traffic disruptions/accidents
+**Events:**
+- Each event links to relevant safety resources (e.g: flood event -> flood preparedness guide)
+- Each event occurs in a specific location.
 
-**Construction/Traffic:**
-- There could be an alert for traffic disruptions/accidents
-- Crimes causing traffic disruptions
+**Resources:**
+- Each location suggests resources based on the most common risks/incidents in that area
+- Each event links to relevant safety resources (e.g: flood event -> flood preparedness guide)
 
 
 ## Describe two types of media for each model
-**Crime:** 
+**Location:** 
 - Interactive maps
-- Text reports
+- Heat Zone maps
+- Tables/Charts/graphs of incidents
 
-**Alerts:** 
-- Map
-- Text alerts
+**Events:** 
+- Interactive maps
+- Text descriptions/reports
+- URLs to official warnings/alerts
 
-**Construction/Traffic** 
-- Live traffic maps
-- Congestion visual (colour map)
+**Resources:** 
+- Linked PDFs/articles
+- Images and videos
 
 
 ## Describe three questions that your site will answer
-- What recent crimes have been reported in neighbourhood?
-- What current traffic hazards might affect my commute?
-- Are there any active alerts that pose risk to safety?
+- How safe is this neighbourhood compared to others?
+-What incidents have recently occurred near me?
+- What resources can help me prepare for or respond to these risks?

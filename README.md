@@ -93,5 +93,5 @@ https://developers.google.com/maps/documentation/javascript/trafficlayer
 
 ## Describe three questions that your site will answer
 - How safe is this neighbourhood compared to others?
--What incidents have recently occurred near me?
+- What incidents have recently occurred near me?
 - What resources can help me prepare for or respond to these risks?

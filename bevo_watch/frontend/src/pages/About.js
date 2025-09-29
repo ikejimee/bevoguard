@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Card, Row, Col } from "react-bootstrap";
 
 const members = [
@@ -33,7 +33,26 @@ const members = [
 ];
 
 function About() {
-  const stats = { commits: 0, issues: 0, tests: 0 }; // placeholder, need to derive dynamically, idk how?
+  const [stats, setStats] = useState({ commits: 0, issues: 0, tests: 0 });
+
+  useEffect(() => {
+    async function fetchStats() {
+      try {
+        const response = await fetch("http://localhost:5050/gitlab/statistics");
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch stats");
+        }
+        
+        const data = await response.json();
+        setStats(data); // updates commits, issues, tests
+      } catch (error) {
+        console.error("Error fetching stats:", error);
+      }
+    }
+
+    fetchStats();
+  }, []);
 
   return (
     <div className="container mt-4">

@@ -40,7 +40,6 @@ function About() {
       try {
         const response = await fetch("http://localhost:5050/gitlab/statistics");
         const data = await response.json();
-        console.log("👉 Data from backend:", data);
         setStats(data);
       } catch (error) {
         console.error("Error fetching stats:", error);

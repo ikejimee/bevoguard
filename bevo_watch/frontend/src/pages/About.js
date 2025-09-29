@@ -33,19 +33,15 @@ const members = [
 ];
 
 function About() {
-  const [stats, setStats] = useState({ commits: 0, issues: 0, tests: 0 });
+  const [stats, setStats] = useState({});
 
   useEffect(() => {
     async function fetchStats() {
       try {
         const response = await fetch("http://localhost:5050/gitlab/statistics");
-
-        if (!response.ok) {
-          throw new Error("Failed to fetch stats");
-        }
-        
         const data = await response.json();
-        setStats(data); // updates commits, issues, tests
+        console.log("👉 Data from backend:", data);
+        setStats(data);
       } catch (error) {
         console.error("Error fetching stats:", error);
       }
@@ -136,9 +132,9 @@ function About() {
                 <Card.Title>{m.name}</Card.Title>
                 <Card.Text>{m.bio}</Card.Text>
                 <p>Responsibilities: {m.responsibilities}</p>
-                <p>Commits: {stats.commits}</p>
-                <p>Issues: {stats.issues}</p>
-                <p>Tests: {stats.tests}</p>
+                <p>Commits: {stats[m.name]?.commits ?? 0}</p>
+                <p>Issues: {stats[m.name]?.issues ?? 0}</p>
+                <p>Tests: {stats[m.name]?.tests ?? 0}</p>
               </Card.Body>
             </Card>
           </Col>

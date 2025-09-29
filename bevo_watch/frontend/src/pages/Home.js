@@ -1,15 +1,12 @@
-import React from 'react';
+import React from "react";
+import { Container } from "react-bootstrap";
 
 function Home() {
   return (
-    <div>
-      <div className="mt-4 text-center">
-        <h1>Welcome to BevoWatch</h1>
-        <p className="lead">
-          Track crime, traffic disruptions, and alerts around UT Austin. Stay safe, stay informed.
-        </p>
-      </div>
-    </div>
+    <Container className="mt-4">
+      <h1>Welcome to BevoWatch</h1>
+      <p>Your tool for tracking local safety, events, and resources.</p>
+    </Container>
   );
 }
 

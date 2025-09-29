@@ -1,36 +1,34 @@
-import React from "react";
 import { Table, Container } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import { crimeData } from "./CrimeInstance"; 
+import { eventsData } from "./EventDetail";
 
-function CrimePage() {
+function EventsList() {
   return (
     <Container className="mt-4">
-      <h2>Crime Reports</h2>
-      <p>Total Crime Reports: {crimeData.length}</p>
+      <h2>Events</h2>
       <Table striped bordered hover responsive>
         <thead>
           <tr>
             <th data-column="id">ID</th>
             <th data-column="type">Type</th>
+            <th data-column="dateTime">Date/Time</th>
             <th data-column="location">Location</th>
-            <th data-column="date">Date</th>
             <th data-column="severity">Severity</th>
             <th data-column="status">Status</th>
             <th>Details</th>
           </tr>
         </thead>
         <tbody>
-          {crimeData.map((c) => (
-            <tr key={c.id}>
-              <td>{c.id}</td>
-              <td>{c.type}</td>
-              <td>{c.location}</td>
-              <td>{c.date}</td>
-              <td>{c.severity}</td>
-              <td>{c.status}</td>
+          {eventsData.map((e) => (
+            <tr key={e.id}>
+              <td>{e.id}</td>
+              <td>{e.type}</td>
+              <td>{e.dateTime}</td>
+              <td>{e.location}</td>
+              <td>{e.severity}</td>
+              <td>{e.status}</td>
               <td>
-                <Link to={`/crime/${c.id}`}>View</Link>
+                <Link to={`/events/${e.id}`}>View</Link>
               </td>
             </tr>
           ))}
@@ -40,4 +38,4 @@ function CrimePage() {
   );
 }
 
-export default CrimePage;
+export default EventsList;

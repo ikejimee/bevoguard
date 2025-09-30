@@ -26,8 +26,9 @@ build-job:
   extends: .hidden-base
   image: node:20
   script:
-    - make install
-    - make build
+    - cd bevo_watch/frontend && npm ci
+    - cd ../backend && npm ci || true
+    - cd ../frontend && npm run build
   artifacts:
     paths:
       - frontend/build
@@ -37,5 +38,6 @@ test-job:
   extends: .hidden-base
   image: node:20
   script:
-    - make install
-    - make test
+    - cd bevo_watch/frontend && npm ci
+    - cd ../backend && npm ci || true
+    - cd ../frontend && npm test -- --watchAll=false

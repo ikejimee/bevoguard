@@ -24,7 +24,7 @@ check-repo:
 build-job:
   stage: build
   extends: .hidden-base
-  image: node:18
+  image: node:20
   script:
     - make install
     - make build

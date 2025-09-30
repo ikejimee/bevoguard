@@ -22,20 +22,20 @@ push:
 
 
 install:
-	cd frontend && npm install
-	cd backend && npm install || true
+	cd bevo_watch/frontend && npm install
+	cd bevo_watch/backend && npm install || true
 
 build:
-	cd frontend && npm run build
+	cd bevo_watch/frontend && npm run build
 
 test:
-	cd frontend && npm test -- --watchAll=false
+	cd bevo_watch/frontend && npm test -- --watchAll=false
 
 front:
-	cd frontend && npm start
+	cd bevo_watch/frontend && npm start
 
 back:
-	cd backend && node server.js
+	cd bevo_watch/backend && node server.js
 
 clean:
-	rm -rf frontend/node_modules frontend/build backend/node_modules
+	rm -rf bevo_watch/frontend/node_modules bevo_watch/frontend/build bevo_watch/backend/node_modules

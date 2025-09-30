@@ -6,7 +6,7 @@ const members = [
     name: "Daniel Nguyen",
     photo: "https://via.placeholder.com/150",
     bio: "Bio goes here",
-    responsibilities: "Frontend",
+    responsibilities: "Backend",
     gitlabUsername: "DanielNguyen5",
   },
   {

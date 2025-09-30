@@ -1,0 +1,40 @@
+stages:
+  - check
+  - build
+  - test
+
+.hidden-base:
+  before_script:
+    - date
+    - uname -p
+    - uname -s
+    - printenv | sort
+
+check-repo:
+  stage: check
+  extends: .hidden-base
+  image: alpine:3.20
+  before_script:
+    - apk add --no-cache git
+  script:
+    - git --version
+    - git status
+    - git branch
+
+build-job:
+  stage: build
+  extends: .hidden-base
+  image: node:18
+  script:
+    - make install
+    - make build
+  artifacts:
+    paths:
+      - frontend/build
+
+test-job:
+  stage: test
+  extends: .hidden-base
+  image: node:18
+  script:
+    - make test

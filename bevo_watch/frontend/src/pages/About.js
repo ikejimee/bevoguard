@@ -54,11 +54,13 @@ function About() {
     <div className="container mt-4">
       <h2>About BevoWatch</h2>
       <p>
-        BevoWatch is a web application designed to help new Texas residents like students
-        new to a city or elderly populations to track and understand safety issues in their neighborhoods.
-        By combining official city incident data, alerts, and curated safety resources, BevoWatch provides a
-        centralized, accessible platform. Users can stay informed about events, access safety guides, and
-        explore locations with safety scores to make informed decisions.
+        BevoWatch is a web application designed to help new Texas residents like
+        students new to a city or elderly populations to track and understand
+        safety issues in their neighborhoods. By combining official city
+        incident data, alerts, and curated safety resources, BevoWatch provides
+        a centralized, accessible platform. Users can stay informed about
+        events, access safety guides, and explore locations with safety scores
+        to make informed decisions.
       </p>
       <a
         href="https://gitlab.com/DanielNguyen5/cs373-fall-2025-55090_04"
@@ -78,16 +80,21 @@ function About() {
       <br />
       <br />
 
-      <h3>Tools Used</h3>
+      <h4>Tools Used</h4>
       <ul>
         <li>
-          <strong>React-Bootstrap:</strong> Optional styling library used for responsive components like <code>Card</code>, <code>Row</code>, and <code>Col</code>. Not strictly required, but makes layout and UI development faster.
+          <strong>React-Bootstrap:</strong> Optional styling library used for
+          responsive components like <code>Card</code>, <code>Row</code>, and{" "}
+          <code>Col</code>. Not strictly required, but makes layout and UI
+          development faster.
         </li>
         <li>
-          <strong>Node.js / Express:</strong> Backend server to fetch GitLab statistics and expose REST endpoints for the frontend.
+          <strong>Node.js / Express:</strong> Backend server to fetch GitLab
+          statistics and expose REST endpoints for the frontend.
         </li>
         <li>
-          <strong>Fetch API:</strong> Used in the backend and frontend to request data from GitLab and other APIs.
+          <strong>Fetch API:</strong> Used in the backend and frontend to
+          request data from GitLab and other APIs.
         </li>
         <li>
           <strong>Postman:</strong> Tool to test API endpoints independently.
@@ -96,30 +103,207 @@ function About() {
 
       <h4>Models & Attributes</h4>
       <ul>
-        <li><strong>Location:</strong> Name, Type (street/neighborhood), Latitude/Longitude, Safety score, Common area risks</li>
-        <li><strong>Event:</strong> Type of event, Date/Time, Location, Severity level, Status</li>
-        <li><strong>Resource:</strong> Title, Type, Source, Topics, Last updated</li>
+        <li>
+          <strong>Location:</strong> Name, Type (street/neighborhood),
+          Latitude/Longitude, Safety score, Common area risks
+        </li>
+        <li>
+          <strong>Event:</strong> Type of event, Date/Time, Location, Severity
+          level, Status
+        </li>
+        <li>
+          <strong>Resource:</strong> Title, Type, Source, Topics, Last updated
+        </li>
       </ul>
 
       <h4>Connections Between Models</h4>
       <ul>
         <li>Locations suggest resources based on common risks</li>
-        <li>Events occur at specific locations and link to relevant resources</li>
-        <li>Resources are linked to events and locations to guide preparedness</li>
+        <li>
+          Events occur at specific locations and link to relevant resources
+        </li>
+        <li>
+          Resources are linked to events and locations to guide preparedness
+        </li>
       </ul>
 
       <h4>Media Types per Model</h4>
       <ul>
-        <li>Location: Interactive maps, heat zone maps, charts/tables of incidents</li>
-        <li>Event: Interactive maps, text descriptions/reports, URLs to official alerts</li>
+        <li>
+          Location: Interactive maps, heat zone maps, charts/tables of incidents
+        </li>
+        <li>
+          Event: Interactive maps, text descriptions/reports, URLs to official
+          alerts
+        </li>
         <li>Resource: Linked PDFs/articles, images, videos</li>
+      </ul>
+
+      <h4>Data Sources</h4>
+      <ul>
+        <li>
+          Austin City Data
+          <ul>
+            <li>
+              <a
+                href="https://data.austintexas.gov/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://data.austintexas.gov/
+              </a>
+            </li>
+            <li>
+              Public dataset of incidents, traffic, and safety data in Austin.
+            </li>
+            <li>
+              Plan for Phase II:
+              <ul>
+                <li>
+                  Use the Socrata Open Data API (SoQL queries) to pull JSON data
+                  on incidents and traffic.
+                </li>
+                <li>
+                  Filter by date and location to limit results to recent,
+                  relevant events.
+                </li>
+                <li>
+                  Store in our database with attributes mapped to the{" "}
+                  <strong>Events</strong> and <strong>Locations</strong> models.
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+
+        <li>
+          SpotCrime API
+          <ul>
+            <li>
+              <a href="https://spotcrime.com/" target="_blank" rel="noopener noreferrer">
+                https://spotcrime.com/
+              </a>
+            </li>
+            <li>
+              Provides crime incident data such as thefts, assaults, and
+              vandalism.
+            </li>
+            <li>
+              Plan for Phase II:
+              <ul>
+                <li>
+                  Call the SpotCrime REST endpoint with bounding box (lat/long)
+                  parameters to get JSON crime data.
+                </li>
+                <li>
+                  Extract fields like type of crime, timestamp, and location
+                  coordinates.
+                </li>
+                <li>
+                  Normalize this data and merge with Austin City Data to avoid
+                  duplicates.
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+
+        <li>
+          Google Maps API
+          <ul>
+            <li>
+              <a
+                href="https://developers.google.com/maps/documentation/javascript/trafficlayer"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://developers.google.com/maps/documentation/javascript/trafficlayer
+              </a>
+            </li>
+            <li>
+              Used for displaying maps, traffic layers, and converting between
+              addresses and coordinates.
+            </li>
+            <li>
+              Plan for Phase II:
+              <ul>
+                <li>Use the Geocoding API to map addresses to coordinates.</li>
+                <li>
+                  Use the Traffic Layer and Maps JavaScript API to visualize
+                  event locations on an interactive map.
+                </li>
+                <li>
+                  Only store metadata (coordinates, traffic conditions), not
+                  full map tiles.
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+
+        <li>
+          National Weather Service API
+          <ul>
+            <li>
+              <a href="https://www.weather.gov" target="_blank" rel="noopener noreferrer">
+                https://www.weather.gov
+              </a>
+            </li>
+            <li>Provides real-time alerts for weather-related hazards.</li>
+            <li>
+              Plan for Phase II:
+              <ul>
+                <li>Query the Alerts endpoint for Texas regions.</li>
+                <li>
+                  Parse JSON alert data (hazard type, severity, start/end times,
+                  affected counties).
+                </li>
+                <li>
+                  Link weather events to locations and connect to relevant
+                  resources (e.g. hurricane preparedness).
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+
+        <li>
+          FEMA Preparedness Guides
+          <ul>
+            <li>
+              <a href="https://www.ready.gov" target="_blank" rel="noopener noreferrer">
+                https://www.ready.gov
+              </a>
+            </li>
+            <li>Curated safety and emergency preparedness resources.</li>
+            <li>
+              Plan for Phase II:
+              <ul>
+                <li>
+                  Curate content by scraping HTML and/or linking directly to
+                  FEMA’s published guides.
+                </li>
+                <li>
+                  Extract metadata (title, type, last updated) for the{" "}
+                  <strong>Resources</strong> model.
+                </li>
+                <li>
+                  Store URLs or PDFs instead of raw scraping to preserve
+                  accuracy and accessibility.
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
       </ul>
 
       <h4>Key Questions BevoWatch Answers</h4>
       <ul>
         <li>How safe is this neighborhood compared to others?</li>
         <li>What incidents have recently occurred near me?</li>
-        <li>What resources can help me prepare for or respond to these risks?</li>
+        <li>
+          What resources can help me prepare for or respond to these risks?
+        </li>
       </ul>
 
       <h3>Team Members</h3>
@@ -127,7 +311,7 @@ function About() {
         {members.map((m, i) => (
           <Col md={3} key={i} className="mb-4">
             <Card>
-            <Card.Img variant="top" src={m.photo} className="member-photo" />
+              <Card.Img variant="top" src={m.photo} className="member-photo" />
               <Card.Body>
                 <Card.Title>{m.name}</Card.Title>
                 <Card.Text>{m.bio}</Card.Text>

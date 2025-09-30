@@ -6,6 +6,7 @@ function ResourcesList() {
   return (
     <Container className="mt-4">
       <h2>Resources</h2>
+      <p>Total Resources: {resourcesData.length}</p>
       <Table striped bordered hover responsive>
         <thead>
           <tr>

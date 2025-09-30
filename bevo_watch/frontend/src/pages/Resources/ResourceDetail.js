@@ -14,7 +14,7 @@ export const resourcesData = [
     lastUpdated: "2024-08-01",
     media: {
       map: "https://www.google.com/maps",
-      image: "https://via.placeholder.com/300",
+      image: "/images/floodprep.jpg",
     },
   },
   {
@@ -29,7 +29,7 @@ export const resourcesData = [
     lastUpdated: "2023-12-15",
     media: {
       map: "https://www.google.com/maps",
-      image: "https://via.placeholder.com/300",
+      image: "/images/neighbourguide.jpg",
     },
   },
   {
@@ -44,7 +44,7 @@ export const resourcesData = [
     lastUpdated: "2025-08-29",
     media: {
       map: "https://www.google.com/maps",
-      image: "https://via.placeholder.com/300",
+      image: "/images/safetytips.jpg",
     },
   },
 ];

@@ -6,6 +6,7 @@ function EventsList() {
   return (
     <Container className="mt-4">
       <h2>Events</h2>
+      <p>Total Events: {eventsData.length}</p>
       <Table striped bordered hover responsive>
         <thead>
           <tr>

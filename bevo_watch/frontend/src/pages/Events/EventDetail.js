@@ -6,15 +6,15 @@ export const eventsData = [
     id: 1,
     type: "Traffic Accident",
     dateTime: "2025-09-20 / 14:30:00",
-    location: "5th St & University Ave",
+    location: "University Ave",
     eventId: 1,
     relatedLocations: [3],
     relatedResources: [2],
     severity: "High",
     status: "Resolved",
     media: {
-      map: "https://www.google.com/maps",
-      image: "https://via.placeholder.com/300",
+      map: "https://maps.app.goo.gl/wwvk4zW9uftLZj4b9",
+      image: "/images/carcrash.jpg",
     },
   },
   {
@@ -28,8 +28,8 @@ export const eventsData = [
     severity: "Severe",
     status: "Active",
     media: {
-      map: "https://www.google.com/maps",
-      image: "https://via.placeholder.com/300",
+      map: "https://maps.app.goo.gl/HprpZPEo2XkC7FBx5",
+      image: "/images/flood.jpg",
     },
   },
   {
@@ -43,8 +43,8 @@ export const eventsData = [
     severity: "Low",
     status: "Active",
     media: {
-      map: "https://www.google.com/maps",
-      image: "https://via.placeholder.com/300",
+      map: "https://maps.app.goo.gl/xzzP3GSpqt97majdA",
+      image: "/images/carcrash.jpg",
     },
   },
 ];

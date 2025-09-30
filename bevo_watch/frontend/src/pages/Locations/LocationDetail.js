@@ -14,8 +14,8 @@ export const locationsData = [
     safetyScore: 72,
     risks: ["Theft", "Noise complaints"],
     media: {
-      map: "https://www.google.com/maps",
-      image: "https://via.placeholder.com/300",
+      map: "https://maps.app.goo.gl/HH6BNrbXZGkRK2mBA",
+      image: "/images/westcampus.jpg",
     },
   },
   {
@@ -30,8 +30,8 @@ export const locationsData = [
     safetyScore: 55,
     risks: ["Traffic accidents", "Robberies"],
     media: {
-      map: "https://www.google.com/maps",
-      image: "https://via.placeholder.com/300",
+      map: "https://maps.app.goo.gl/MVKVh9SUNo1zWMHp8",
+      image: "/images/downtown.jpg",
     },
   },
   {
@@ -46,8 +46,8 @@ export const locationsData = [
     safetyScore: 75,
     risks: ["Theft", "Noise complaints"],
     media: {
-      map: "https://www.google.com/maps",
-      image: "https://via.placeholder.com/300",
+      map: "https://maps.app.goo.gl/fSLhQZEbG7GrE3q69",
+      image: "/images/eastaustin.jpg",
     },
   },
 ];

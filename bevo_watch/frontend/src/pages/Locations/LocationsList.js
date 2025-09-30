@@ -6,6 +6,7 @@ function LocationsList() {
   return (
     <Container className="mt-4">
       <h2>Locations</h2>
+      <p>Total Locations: {locationsData.length}</p>
       <Table striped bordered hover responsive>
         <thead>
           <tr>

@@ -12,8 +12,8 @@ const members = [
   {
     name: "Bethany Aung",
     photo: "https://via.placeholder.com/150",
-    bio: "Bio goes here",
-    responsibilities: "Frontend",
+    bio: "Sophomore Computer Science student",
+    responsibilities: "Backend (flask)",
     gitlabUsername: "bethany.aung",
   },
   {

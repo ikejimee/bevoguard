@@ -35,7 +35,7 @@ build-job:
 test-job:
   stage: test
   extends: .hidden-base
-  image: node:18
+  image: node:20
   script:
     - make install
     - make test

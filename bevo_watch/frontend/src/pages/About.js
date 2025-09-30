@@ -1,32 +1,33 @@
 import React, { useState, useEffect } from "react";
 import { Card, Row, Col } from "react-bootstrap";
+import "../styles/members.css";
 
 const members = [
   {
     name: "Daniel Nguyen",
-    photo: "https://via.placeholder.com/150",
-    bio: "Bio goes here",
-    responsibilities: "Backend",
-    gitlabUsername: "DanielNguyen5",
+    photo: "/images/daniel.jpg",
+    bio: "Sophomore Computer Science student",
+    responsibilities: "Backend and Frontend",
+    gitlabUsername: "danieln.guyen",
   },
   {
     name: "Bethany Aung",
-    photo: "https://via.placeholder.com/150",
+    photo: "/images/bethany.jpg",
     bio: "Sophomore Computer Science student",
-    responsibilities: "Backend (flask)",
+    responsibilities: "Backend",
     gitlabUsername: "bethany.aung",
   },
   {
     name: "Seher Taneja",
-    photo: "https://via.placeholder.com/150",
-    bio: "Bio goes here",
-    responsibilities: "Frontend",
+    photo: "/images/seher.png",
+    bio: "Junior Computer Science student",
+    responsibilities: "Backend",
     gitlabUsername: "seher.taneja",
   },
   {
     name: "Gautham Saravanan",
-    photo: "https://via.placeholder.com/150",
-    bio: "Bio goes here",
+    photo: "/images/gautham.png",
+    bio: "Junior Computer Science and Math student",
     responsibilities: "Frontend",
     gitlabUsername: "gautham.saravanan",
   },
@@ -126,7 +127,7 @@ function About() {
         {members.map((m, i) => (
           <Col md={3} key={i} className="mb-4">
             <Card>
-              <Card.Img variant="top" src={m.photo} />
+            <Card.Img variant="top" src={m.photo} className="member-photo" />
               <Card.Body>
                 <Card.Title>{m.name}</Card.Title>
                 <Card.Text>{m.bio}</Card.Text>

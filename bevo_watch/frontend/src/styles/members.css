@@ -1,0 +1,10 @@
+.member-photo {
+    width: 150px;
+    height: 350px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 5%; 
+    display: block;
+    margin: 0 auto;
+  }
+  

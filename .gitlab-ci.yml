@@ -37,4 +37,5 @@ test-job:
   extends: .hidden-base
   image: node:18
   script:
+    - make install
     - make test

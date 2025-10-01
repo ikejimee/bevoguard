@@ -5,13 +5,11 @@
 ## Canvas / Slack group number 
 55085_04
 
-
 ## Member Names
 - Daniel Nguyen / dhn565 / DanielNguyen5
 - Bethany Aung / bla2258 / bethany.aung
 - Seher Taneja / st37674 / seher.taneja
 - Gautham Saravanan / gs32497 / gautham.saravanan
-
 
 ## The Proposed Project
 BevoWatch is a web application designed to help new Texas residents like students who are new to a city, or elderly populations track and understand safety issues in their neighbourhoods. These groups often face barriers to accessing reliable safety information, and BevoWatch provides a centralized, accessible platform to meet that need.
@@ -119,8 +117,35 @@ This platform promotes civic engagement by making city data accessible, actionab
 - Linked PDFs/articles
 - Images and videos
 
-
 ## Describe three questions that your site will answer
 - How safe is this neighbourhood compared to others?
 - What incidents have recently occurred near me?
 - What resources can help me prepare for or respond to these risks?
+
+# Git SHA
+- Goes here
+
+# Project leaders (one per phase, pick and describe responsibilities)
+- Phase I: Gautham
+- Built the react app and created the structure of the application. Created all model pages and instance pages and added connections to different pages and filled with temporary data. Designed Home and About page to show the project information with UI components. Created navigation bar to access all model pages effectively.
+
+# Link to GitLab pipelines
+- Link goes here
+
+# Link to website
+- Link goes here
+
+# Estimated completion time for each member (hours: int)
+- Gautham: 3 hours
+- Daniel: 2.5 hours
+- Seher: 2 hours
+- Bethany: 2 hours
+
+# Actual completion time for each member (hours: int)
+- Gautham: 4 hours
+- Daniel: 3 hours
+- Seher: 3 hours
+- Bethany: 3 hours
+
+# Comments
+- We thought this phase of the project would not take that long, but we underestimated it and took a while to finish right before the deadline. Instructions were clear and helped us divide up the responsibilities.

@@ -130,7 +130,7 @@ This platform promotes civic engagement by making city data accessible, actionab
 - Built the react app and created the structure of the application. Created all model pages and instance pages and added connections to different pages and filled with temporary data. Designed Home and About page to show the project information with UI components. Created navigation bar to access all model pages effectively.
 
 # Link to GitLab pipelines
-- Link goes here
+- https://gitlab.com/danieln.guyen/cs373-fall-2025-55090_04/-/pipelines
 
 # Link to website
 - Link goes here

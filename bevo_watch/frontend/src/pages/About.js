@@ -52,12 +52,12 @@ function About() {
 
   return (
     <div className="container mt-4">
-      <h2>About BevoWatch</h2>
+      <h2>About BevoGuard</h2>
       <p>
-        BevoWatch is a web application designed to help new Texas residents like
+      BevoGuard is a web application designed to help new Texas residents like
         students new to a city or elderly populations to track and understand
         safety issues in their neighborhoods. By combining official city
-        incident data, alerts, and curated safety resources, BevoWatch provides
+        incident data, alerts, and curated safety resources, BevoGuard provides
         a centralized, accessible platform. Users can stay informed about
         events, access safety guides, and explore locations with safety scores
         to make informed decisions.
@@ -84,8 +84,7 @@ function About() {
       <ul>
         <li>
           <strong>React-Bootstrap:</strong> Optional styling library used for
-          responsive components like <code>Card</code>, <code>Row</code>, and{" "}
-          <code>Col</code>. Not strictly required, but makes layout and UI
+          responsive components like Card, Row, and Col. Not strictly required, but makes layout and UI
           development faster.
         </li>
         <li>
@@ -297,7 +296,7 @@ function About() {
         </li>
       </ul>
 
-      <h4>Key Questions BevoWatch Answers</h4>
+      <h4>Key Questions BevoGuard Answers</h4>
       <ul>
         <li>How safe is this neighborhood compared to others?</li>
         <li>What incidents have recently occurred near me?</li>

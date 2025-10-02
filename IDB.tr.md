@@ -1,7 +1,7 @@
 # Technical Report
 
 # Purpose/Motivation
-TexasWatch is a web application designed to help new Texas residents, such as students new to a city, or elderly populations, track and understand safety issues in their neighbourhoods. These groups often face barriers to accessing reliable safety information, and TexasWatch provides a centralised, accessible platform to meet that need.
+TexasWatch is a web application designed to help new Texas residents, such as students new to a city, or elderly populations, track and understand safety issues in their neighbourhoods. These groups often face barriers to accessing reliable safety information, and TexasWatch provides a centralized, accessible platform to meet that need.
 By combining official city incident data, alerts, and curated safety resources, TexasWatch provides a comprehensive view of local safety conditions. 
 Residents can use TexasWatch to:
 Stay informed about incident events (crime reports, accidents, weather-related incidents) around them.

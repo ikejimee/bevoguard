@@ -22,7 +22,8 @@ Response: Hello. Thanks for the recommendation. This is a useful idea that will 
 4. Hey! As a non-Texas resident who doesn't know much about the area, I'd love to see an interactive dashboard that highlights recent incidents and safety trends in my neighborhood, and it should preferably be filterable based on the type of crime, so that I can make informed security decisions and stay vigilant in protecting myself and my roommates.
 Response: Hi. The interactive dashboard sounds like a great idea. We do not have a current backend, so we will be implementing this feature in phase 2/3. We estimate it will take around 6 hours.
 
-5. 
+5. I’m just in Austin for the weekend and want to check out different parts of the city, so having a safety score for each neighborhood would help me figure out which areas feel safer to explore and which ones I should be a little more cautious in.
+Response: Hello, thanks for your request. It is nice to see that our planned safety score feature can accommodate both residents and visitors to Austin. We're already planning to implement this feature and expect it to be completed sometime during phase 2 or phase 3. Expected time: ~2 hours.
 
 
 # API documentation 

@@ -34,15 +34,40 @@ app.get("/gitlab/statistics", (request, response) => {
 fetch(`https://gitlab.com/api/v4/projects/${PROJECT_ID}/repository/commits?per_page=100`)
     .then((commitResponse) => commitResponse.json())
     .then((commitsData) => {
-….
+            ...
       }
+    )
+})
+
+Chatgpt response:
+app.get("/gitlab/statistics", async (request, response) => {
+  try {
+    const headers = {
+      "Accept": "application/json",
+      "Authorization": `Bearer ${process.env.GITLAB_TOKEN}`, // <-- Make sure .env has GITLAB_TOKEN=your_token
+    };
+
+    const commitResponse = await fetch(
+      `https://gitlab.com/api/v4/projects/${PROJECT_ID}/repository/commits?per_page=100`,
+      { headers }
+    );
+    const commitsData = await commitResponse.json();
+    ...
+  }})
+
+
 
 # After the AI guidance I wrote this:
-(DANIEL)
+app.get("/gitlab/statistics", async (request, response) => { 
+try { 
+const commitResponse = await fetch(`https://gitlab.com/api/v4/projects/${PROJECT_ID}/repository/commits?per_page=100`); 
+const commitsData = await commitResponse.json();
+...
+}})
 ____
 
 # What we learned by making this change _______.
-(DANIEL)
+I learnt that using an async/wait is normally better than using fetch because it makes the code easier to read and write by following an ordered structure instead of using nested callbacks. It is also better in some cases since it pauses execution until the fetch call finishes similar to lazy evaluation which makes sure the data is fully retrieved before moving to the next step which also makes error handling easier
 
 # Integrity Statement:
 We confirm that the AI was used only as a helper (explainer, debugger, reviewer) and not as a code generator. All code submitted is our own work.

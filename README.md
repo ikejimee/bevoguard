@@ -1,5 +1,5 @@
 # Name of the Project
-# BevoWatch
+# BevoGuard
 
 
 ## Canvas / Slack group number 
@@ -12,8 +12,8 @@
 - Gautham Saravanan / gs32497 / gautham.saravanan
 
 ## The Proposed Project
-BevoWatch is a web application designed to help new Texas residents like students who are new to a city, or elderly populations track and understand safety issues in their neighbourhoods. These groups often face barriers to accessing reliable safety information, and BevoWatch provides a centralized, accessible platform to meet that need.
-By combining official city incident data, alerts, and curated safety resources, BevoWatch provides a comprehensive view of local safety conditions. Residents can use BevoWatch to:
+BevoGuard is a web application designed to help new Texas residents like students who are new to a city, or elderly populations track and understand safety issues in their neighbourhoods. These groups often face barriers to accessing reliable safety information, and BevoGuard provides a centralized, accessible platform to meet that need.
+By combining official city incident data, alerts, and curated safety resources, BevoGuard provides a comprehensive view of local safety conditions. Residents can use BevoGuard to:
 - Stay informed about incident events (crime reports, accidents, weather-related incidents) happening around them.
 - Access resources such as safety guides, checklists, and hotlines tailored to specific risks.
 - Explore locations (neighbourhoods, streets) with safety scores that reflect the frequency and type of incidents in that area.
@@ -126,7 +126,7 @@ This platform promotes civic engagement by making city data accessible, actionab
 - https://gitlab.com/danieln.guyen/cs373-fall-2025-55090_04/-/pipelines
 
 # Link to website
-- Link goes here
+- https://bevoguard.me/
 
 # Estimated completion time for each member (hours: int)
 - Gautham: 3 hours

@@ -116,7 +116,7 @@ This platform promotes civic engagement by making city data accessible, actionab
 - What resources can help me prepare for or respond to these risks?
 
 # Git SHA
-- Goes here
+- 86051ef663e85f7ded04b4d24923c5d318f95bc2
 
 # Project leaders (one per phase, pick and describe responsibilities)
 - Phase I: Gautham

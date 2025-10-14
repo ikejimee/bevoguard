@@ -7,19 +7,21 @@ const app = express();
 const PORT = process.env.PORT || 5050;
 app.use(cors());
 
-const PROJECT_ID = "74742654";
+const PROJECT_ID = process.env.PROJECT_ID || "74742654";
 
 const members = {
-  "Daniel Nguyen": { username: "Daniel Nguyen", commits: 0, issues: 0, tests: 0 },
-  "Bethany Aung": { username: "Bethany Aung", commits: 0, issues: 0, tests: 0 },
-  "Seher Taneja": { username: "Seher Taneja", commits: 0, issues: 0, tests: 0 },
-  "Gautham Saravanan": { username: "Gautham", commits: 0, issues: 0, tests: 0 },
+  "Daniel Nguyen": { username: "danieln.guyen", gitlabAuthor: "Daniel Nguyen", commits: 0, issues: 0, tests: 0 },
+  "Bethany Aung": { username: "bethany.aung", gitlabAuthor: "Bethany", commits: 0, issues: 0, tests: 0 },
+  "Seher Taneja": { username: "seher.taneja", gitlabAuthor: "Seher Taneja", commits: 0, issues: 0, tests: 0 },
+  "Gautham Saravanan": { username: "gautham.saravanan", gitlabAuthor: "Gautham", commits: 0, issues: 0, tests: 0 },
 };
 
 app.get("/gitlab/statistics", async (request, response) => {
   try {
+    const headers = { Accept: "application/json", "PRIVATE-TOKEN": process.env.GITLAB_TOKEN,};
+
     // Fetch commits
-    const commitResponse = await fetch(`https://gitlab.com/api/v4/projects/${PROJECT_ID}/repository/commits?per_page=100`);
+    const commitResponse = await fetch(`https://gitlab.com/api/v4/projects/${PROJECT_ID}/repository/commits?per_page=100`, { headers });
     const commitsData = await commitResponse.json();
 
     // Reset counts
@@ -29,34 +31,37 @@ app.get("/gitlab/statistics", async (request, response) => {
 
     // Count commits by author_name
     for (const commit of commitsData) {
+      const authorName = commit.author_name?.toLowerCase() || "";
       for (const name in members) {
-        if (commit.author_name.includes(members[name].username)) {
+        if (authorName === members[name].gitlabAuthor.toLowerCase()) {
           members[name].commits++;
         }
       }
     }
 
     // Fetch issues
-    const issueResponse = await fetch(`https://gitlab.com/api/v4/projects/${PROJECT_ID}/issues?per_page=100`);
+    const issueResponse = await fetch(`https://gitlab.com/api/v4/projects/${PROJECT_ID}/issues?per_page=100`, { headers });
     const issuesData = await issueResponse.json();
 
     // Reset counts
     for (const name in members) {
-        members[name].issues = 0;
-      }
-  
-    // Count issues by author_name
-    for (const issue of issuesData) {
-    for (const name in members) {
-        if (issue.author_name.includes(members[name].username)) {
-        members[name].issues++;
-        }
+      members[name].issues = 0;
     }
+
+    // Count issues by username
+    for (const issue of issuesData) {
+      const issueAuthor = issue.author?.username?.toLowerCase() || "";
+      for (const name in members) {
+        if (issueAuthor === members[name].username.toLowerCase()) {
+          members[name].issues++;
+        }
+      }
     }
 
     response.json(members);
+    
   } catch (error) {
-    response.status(500).json({ error: "Failed to fetch GitLab stats" });
+    response.status(500).json({ error: error.message || "Failed to fetch GitLab stats" });
   }
 });
 

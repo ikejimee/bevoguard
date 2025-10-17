@@ -14,4 +14,4 @@ COPY . .
 EXPOSE 5000
 
 # Run using Gunicorn
-CMD ["gunicorn", "-w", "2", "-b", "0.0.0.0:5000", "wsgi:app"]
+CMD ["gunicorn", "-w", "2", "-b", "0.0.0.0:5000", "wsgi:application"]

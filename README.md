@@ -117,59 +117,59 @@ This platform promotes civic engagement by making city data accessible, actionab
 
 # Phase 1 
 
-## Git SHA
+### Git SHA
 - 86051ef663e85f7ded04b4d24923c5d318f95bc2
 
-## Project leader (one per phase, pick and describe responsibilities)
+### Project leader (one per phase, pick and describe responsibilities)
 - Gautham
 - Built the react app and created the structure of the application. Created all model pages and instance pages and added connections to different pages and filled with temporary data. Designed Home and About page to show the project information with UI components. Created navigation bar to access all model pages effectively.
 
-## Link to GitLab pipelines
+### Link to GitLab pipelines
 - https://gitlab.com/danieln.guyen/cs373-fall-2025-55090_04/-/pipelines
 
-## Link to website
+### Link to website
 - https://bevoguard.me/
 
-## Estimated completion time for each member (hours: int)
+### Estimated completion time for each member (hours: int)
 - Gautham: 3 hours
 - Daniel: 2.5 hours
 - Seher: 2 hours
 - Bethany: 2 hours
 
-## Actual completion time for each member (hours: int)
+### Actual completion time for each member (hours: int)
 - Gautham: 4 hours
 - Daniel: 3 hours
 - Seher: 3 hours
 - Bethany: 3 hours
 
-## Comments
+### Comments
 - We thought this phase of the project would not take that long, but we underestimated it and took a while to finish right before the deadline. Instructions were clear and helped us divide up the responsibilities.
 
 # Phase 2
 
-## Git SHA
+### Git SHA
 - 
 
-## Project leaders (one per phase, pick and describe responsibilities)
+### Project leaders (one per phase, pick and describe responsibilities)
 - 
 
-## Link to GitLab pipelines
+### Link to GitLab pipelines
 - https://gitlab.com/danieln.guyen/cs373-fall-2025-55090_04/-/pipelines
 
-## Link to website
+### Link to website
 - https://bevoguard.me/
 
-## Estimated completion time for each member (hours: int)
+### Estimated completion time for each member (hours: int)
 - Gautham: 10 hours
 - Daniel: 10 hours
 - Seher: 10 hours
 - Bethany: 10 hours
 
-## Actual completion time for each member (hours: int)
+### Actual completion time for each member (hours: int)
 - Gautham: 
 - Daniel: 
 - Seher: 
 - Bethany: 
 
-## Comments
+### Comments
 - 

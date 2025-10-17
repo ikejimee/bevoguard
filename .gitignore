@@ -22,6 +22,7 @@ frontend/.env
 
 # Python Flask Backend
 venv/
+*.zip
 
 # Logs
 npm-debug.log*

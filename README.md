@@ -16,7 +16,7 @@ BevoGuard is a web application designed to help new Texas residents like student
 By combining official city incident data, alerts, and curated safety resources, BevoGuard provides a comprehensive view of local safety conditions. Residents can use BevoGuard to:
 - Stay informed about incident events (crime reports, accidents, weather-related incidents) happening around them.
 - Access resources such as safety guides, checklists, and hotlines tailored to specific risks.
-- Explore locations (neighbourhoods, streets) with safety scores that reflect the frequency and type of incidents in that area.
+- Explore locations (neighbourhoods, streets) with safety scores that reflect the frequency and type of crime incidents in that area.
 This platform promotes civic engagement by making city data accessible, actionable, and transparent, helping underserved groups feel safer and better prepared in unfamiliar environments.
 
 ## Data sources 
@@ -64,7 +64,7 @@ This platform promotes civic engagement by making city data accessible, actionab
 - Name
 - Type (street, neighbourhood)
 - Latitude/Longitude
-- Safety score (calculated)
+- Safety score (calculated based on crime-related incidents)
 - Common area risks
 
 **Events:** 

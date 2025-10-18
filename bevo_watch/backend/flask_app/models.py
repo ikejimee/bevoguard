@@ -1,10 +1,15 @@
-# Temporary placeholders
+from flask_sqlalchemy import SQLAlchemy
 
-class Location:
+db = SQLAlchemy()
+
+# Placeholders for deployment
+
+
+class Location(db.Model):
     pass
 
-class Event:
+class Event(db.Model):
     pass
 
-class Resource:
+class Resource(db.Model):
     pass

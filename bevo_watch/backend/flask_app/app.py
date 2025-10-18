@@ -1,16 +1,21 @@
 import os
-from flask import Flask
+from flask import Flask, jsonify, request
 from flask_cors import CORS
-from sqlalchemy import create_engine
-from models import Location, Event, Resource
+from dotenv import load_dotenv
+from models import db, Location, Event, Resource
 
-#from models import
+load_dotenv()
 
 api = Flask(__name__)
 CORS(api)
 
-#DATABASE_URL = "postgresql://"
-#engine = create_engine(DATABASE_URL)
+# load the DB URL from environment
+api.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL", "sqlite:///local.db")
+api.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+# bind db to the API
+db.init_app(api)
+
 
 @api.get("/api/health")
 def health():
@@ -18,45 +23,47 @@ def health():
 
     
     
-# #-------HELPERS--------    
-# # Pagination   
+#-------HELPERS--------    
+# Pagination   
 
-# #------LOCATION--------
+#------LOCATION--------
 
-# @api.route('/location', methods=["GET"]) # fix
-# def get_location():
-#     pass
+@api.route('/locations', methods=["GET"]) # fix
+def get_locations():
+    pass
 
-# @api.route('/location/<int: location_id>', methods=["GET"]) # fix
-# def get_location_by_id(location_id):
-#     pass
-
-
-
-# #---------EVENT--------
-
-# @api.route('/event', methods=["GET"]) # fix
-# def get_event():
-#     pass
+@api.route('/locations/<string:location_id>', methods=["GET"]) # fix
+def get_location_by_id(location_id):
+    pass
 
 
-# @api.route('/event/<int: event_id>', methods=["GET"]) # fix
-# def get_event_by_id(event_id):
-#     pass
+
+#---------EVENT--------
+
+@api.route('/events', methods=["GET"]) # fix
+def get_events():
+    pass
 
 
-# #------RESOURCE--------
+@api.route('/events/<string:event_id>', methods=["GET"]) # fix
+def get_event_by_id(event_id):
+    pass
 
-# @api.route('/resource=', methods=["GET"]) # fix
-# def get_resource():
-#     pass
 
-# @api.route('/resource/<int: resource_id>', methods=["GET"]) # fix
-# def get_resource_by_id(resource_id):
-#     pass
+#------RESOURCE--------
+
+@api.route('/resources', methods=["GET"]) # fix
+def get_resources():
+    pass
+
+@api.route('/resources/<string:resource_id>', methods=["GET"]) # fix
+def get_resource_by_id(resource_id):
+    pass
 
 
 
 
 if __name__ == "__main__":
+    with api.app_context(): # local only!!
+        db.create_all()
     api.run(port=5000, debug=True)

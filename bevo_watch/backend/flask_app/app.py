@@ -25,12 +25,32 @@ def health():
     
 #-------HELPERS--------    
 # Pagination   
+def get_pagination_params():
+    """
+    Extract page and per_page from request args
+    Applies default values 
+    """
+    pass
+
+def apply_pagination(query, page, per_page):
+    """
+    Uses offset and limit to apply pagination to a query and return its results"""
+    pass
+
+def get_pagination_info(page, per_page, total_items):
+    """
+    Builds pagination JSON info for page info like total pages, current page, per page, page, has_next, has_prev 
+    """
+    pass
+
+# Sorting/filtering helper methods
 
 #------LOCATION--------
 
 @api.route('/locations', methods=["GET"]) # fix
 def get_locations():
-    pass
+    query = Location.query()
+    
 
 @api.route('/locations/<string:location_id>', methods=["GET"]) # fix
 def get_location_by_id(location_id):

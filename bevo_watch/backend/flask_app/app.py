@@ -3,6 +3,7 @@ from flask import Flask, jsonify, request
 from flask_cors import CORS
 from dotenv import load_dotenv
 from models import db, Location, Event, Resource
+from sqlalchemy.orm import Query
 
 load_dotenv()
 
@@ -25,31 +26,73 @@ def health():
     
 #-------HELPERS--------    
 # Pagination   
-def get_pagination_params():
+def get_pagination_params() -> tuple[int, int]:
     """
     Extract page and per_page from request args
     Applies default values 
     """
-    pass
+    # reads page and per page from request args with defaults
+    page = request.args.get("page", "1") # if the parameter is missing, default to 1
+    per_page = request.args.get("per_page", "10") # if the parameter is missing, default to 10
+    
+    # if the paramters are not integers or less than 1, give default values
+    try: 
+        page = int(page)
+    except ValueError:
+        page = 1
+        
+    try:
+        per_page = int(per_page)
+    except ValueError:
+        per_page = 10
+    
+    if page < 1:
+        page = 1
+    if per_page < 1:
+        per_page = 10
 
-def apply_pagination(query, page, per_page):
+    return page, per_page
+    
+def apply_pagination(query: Query, page: int, per_page: int) -> list:
     """
-    Uses offset and limit to apply pagination to a query and return its results"""
-    pass
+    Uses offset and limit to apply pagination to a query and return its results
+    """
+    # calculate offset (pages to skip based on page and per_page)
+    offset = (page - 1) * per_page
 
-def get_pagination_info(page, per_page, total_items):
+    return query.offset(offset).limit(per_page).all()
+
+def get_pagination_info(page: int, per_page: int, total_items: int) -> dict:
     """
     Builds pagination JSON info for page info like total pages, current page, per page, page, has_next, has_prev 
     """
-    pass
+    total_pages = (total_items + per_page - 1) // per_page  # ceiling division
+    
+    # safety check
+    if total_pages < 1:
+        total_pages = 1
+        
+    has_prev = page > 1
+    has_next = page < total_pages
+    
+    return {
+        "total_items": total_items,
+        "total_pages": total_pages,
+        "page": page,
+        "per_page": per_page,
+        "has_prev": has_prev,
+        "has_next": has_next
+    }
+    
 
-# Sorting/filtering helper methods
+# Sorting/filtering helper methods (phase III)
 
 #------LOCATION--------
 
 @api.route('/locations', methods=["GET"]) # fix
 def get_locations():
-    query = Location.query()
+    query = Location.query
+    page, per_page = get_pagination_params()
     
 
 @api.route('/locations/<string:location_id>', methods=["GET"]) # fix

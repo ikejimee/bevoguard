@@ -1,6 +1,7 @@
 import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
+import fetch from "node-fetch";
 
 dotenv.config();
 const app = express();
@@ -59,7 +60,7 @@ app.get("/gitlab/statistics", async (request, response) => {
     }
 
     response.json(members);
-    
+
   } catch (error) {
     response.status(500).json({ error: error.message || "Failed to fetch GitLab stats" });
   }
@@ -67,4 +68,36 @@ app.get("/gitlab/statistics", async (request, response) => {
 
 app.listen(PORT, () => {
   console.log(`Backend running on http://localhost:${PORT}`);
+});
+
+app.get("/austin/incidents", async (req, res) => {
+  try {
+    const limit = req.query.limit || 20;
+    const offense = req.query.offense || "";
+    const whereClause = offense ? `&$where=crime_type like '%25${offense}%25'` : "";
+
+    const url = `https://data.austintexas.gov/resource/fdj4-gpfu.json?$limit=${limit}${whereClause}&$order=occ_date_time DESC`;
+    console.log("Fetching:", url);
+
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`Austin API error ${response.status}`);
+
+    const data = await response.json();
+    console.log("Sample record:", data[0]);
+
+    const cleanedData = data.map((d) => ({
+      id: d.incident_report_number,
+      type: d.crime_type || "Unknown",
+      category: d.category_description || "Uncategorized",
+      date: d.occ_date_time || d.rep_date_time || "N/A",
+      district: d.council_district || "N/A",
+      status: d.clearance_status || "Unknown",
+      locationType: d.location_type || "N/A",
+    }));
+
+    res.json(cleanedData);
+  } catch (error) {
+    console.error("Error fetching Austin data:", error.message);
+    res.status(500).json({ error: "Failed to fetch Austin safety incidents" });
+  }
 });

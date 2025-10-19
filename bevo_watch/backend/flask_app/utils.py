@@ -1,45 +1,42 @@
 import re
+import os
+import json
 
-CRIME_SEVERITY = { 
-                  # 5 - Severe 
-                  "homicide": 5, "murder": 5, "manslaughter": 5, "sexual assault": 5, 
-                  "rape": 5, "kidnapping": 5, "arson": 5, "aggravated assault": 5, 
-                  "armed robbery": 5, 
-                  # 4 - High 
-                  "assault": 4, "domestic violence": 4, "carjacking": 4, "burglary": 4,
-                  "robbery": 4, "shooting": 4, "stabbing": 4, "hate crime": 4, 
-                  # 3 - Moderate
-                  "theft": 3, "motor vehicle theft": 3, "fraud": 3, "drug trafficking": 3,
-                  "weapon violation": 3, "trespassing": 3, "vandalism": 3, 
-                  # 2 - Low 
-                  "disorderly conduct": 2, "shoplifting": 2, "petty theft": 2, 
-                  "public intoxication": 2, "minor drug possession": 2, "noise complaint": 2, 
-                  # 1 - Very Low 
-                  "loitering": 1, "traffic violation": 1, "curfew violation": 1, "littering": 1, 
-                  "parking violation": 1 
-                  }
-
-
-def _normalize():
+def _normalize(label: str):
     """
     Normalise crime labels through lowercase, stripping spacing, consistent punctuation, etc.
     """
-    pass
+    label = label.replace("-", " ").replace("/", " ")
+    return re.sub(r'[^a-z\s]', '', label.lower().strip())
 
-MATCHING_CRIME_SCORES: list[tuple[re.Pattern, int]] = [] # regex matching and assigning a score 
+with open(os.path.join(os.path.dirname(__file__), "all_crime_types.json"), "r") as f:
+    CRIME_SEVERITY_DATA = json.load(f)
+
+MATCHING_CRIME_SCORES = [(re.compile(_normalize(entry["crime_type"]).replace(" ", ".*"), re.IGNORECASE), entry["severity"]) for entry in CRIME_SEVERITY_DATA]
+
+# MATCHING_CRIME_SCORES: list[tuple[re.Pattern, int]] = [] # regex matching and assigning a score 
 
 def calc_crime_severity(crime_label: str) -> float:
     """
     Map ONE crime label to a severity level (1-5)
     """
-    pass
+    if not crime_label:
+        return 0
+    normalized = _normalize(crime_label)
+    for pattern, score in MATCHING_CRIME_SCORES:
+        if pattern.search(normalized):
+            return score
+    return 2
 
 
 def calc_severity_score(crimes: list[str]) -> float:
     """
     Given a list of crime labels that occured in a location, calculate the average severity score 
     """
-    
+    if not crimes:
+        return 0
+    total = sum(calc_crime_severity(c) for c in crimes)
+    return total / len(crimes)
     
 def calc_safety_score(num_crimes: int, severity_score: float, population: int) -> float:
     """ 
@@ -47,4 +44,8 @@ def calc_safety_score(num_crimes: int, severity_score: float, population: int) -
     calc_severity_score function) and the population, calculate the overall safety score for the
     location
     """
-    pass
+    if population <= 0:
+        return 0
+    risk = (num_crimes * severity_score) / population
+    score = max(0, 100 - (risk * 10000))
+    return round(min(score, 100), 2)

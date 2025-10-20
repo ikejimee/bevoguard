@@ -91,9 +91,20 @@ def get_pagination_info(page: int, per_page: int, total_items: int) -> dict:
 
 @api.route('/locations', methods=["GET"]) # fix
 def get_locations():
-    query = Location.query
     page, per_page = get_pagination_params()
     
+    query = Location.query
+    total_items = query.count() # total items before pagination (no of rows)
+    current_page_rows = apply_pagination(query, page, per_page)
+    
+    page_info = []
+    for loc in current_page_rows:
+        page_info.append(loc.to_dict())
+    
+    pagination_info = get_pagination_info(page, per_page, total_items)
+   
+    return {"data": page_info,
+            "pagination": pagination_info}, 200
 
 @api.route('/locations/<string:location_id>', methods=["GET"]) # fix
 def get_location_by_id(location_id):

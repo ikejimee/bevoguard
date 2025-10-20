@@ -89,7 +89,7 @@ def get_pagination_info(page: int, per_page: int, total_items: int) -> dict:
 
 #------LOCATION--------
 
-@api.route('/locations', methods=["GET"]) # fix
+@api.route('/api/locations', methods=["GET"]) # fix
 def get_locations():
     page, per_page = get_pagination_params()
     
@@ -106,7 +106,7 @@ def get_locations():
     return {"data": page_info,
             "pagination": pagination_info}, 200
 
-@api.route('/locations/<string:location_id>', methods=["GET"]) # fix
+@api.route('/api/locations/<string:location_id>', methods=["GET"]) # fix
 def get_location_by_id(location_id):
     location_item = Location.query.get(location_id)
     
@@ -118,7 +118,7 @@ def get_location_by_id(location_id):
 
 #---------EVENT--------
 
-@api.route('/events', methods=["GET"]) # fix
+@api.route('/api/events', methods=["GET"]) # fix
 def get_events():
     page, per_page = get_pagination_params()
     
@@ -135,19 +135,19 @@ def get_events():
     return {"data": page_info,
             "pagination": pagination_info}, 200
 
-@api.route('/events/<string:event_id>', methods=["GET"]) # fix
+@api.route('/api/events/<string:event_id>', methods=["GET"]) # fix
 def get_event_by_id(event_id):
-    event_item = Location.query.get(event_id)
+    event_item = Event.query.get(event_id)
     
     if not event_item:
-        return {"error": "Location not found"}, 404
+        return {"error": "Event not found"}, 404
 
     return {"data": event_item.to_dict()}, 200
 
 
 #------RESOURCE--------
 
-@api.route('/resources', methods=["GET"]) # fix
+@api.route('/api/resources', methods=["GET"]) # fix
 def get_resources():
     page, per_page = get_pagination_params()
     
@@ -164,7 +164,7 @@ def get_resources():
     return {"data": page_info,
             "pagination": pagination_info}, 200
 
-@api.route('/resources/<string:resource_id>', methods=["GET"]) # fix
+@api.route('/api/resources/<string:resource_id>', methods=["GET"]) # fix
 def get_resource_by_id(resource_id):
     resource_item = Resource.query.get(resource_id)
     

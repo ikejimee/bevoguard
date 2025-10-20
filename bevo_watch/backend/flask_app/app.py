@@ -108,31 +108,70 @@ def get_locations():
 
 @api.route('/locations/<string:location_id>', methods=["GET"]) # fix
 def get_location_by_id(location_id):
-    pass
+    location_item = Location.query.get(location_id)
+    
+    if not location_item:
+        return {"error": "Location not found"}, 404
 
+    return {"data": location_item.to_dict()}, 200
 
 
 #---------EVENT--------
 
 @api.route('/events', methods=["GET"]) # fix
 def get_events():
-    pass
-
+    page, per_page = get_pagination_params()
+    
+    query = Event.query
+    total_items = query.count() # total items before pagination (no of rows)
+    current_page_rows = apply_pagination(query, page, per_page)
+    
+    page_info = []
+    for event in current_page_rows:
+        page_info.append(event.to_dict())
+    
+    pagination_info = get_pagination_info(page, per_page, total_items)
+   
+    return {"data": page_info,
+            "pagination": pagination_info}, 200
 
 @api.route('/events/<string:event_id>', methods=["GET"]) # fix
 def get_event_by_id(event_id):
-    pass
+    event_item = Location.query.get(event_id)
+    
+    if not event_item:
+        return {"error": "Location not found"}, 404
+
+    return {"data": event_item.to_dict()}, 200
 
 
 #------RESOURCE--------
 
 @api.route('/resources', methods=["GET"]) # fix
 def get_resources():
-    pass
+    page, per_page = get_pagination_params()
+    
+    query = Resource.query
+    total_items = query.count() # total items before pagination (no of rows)
+    current_page_rows = apply_pagination(query, page, per_page)
+    
+    page_info = []
+    for res in current_page_rows:
+        page_info.append(res.to_dict())
+    
+    pagination_info = get_pagination_info(page, per_page, total_items)
+   
+    return {"data": page_info,
+            "pagination": pagination_info}, 200
 
 @api.route('/resources/<string:resource_id>', methods=["GET"]) # fix
 def get_resource_by_id(resource_id):
-    pass
+    resource_item = Resource.query.get(resource_id)
+    
+    if not resource_item:
+        return {"error": "Resource not found"}, 404
+
+    return {"data": resource_item.to_dict()}, 200
 
 
 

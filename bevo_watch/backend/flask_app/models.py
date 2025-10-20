@@ -24,6 +24,7 @@ event_location = db.Table(
     db.Column('location_id', db.Integer, db.ForeignKey('locations.id'), primary_key=True)
 )
 
+
 class Resource(db.Model):
     __tablename__ = 'resources'
 
@@ -42,6 +43,17 @@ class Resource(db.Model):
     def __repr__(self):
         return f"<Resource {self.title}>"
 
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "title": self.title,
+            "topic": self.topic,
+            "source": self.source,
+            "type": self.type,
+            "published": self.published.isoformat() if self.published else None,
+            "last_updated": self.last_updated.isoformat() if self.last_updated else None
+        }
+
 
 class Event(db.Model):
     __tablename__ = 'events'
@@ -58,6 +70,15 @@ class Event(db.Model):
 
     def __repr__(self):
         return f"<Event {self.event_type} - {self.date}>"
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "event_type": self.event_type,
+            "description": self.description,
+            "date": self.date.isoformat() if self.date else None,
+            "severity": self.severity
+        }
 
 
 class Location(db.Model):
@@ -77,3 +98,14 @@ class Location(db.Model):
 
     def __repr__(self):
         return f"<Location {self.name}>"
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "name": self.name,
+            "neighborhood": self.neighborhood,
+            "city": self.city,
+            "safety_score": self.safety_score,
+            "latitude": self.latitude,
+            "longitude": self.longitude
+        }

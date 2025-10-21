@@ -66,9 +66,13 @@ app.get("/gitlab/statistics", async (request, response) => {
   }
 });
 
-app.get("/austin/incidents", async (req, res) => {
+app.listen(PORT, () => {
+  console.log(`Backend running on http://localhost:${PORT}`);
+});
+
+app.get("/austin/events", async (req, res) => {
   try {
-    const limit = req.query.limit || 1000;
+    const limit = req.query.limit || 20;
     const offense = req.query.offense || "";
     const whereClause = offense ? `&$where=crime_type like '%25${offense}%25'` : "";
 
@@ -96,24 +100,4 @@ app.get("/austin/incidents", async (req, res) => {
     console.error("Error fetching Austin data:", error.message);
     res.status(500).json({ error: "Failed to fetch Austin safety incidents" });
   }
-});
-
-let cachedAustinData = [];
-
-app.get("/austin/scrape", async (req, res) => {
-  try {
-    const url = "https://data.austintexas.gov/resource/fdj4-gpfu.json?$limit=1000";
-    const response = await fetch(url);
-    const data = await response.json();
-
-    cachedAustinData = data;
-    res.json({ message: "Data scraped and stored in memory", count: data.length });
-  } catch (error) {
-    console.error("Scrape failed:", error);
-    res.status(500).json({ error: "Failed to scrape data" });
-  }
-});
-
-app.listen(PORT, () => {
-  console.log(`Backend running on http://localhost:${PORT}`);
 });

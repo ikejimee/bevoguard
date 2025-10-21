@@ -71,7 +71,7 @@ function About() {
       </a>
       <br />
       <a
-        href="https://g5509004-2081470.postman.co/"
+        href="https://cs373-fall-2025.slack.com/archives/C09G9KADTPG/p1759290220938859"
         target="_blank"
         rel="noopener noreferrer"
       >

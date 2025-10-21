@@ -98,13 +98,16 @@ This platform promotes civic engagement by making city data accessible, actionab
 ## Describe two types of media for each model
 **Location:** 
 - Interactive maps
+- Images
 - Heat Zone maps
 - Tables/Charts/graphs of incidents
 
 **Events:** 
-- Interactive maps
+- URL to official warnings/alerts
+- Interactive maps of the location
 - Text descriptions/reports
-- URLs to official warnings/alerts
+- Images 
+
 
 **Resources:** 
 - Linked PDFs/articles

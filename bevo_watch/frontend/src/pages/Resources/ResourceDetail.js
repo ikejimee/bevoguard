@@ -1,84 +1,42 @@
+import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { Container } from "react-bootstrap";
-
-export const resourcesData = [
-  {
-    id: 1,
-    title: "Flood Preparedness Guide",
-    type: "Checklist",
-    resoureceId: 1,
-    relatedEvents: [3],
-    relatedLocations: [2],
-    source: "FEMA",
-    topics: ["Flood", "Severe Weather"],
-    lastUpdated: "2024-08-01",
-    media: {
-      map: "https://www.google.com/maps",
-      image: "/images/floodprep.jpg",
-    },
-  },
-  {
-    id: 2,
-    title: "Neighborhood Watch Handbook",
-    type: "Guide",
-    resoureceId: 2,
-    relatedEvents: [3],
-    relatedLocations: [2],
-    source: "Austin PD",
-    topics: ["Crime Prevention"],
-    lastUpdated: "2023-12-15",
-    media: {
-      map: "https://www.google.com/maps",
-      image: "/images/neighbourguide.jpg",
-    },
-  },
-  {
-    id: 3,
-    title: "Personal Safety Tips",
-    type: "Article",
-    resoureceId: 3,
-    relatedEvents: [3],
-    relatedLocations: [2],
-    source: "Red Cross",
-    topics: ["Theft", "Personal Safety"],
-    lastUpdated: "2025-08-29",
-    media: {
-      map: "https://www.google.com/maps",
-      image: "/images/safetytips.jpg",
-    },
-  },
-];
+import { Container, Spinner, Alert } from "react-bootstrap";
 
 function ResourceDetail() {
   const { id } = useParams();
-  const resource = resourcesData.find((r) => r.id === parseInt(id));
+  const [resource, setResource] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
+  useEffect(() => {
+    fetch(`http://localhost:5000/api/resources/${id}`)
+      .then((res) => {
+        if (!res.ok) throw new Error("Resource not found");
+        return res.json();
+      })
+      .then((data) => setResource(data.data))
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, [id]);
+
+  if (loading) return <Container className="mt-4"><Spinner animation="border" /></Container>;
+  if (error) return <Container className="mt-4"><Alert variant="danger">{error}</Alert></Container>;
   if (!resource) return <Container className="mt-4"><h2>Resource Not Found</h2></Container>;
-
-  const relatedEvents = resource.relatedEvents.map(id => <Link key={id} to={`/events/${id}`}>Event #{id}</Link>);
-  const relatedLocations = resource.relatedLocations.map(id => <Link key={id} to={`/locations/${id}`}>Location #{id}</Link>);
 
   return (
     <Container className="mt-4">
       <h2>Resource - {resource.title}</h2>
-      <p><strong>Type:</strong> {resource.type}</p>
-      <p><strong>Source:</strong> {resource.source}</p>
-      <p><strong>Last Updated:</strong> {resource.lastUpdated}</p>
-      <p><strong>Topics:</strong> {resource.topics ? resource.topics.join(", ") : "None"}</p>
+      <p><strong>Topic:</strong> {resource.topic || "N/A"}</p>
+      <p><strong>Type:</strong> {resource.type || "N/A"}</p>
+      <p><strong>Source:</strong> {resource.source || "N/A"}</p>
+      <p><strong>Last Updated:</strong> {resource.last_updated ? new Date(resource.last_updated).toLocaleDateString() : "N/A"}</p>
 
       <h4>Connections</h4>
       <ul>
-        <li>{relatedEvents}</li>
-        <li>{relatedLocations}</li>
-      </ul>
-
-      <h4>Media</h4>
-      <ul>
-        <li><a href={resource.media.map} target="_blank" rel="noopener noreferrer">View on Map</a></li>
-        <li><img src={resource.media.image} alt={resource.issue} style={{ maxWidth: "300px" }} /></li>
+        <li><Link to={`/events`}>View Related Events</Link></li>
+        <li><Link to={`/locations`}>View Related Locations</Link></li>
       </ul>
     </Container>
-    
   );
 }
 

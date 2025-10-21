@@ -10,13 +10,13 @@ load_dotenv()
 api = Flask(__name__)
 CORS(api)
 
-# load the DB URL from environment
 DB_ENGINE = os.getenv("DB_ENGINE", "postgresql")
 DB_USER = os.getenv("DB_USER")
 DB_PASSWORD = os.getenv("DB_PASSWORD")
 DB_HOST = os.getenv("DB_HOST")
 DB_PORT = os.getenv("DB_PORT")
 DB_NAME = os.getenv("DB_NAME")
+
 DATABASE_URL = f"{DB_ENGINE}://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
 
 api.config["SQLALCHEMY_DATABASE_URI"] = DATABASE_URL

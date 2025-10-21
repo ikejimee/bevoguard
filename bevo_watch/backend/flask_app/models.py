@@ -24,6 +24,7 @@ event_location = db.Table(
     db.Column('location_id', db.Integer, db.ForeignKey('locations.id'), primary_key=True)
 )
 
+
 class Resource(db.Model):
     __tablename__ = 'resources'
 
@@ -34,6 +35,8 @@ class Resource(db.Model):
     type = db.Column(db.Enum('guide', 'checklist', 'video', 'hotline', name='resource_type'))
     published = db.Column(db.DateTime, default=datetime.utcnow)
     last_updated = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    page = db.Column(db.Integer)
+    per_page = db.Column(db.Integer)
 
     # Relationships
     events = db.relationship('Event', secondary=resource_event, back_populates='resources')
@@ -42,22 +45,52 @@ class Resource(db.Model):
     def __repr__(self):
         return f"<Resource {self.title}>"
 
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "title": self.title,
+            "topic": self.topic,
+            "source": self.source,
+            "type": self.type,
+            "published": self.published.isoformat() if self.published else None,
+            "last_updated": self.last_updated.isoformat() if self.last_updated else None,
+            "page": self.page,
+            "per_page": self.per_page
+        }
+
 
 class Event(db.Model):
     __tablename__ = 'events'
 
     id = db.Column(db.Integer, primary_key=True)
-    event_type = db.Column(db.String(100), nullable=False)  # e.g. 'crime', 'weather', 'traffic'
-    description = db.Column(db.Text)
-    date = db.Column(db.DateTime, default=datetime.utcnow)
-    severity = db.Column(db.String(50))
+    type = db.Column(db.Enum('crime', 'traffic', 'weather', name='event_type'))
+    severity = db.Column(db.Enum('very low', 'low', 'medium', 'high', 'severe', name='severity_level'))
+    status = db.Column(db.Enum('active', 'resolved', name='current_status_of_event'))
+    location_id = db.Column(db.String(255))
+    date_from = db.Column(db.DateTime, default=datetime.utcnow)
+    date_to = db.Column(db.DateTime, default=datetime.utcnow)
+    page = db.Column(db.Integer)
+    per_page = db.Column(db.Integer)
 
     # Relationships
     resources = db.relationship('Resource', secondary=resource_event, back_populates='events')
     locations = db.relationship('Location', secondary=event_location, back_populates='events')
 
     def __repr__(self):
-        return f"<Event {self.event_type} - {self.date}>"
+        return f"<Event {self.type} - {self.date_from}>"
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "type": self.type,
+            "severity": self.severity,
+            "status": self.status,
+            "location_id": self.location_id,
+            "date_from": self.date_from.isoformat() if self.date_from else None,
+            "date_to": self.date_to.isoformat() if self.date_to else None,
+            "page": self.page,
+            "per_page": self.per_page
+        }
 
 
 class Location(db.Model):
@@ -65,11 +98,15 @@ class Location(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(255), nullable=False)
-    neighborhood = db.Column(db.String(255))
     city = db.Column(db.String(255))
-    safety_score = db.Column(db.Float)
+    limit = db.Column(db.Integer)
+    safety_score = db.Column(db.Integer)
+    type = db.Column(db.Enum('neighbourhood', 'street', 'district', name='location_type'))
+    risk = db.Column(db.String(255))
     latitude = db.Column(db.Float)
     longitude = db.Column(db.Float)
+    page = db.Column(db.Integer)
+    per_page = db.Column(db.Integer)
 
     # Relationships
     events = db.relationship('Event', secondary=event_location, back_populates='locations')
@@ -77,3 +114,18 @@ class Location(db.Model):
 
     def __repr__(self):
         return f"<Location {self.name}>"
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "name": self.name,
+            "city": self.city,
+            "limit": self.limit,
+            "safety_score": self.safety_score,
+            "type": self.type,
+            "risk": self.risk,
+            "latitude": self.latitude,
+            "longitude": self.longitude,
+            "page": self.page,
+            "per_page": self.per_page
+        }

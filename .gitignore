@@ -21,6 +21,8 @@ backend/.env
 frontend/.env
 
 # Python Flask Backend
+__pycache__/
+*.pyc
 venv/
 *.zip
 

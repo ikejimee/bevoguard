@@ -38,7 +38,7 @@ def calc_severity_score(crimes: list[str]) -> float:
     total = sum(calc_crime_severity(c) for c in crimes)
     return total / len(crimes)
     
-def calc_safety_score(num_crimes: int, severity_score: float, population: int) -> float:
+def calc_safety_score(num_crimes: int, severity_score: float, population: int) -> int:
     """ 
     Given the number of crimes in the area, the severity score of crimes in the area (calculated from
     calc_severity_score function) and the population, calculate the overall safety score for the
@@ -48,4 +48,4 @@ def calc_safety_score(num_crimes: int, severity_score: float, population: int) -
         return 0
     risk = (num_crimes * severity_score) / population
     score = max(0, 100 - (risk * 10000))
-    return round(min(score, 100), 2)
+    return round(min(score, 100))

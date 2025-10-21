@@ -25,6 +25,10 @@ api.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 # bind db to the API
 db.init_app(api)
 
+@api.route("/")
+def main_route():
+    return jsonify({"message": "Bevo Watch API is running"}), 200
+
 
 @api.get("/api/health")
 def health():

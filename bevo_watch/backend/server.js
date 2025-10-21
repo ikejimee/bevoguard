@@ -70,7 +70,7 @@ app.listen(PORT, () => {
   console.log(`Backend running on http://localhost:${PORT}`);
 });
 
-app.get("/austin/incidents", async (req, res) => {
+app.get("/austin/events", async (req, res) => {
   try {
     const limit = req.query.limit || 20;
     const offense = req.query.offense || "";

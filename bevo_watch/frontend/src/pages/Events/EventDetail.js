@@ -1,86 +1,42 @@
+import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { Container } from "react-bootstrap";
-
-export const eventsData = [
-  {
-    id: 1,
-    type: "Traffic Accident",
-    dateTime: "2025-09-20 / 14:30:00",
-    location: "University Ave",
-    eventId: 1,
-    relatedLocations: [3],
-    relatedResources: [2],
-    severity: "High",
-    status: "Resolved",
-    media: {
-      map: "https://maps.app.goo.gl/wwvk4zW9uftLZj4b9",
-      image: "/images/carcrash.jpg",
-    },
-  },
-  {
-    id: 2,
-    type: "Flood Warning",
-    dateTime: "2025-09-25 / 10:00:00",
-    location: "Waller Creek",
-    eventId: 2,
-    relatedLocations: [3],
-    relatedResources: [2],
-    severity: "Severe",
-    status: "Active",
-    media: {
-      map: "https://maps.app.goo.gl/HprpZPEo2XkC7FBx5",
-      image: "/images/flood.jpg",
-    },
-  },
-  {
-    id: 3,
-    type: "Traffic",
-    dateTime: "2025-09-22 / 11:30:00",
-    location: "Guadalupe Street",
-    eventId: 2,
-    relatedLocations: [3],
-    relatedResources: [2],
-    severity: "Low",
-    status: "Active",
-    media: {
-      map: "https://maps.app.goo.gl/xzzP3GSpqt97majdA",
-      image: "/images/carcrash.jpg",
-    },
-  },
-];
-
+import { Container, Spinner, Alert } from "react-bootstrap";
 
 function EventDetail() {
   const { id } = useParams();
-  const event = eventsData.find((e) => e.id === parseInt(id));
+  const [event, setEvent] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
+  useEffect(() => {
+    fetch(`http://localhost:5000/api/events/${id}`)
+      .then((res) => {
+        if (!res.ok) throw new Error("Event not found");
+        return res.json();
+      })
+      .then((data) => setEvent(data.data))
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, [id]);
+
+  if (loading) return <Container className="mt-4"><Spinner animation="border" /></Container>;
+  if (error) return <Container className="mt-4"><Alert variant="danger">{error}</Alert></Container>;
   if (!event) return <Container className="mt-4"><h2>Event Not Found</h2></Container>;
-
-  const relatedLocations = event.relatedLocations.map(id => <Link key={id} to={`/locations/${id}`}>Location #{id}</Link>);
-  const relatedResources = event.relatedResources.map(id => <Link key={id} to={`/resources/${id}`}>Resource #{id}</Link>);
 
   return (
     <Container className="mt-4">
-      <h2>Event Report - {event.location}</h2>
-      <p><strong>Type:</strong> {event.type}</p>
-      <p><strong>Location:</strong> {event.location}</p>
-      <p><strong>Severity:</strong> {event.severity}</p>
-      <p><strong>Date/Time:</strong> {event.dateTime}</p>
-      <p><strong>Status:</strong> {event.status}</p>
+      <h2>Event Report - #{event.id}</h2>
+      <p><strong>Type:</strong> {event.event_type}</p>
+      <p><strong>Description:</strong> {event.description || "None"}</p>
+      <p><strong>Severity:</strong> {event.severity || "N/A"}</p>
+      <p><strong>Date:</strong> {event.date ? new Date(event.date).toLocaleString() : "N/A"}</p>
 
       <h4>Connections</h4>
       <ul>
-        <li>{relatedLocations}</li>
-        <li>{relatedResources}</li>
-      </ul>
-
-      <h4>Media</h4>
-      <ul>
-        <li><a href={event.media.map} target="_blank" rel="noopener noreferrer">View on Map</a></li>
-        <li><img src={event.media.image} alt={event.issue} style={{ maxWidth: "300px" }} /></li>
+        <li><Link to={`/resources`}>View Related Resources</Link></li>
+        <li><Link to={`/locations`}>View Related Locations</Link></li>
       </ul>
     </Container>
-    
   );
 }
 

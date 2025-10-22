@@ -1,6 +1,8 @@
 stages:
   - check
 
+
+# --------------- CHECKS ---------------
 check-repo:
   stage: check
   image: alpine:3.20
@@ -13,3 +15,26 @@ check-repo:
     - git --version
     - git status
     - git branch
+
+# --------------- BACKEND TESTS ---------------
+
+backend-tests:
+  stage: test
+  image: python:3.11-slim
+  variables:
+    BACKEND_DIR: "bevo_watch/backend/flask_app"
+  before_script:
+    - python --version
+    - pip install --no-cache-dir -r $BACKEND_DIR/requirements.txt
+    - pip install --no-cache-dir pytest
+  script:
+    - cd $BACKEND_DIR
+    # In-memory sqlite; no DB service needed
+    - pytest -q
+  cache:
+    key: "pip-$CI_COMMIT_REF_SLUG"
+    paths:
+      - ~/.cache/pip
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"

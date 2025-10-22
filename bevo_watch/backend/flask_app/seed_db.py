@@ -1,7 +1,7 @@
 import json
 from datetime import datetime
-from app import api, db
-from models import Resource, Event, Location
+from .app import api, db
+from .models import Resource, Event, Location
 import os
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 def load_json(filename):
@@ -49,50 +49,83 @@ def seed_locations():
 def seed_events():
     print("Inserting events...")
     events = load_json("events.json")
-    for e in events:
-        date_from = e.get("date_from")
-        date_to = e.get("date_to")
-        # Handle inconsistent date formats safely
-        def parse_date(d):
-            if not d:
-                return None
+    def parse_date(d):
+        if not d:
+            return None
+        try:
+            return datetime.fromisoformat(d.replace("Z", ""))
+        except ValueError:
             try:
-                return datetime.fromisoformat(d.replace("Z", ""))
-            except ValueError:
-                try:
-                    return datetime.strptime(d, "%m/%d/%Y  %H:%M")
-                except Exception:
-                    return datetime.now()
-        df = parse_date(date_from)
-        dt = parse_date(date_to)
+                return datetime.strptime(d, "%m/%d/%Y  %H:%M")
+            except Exception:
+                return datetime.now()
+    for e in events:
+        df = parse_date(e.get("date_from"))
+        dt = parse_date(e.get("date_to"))
+        e.pop("location_id", None) # Remove location_id if exists
         event = Event(
             type=e.get("type"),
-            severity=str(e.get("severity")),
-            status=e.get("status"),
-            location_id=e.get("location_id"),
+            severity=map_severity(e.get("severity")),
+            status=map_status(e.get("status")),
             date_from=df,
             date_to=dt,
             page=e.get("page"),
             per_page=e.get("per_page")
         )
-        loc = Location.query.filter(
-            (Location.name.ilike(f"%{e.get('location_id', '')}%")) |
-            (Location.id == e.get("location_id"))
-        ).first()
-        if loc:
-            event.locations.append(loc)
+        # Try to match with a location based on naming similarity
+        possible_location = None
+        if "loc_" in e.get("id", ""):
+            possible_location = Location.query.filter(
+                Location.name.ilike(f"%{e.get('id').replace('event_', '').strip()}%")
+            ).first()
+        if not possible_location:
+            possible_location = Location.query.first()  # fallback
+        if possible_location:
+            event.locations.append(possible_location)
         db.session.add(event)
     db.session.commit()
-    print(f"Inserted {len(events)} events and linked to matching locations")
+    print(f"Inserted {len(events)} events and linked them to locations")
 def link_resources_to_events():
     print("Linking resources to events for demo...")
     events = Event.query.all()
     resources = Resource.query.all()
     if events and resources:
         for e in events:
-            e.resources.extend(resources[:2])  # link first 2 resources to each event
+            for r in resources[:2]:  # Link first 2 resources to each event
+                if r not in e.resources:
+                    e.resources.append(r)
         db.session.commit()
         print(f"Linked {len(resources[:2])} resources to {len(events)} events")
+        
+def map_severity(value):
+    if isinstance(value, (int, float, str)) and str(value).isdigit():
+        level = int(value)
+        if level <= 1:
+            return "very low"
+        elif level == 2:
+            return "low"
+        elif level == 3:
+            return "medium"
+        elif level == 4:
+            return "high"
+        else:
+            return "severe"
+    return value or "low"        
+
+def map_status(value):
+    if not value:
+        return "active"
+    v = str(value).lower().strip()
+    if v in ["o", "open"]:
+        return "active"
+    elif v in ["c", "closed", "complete", "resolved"]:
+        return "resolved"
+    elif v in ["n", "null", "none", ""]:
+        return "resolved"  # treat 'n' as resolved/inactive
+    else:
+        return "active"
+
+
 if __name__ == "__main__":
     with api.app_context():
         print("\n Seeding database from scraped JSON data...\n")

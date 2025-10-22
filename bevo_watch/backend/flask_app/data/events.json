@@ -1,0 +1,222 @@
+[
+  {
+    "id": "event_001",
+    "type": "crime",
+    "severity": 2,
+    "status": "n",
+    "location_id": "loc_2",
+    "date_from": "2025-10-21T14:43:40.798947",
+    "date_to": "02/08/2004  01:24",
+    "page": 1,
+    "per_page": 20
+  },
+  {
+    "id": "event_002",
+    "type": "crime",
+    "severity": 2,
+    "status": "resolved",
+    "location_id": "loc_1",
+    "date_from": "2025-10-21T14:43:40.799017",
+    "date_to": "05/27/2005  00:20",
+    "page": 1,
+    "per_page": 20
+  },
+  {
+    "id": "event_003",
+    "type": "crime",
+    "severity": 3,
+    "status": "o",
+    "location_id": "loc_8",
+    "date_from": "2025-10-21T14:43:40.799054",
+    "date_to": "06/28/2005  19:33",
+    "page": 1,
+    "per_page": 20
+  },
+  {
+    "id": "event_004",
+    "type": "crime",
+    "severity": 3,
+    "status": "n",
+    "location_id": "loc_7",
+    "date_from": "2025-10-21T14:43:40.799185",
+    "date_to": "09/28/2006  17:43",
+    "page": 1,
+    "per_page": 20
+  },
+  {
+    "id": "event_005",
+    "type": "crime",
+    "severity": 2,
+    "status": "n",
+    "location_id": "loc_000",
+    "date_from": "2025-10-21T14:43:40.799348",
+    "date_to": "07/09/2003  14:09",
+    "page": 1,
+    "per_page": 20
+  },
+  {
+    "id": "event_006",
+    "type": "crime",
+    "severity": 3,
+    "status": "resolved",
+    "location_id": "loc_3",
+    "date_from": "2025-10-21T14:43:40.799415",
+    "date_to": "07/11/2008  11:44",
+    "page": 1,
+    "per_page": 20
+  },
+  {
+    "id": "event_007",
+    "type": "crime",
+    "severity": 2,
+    "status": "n",
+    "location_id": "loc_2",
+    "date_from": "2025-10-21T14:43:40.799489",
+    "date_to": "02/16/2006  23:43",
+    "page": 1,
+    "per_page": 20
+  },
+  {
+    "id": "event_008",
+    "type": "crime",
+    "severity": 3,
+    "status": "resolved",
+    "location_id": "loc_4",
+    "date_from": "2025-10-21T14:43:40.799551",
+    "date_to": "05/08/2004  21:13",
+    "page": 1,
+    "per_page": 20
+  },
+  {
+    "id": "event_009",
+    "type": "crime",
+    "severity": 2,
+    "status": "n",
+    "location_id": "loc_000",
+    "date_from": "2025-10-21T14:43:40.799588",
+    "date_to": "03/26/2005  15:14",
+    "page": 1,
+    "per_page": 20
+  },
+  {
+    "id": "event_010",
+    "type": "crime",
+    "severity": 2,
+    "status": "n",
+    "location_id": "loc_4",
+    "date_from": "2025-10-21T14:43:40.799636",
+    "date_to": "11/27/2005  13:05",
+    "page": 1,
+    "per_page": 20
+  },
+  {
+    "id": "event_011",
+    "type": "crime",
+    "severity": 3,
+    "status": "resolved",
+    "location_id": "loc_7",
+    "date_from": "2025-10-21T14:43:40.799658",
+    "date_to": "09/01/2004  19:28",
+    "page": 1,
+    "per_page": 20
+  },
+  {
+    "id": "event_012",
+    "type": "crime",
+    "severity": 3,
+    "status": "c",
+    "location_id": "loc_000",
+    "date_from": "2025-10-21T14:43:40.799693",
+    "date_to": "04/13/2005  02:48",
+    "page": 1,
+    "per_page": 20
+  },
+  {
+    "id": "event_013",
+    "type": "crime",
+    "severity": 3,
+    "status": "resolved",
+    "location_id": "loc_3",
+    "date_from": "2025-10-21T14:43:40.799724",
+    "date_to": "07/13/2007  22:40",
+    "page": 1,
+    "per_page": 20
+  },
+  {
+    "id": "event_014",
+    "type": "crime",
+    "severity": 3,
+    "status": "n",
+    "location_id": "loc_9",
+    "date_from": "2025-10-21T14:43:40.799759",
+    "date_to": "09/13/2010  08:26",
+    "page": 1,
+    "per_page": 20
+  },
+  {
+    "id": "event_015",
+    "type": "crime",
+    "severity": 2,
+    "status": "n",
+    "location_id": "loc_2",
+    "date_from": "2025-10-21T14:43:40.799805",
+    "date_to": "11/29/2004  14:26",
+    "page": 1,
+    "per_page": 20
+  },
+  {
+    "id": "event_016",
+    "type": "crime",
+    "severity": 3,
+    "status": "o",
+    "location_id": "loc_000",
+    "date_from": "2025-10-21T14:43:40.799839",
+    "date_to": "05/03/2005  09:30",
+    "page": 1,
+    "per_page": 20
+  },
+  {
+    "id": "event_017",
+    "type": "crime",
+    "severity": 3,
+    "status": "resolved",
+    "location_id": "loc_9",
+    "date_from": "2025-10-21T14:43:40.799860",
+    "date_to": "06/16/2006  02:48",
+    "page": 1,
+    "per_page": 20
+  },
+  {
+    "id": "event_018",
+    "type": "crime",
+    "severity": 4,
+    "status": "resolved",
+    "location_id": "loc_3",
+    "date_from": "2025-10-21T14:43:40.800052",
+    "date_to": "07/09/2003  16:11",
+    "page": 1,
+    "per_page": 20
+  },
+  {
+    "id": "event_019",
+    "type": "crime",
+    "severity": 2,
+    "status": "resolved",
+    "location_id": "loc_9",
+    "date_from": "2025-10-21T14:43:40.800101",
+    "date_to": "02/11/2006  01:37",
+    "page": 1,
+    "per_page": 20
+  },
+  {
+    "id": "event_020",
+    "type": "crime",
+    "severity": 5,
+    "status": "resolved",
+    "location_id": "loc_3",
+    "date_from": "2025-10-21T14:43:40.800195",
+    "date_to": "04/11/2006  19:23",
+    "page": 1,
+    "per_page": 20
+  }
+]

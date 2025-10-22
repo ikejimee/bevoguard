@@ -5,7 +5,7 @@ import pytest
 # Important: import your app module where `api`, `db`, and models are defined.
 # If your file is named differently, change "app" below accordingly.
 from flask_app.app import api
-from .models import db, Resource, Event, Location
+from flask_app.models import db, Resource, Event, Location
 
 
 @pytest.fixture(scope="function")

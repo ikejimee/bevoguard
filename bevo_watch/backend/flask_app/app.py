@@ -118,7 +118,7 @@ def get_locations():
     return {"data": page_info,
             "pagination": pagination_info}, 200
 
-@api.route('/api/locations/<string:location_id>', methods=["GET"]) # fix
+@api.route('/api/locations/<int:location_id>', methods=["GET"]) # fix
 def get_location_by_id(location_id):
     location_item = Location.query.get(location_id)
     
@@ -147,7 +147,7 @@ def get_events():
     return {"data": page_info,
             "pagination": pagination_info}, 200
 
-@api.route('/api/events/<string:event_id>', methods=["GET"]) # fix
+@api.route('/api/events/<int:event_id>', methods=["GET"]) # fix
 def get_event_by_id(event_id):
     event_item = Event.query.get(event_id)
     
@@ -176,7 +176,7 @@ def get_resources():
     return {"data": page_info,
             "pagination": pagination_info}, 200
 
-@api.route('/api/resources/<string:resource_id>', methods=["GET"]) # fix
+@api.route('/api/resources/<int:resource_id>', methods=["GET"]) # fix
 def get_resource_by_id(resource_id):
     resource_item = Resource.query.get(resource_id)
     

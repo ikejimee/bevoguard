@@ -53,19 +53,19 @@ def assert_ok_json(resp):
 
 
 # ----------------------
-# /api/health
+# /health
 # ----------------------
 def test_health_ok(client):
-    resp = client.get("/api/health")
+    resp = client.get("/health")
     assert_ok_json(resp)
     assert resp.get_json().get("status") == "ok"
 
 
 # ----------------------
-# /api/locations
+# /locations
 # ----------------------
 def test_get_locations_default_pagination(client):
-    resp = client.get("/api/locations")
+    resp = client.get("/locations")
     assert_ok_json(resp)
     payload = resp.get_json()
     data = payload["data"]
@@ -85,7 +85,7 @@ def test_get_locations_default_pagination(client):
 
 
 def test_get_locations_custom_pagination(client):
-    resp = client.get("/api/locations?page=1&per_page=2")
+    resp = client.get("/locations?page=1&per_page=2")
     assert_ok_json(resp)
     payload = resp.get_json()
     assert payload["pagination"]["total_items"] == 3
@@ -96,7 +96,7 @@ def test_get_locations_custom_pagination(client):
     assert payload["pagination"]["has_next"] is True
     assert len(payload["data"]) == 2
 
-    resp2 = client.get("/api/locations?page=2&per_page=2")
+    resp2 = client.get("/locations?page=2&per_page=2")
     assert_ok_json(resp2)
     payload2 = resp2.get_json()
     assert payload2["pagination"]["page"] == 2
@@ -106,7 +106,7 @@ def test_get_locations_custom_pagination(client):
 
 
 def test_get_locations_invalid_pagination_falls_back_to_defaults(client):
-    resp = client.get("/api/locations?page=abc&per_page=-5")
+    resp = client.get("/locations?page=abc&per_page=-5")
     assert_ok_json(resp)
     payload = resp.get_json()
     assert payload["pagination"]["page"] == 1
@@ -115,10 +115,10 @@ def test_get_locations_invalid_pagination_falls_back_to_defaults(client):
 
 
 def test_get_location_by_id_found(client):
-    list_resp = client.get("/api/locations")
+    list_resp = client.get("/locations")
     loc_id = list_resp.get_json()["data"][0]["id"]
 
-    resp = client.get(f"/api/locations/{loc_id}")
+    resp = client.get(f"/locations/{loc_id}")
     assert_ok_json(resp)
     item = resp.get_json()["data"]
     assert item["id"] == loc_id
@@ -126,17 +126,17 @@ def test_get_location_by_id_found(client):
 
 
 def test_get_location_by_id_not_found(client):
-    resp = client.get("/api/locations/999999")
+    resp = client.get("/locations/999999")
     assert resp.status_code == 404
     assert resp.is_json
     assert resp.get_json().get("error") == "Location not found"
 
 
 # ----------------------
-# /api/events
+# /events
 # ----------------------
 def test_get_events_list(client):
-    resp = client.get("/api/events")
+    resp = client.get("/events")
     assert_ok_json(resp)
     payload = resp.get_json()
     assert payload["pagination"]["total_items"] == 2
@@ -147,10 +147,10 @@ def test_get_events_list(client):
 
 
 def test_get_event_by_id_found(client):
-    list_resp = client.get("/api/events")
+    list_resp = client.get("/events")
     evt_id = list_resp.get_json()["data"][0]["id"]
 
-    resp = client.get(f"/api/events/{evt_id}")
+    resp = client.get(f"/events/{evt_id}")
     assert_ok_json(resp)
     item = resp.get_json()["data"]
     assert item["id"] == evt_id
@@ -158,17 +158,17 @@ def test_get_event_by_id_found(client):
 
 
 def test_get_event_by_id_not_found(client):
-    resp = client.get("/api/events/999999")
+    resp = client.get("/events/999999")
     assert resp.status_code == 404
     assert resp.is_json
     assert resp.get_json().get("error") == "Event not found"
 
 
 # ----------------------
-# /api/resources
+# /resources
 # ----------------------
 def test_get_resources_list(client):
-    resp = client.get("/api/resources")
+    resp = client.get("/resources")
     assert_ok_json(resp)
     payload = resp.get_json()
     assert payload["pagination"]["total_items"] == 2
@@ -177,10 +177,10 @@ def test_get_resources_list(client):
 
 
 def test_get_resource_by_id_found(client):
-    list_resp = client.get("/api/resources")
+    list_resp = client.get("/resources")
     res_id = list_resp.get_json()["data"][0]["id"]
 
-    resp = client.get(f"/api/resources/{res_id}")
+    resp = client.get(f"/resources/{res_id}")
     assert_ok_json(resp)
     item = resp.get_json()["data"]
     assert item["id"] == res_id
@@ -188,7 +188,7 @@ def test_get_resource_by_id_found(client):
 
 
 def test_get_resource_by_id_not_found(client):
-    resp = client.get("/api/resources/999999")
+    resp = client.get("/resources/999999")
     assert resp.status_code == 404
     assert resp.is_json
     assert resp.get_json().get("error") == "Resource not found"

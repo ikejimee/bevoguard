@@ -30,7 +30,7 @@ def main_route():
     return jsonify({"message": "Bevo Watch API is running"}), 200
 
 
-@api.get("/api/health")
+@api.get("/health")
 def health():
     return {"status":"ok"}, 200
 
@@ -101,7 +101,7 @@ def get_pagination_info(page: int, per_page: int, total_items: int) -> dict:
 
 #------LOCATION--------
 
-@api.route('/api/locations', methods=["GET"]) # fix
+@api.route('/locations', methods=["GET"]) # fix
 def get_locations():
     page, per_page = get_pagination_params()
     
@@ -118,7 +118,7 @@ def get_locations():
     return {"data": page_info,
             "pagination": pagination_info}, 200
 
-@api.route('/api/locations/<int:location_id>', methods=["GET"]) # fix
+@api.route('/locations/<int:location_id>', methods=["GET"]) # fix
 def get_location_by_id(location_id):
     location_item = Location.query.get(location_id)
     
@@ -130,7 +130,7 @@ def get_location_by_id(location_id):
 
 #---------EVENT--------
 
-@api.route('/api/events', methods=["GET"]) # fix
+@api.route('/events', methods=["GET"]) # fix
 def get_events():
     page, per_page = get_pagination_params()
     
@@ -147,7 +147,7 @@ def get_events():
     return {"data": page_info,
             "pagination": pagination_info}, 200
 
-@api.route('/api/events/<int:event_id>', methods=["GET"]) # fix
+@api.route('/events/<int:event_id>', methods=["GET"]) # fix
 def get_event_by_id(event_id):
     event_item = Event.query.get(event_id)
     
@@ -159,7 +159,7 @@ def get_event_by_id(event_id):
 
 #------RESOURCE--------
 
-@api.route('/api/resources', methods=["GET"]) # fix
+@api.route('/resources', methods=["GET"]) # fix
 def get_resources():
     page, per_page = get_pagination_params()
     
@@ -176,7 +176,7 @@ def get_resources():
     return {"data": page_info,
             "pagination": pagination_info}, 200
 
-@api.route('/api/resources/<int:resource_id>', methods=["GET"]) # fix
+@api.route('/resources/<int:resource_id>', methods=["GET"]) # fix
 def get_resource_by_id(resource_id):
     resource_item = Resource.query.get(resource_id)
     

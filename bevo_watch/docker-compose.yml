@@ -27,6 +27,4 @@ services:
     build: ./frontend      # folder that contains your frontend Dockerfile
     expose:
       - "80"               # internal only (gateway will talk to it)
-    environment:
-      # Optional for your build/runtime; usually not required once built
-      - PUBLIC_API_BASE=/api
+

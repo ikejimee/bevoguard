@@ -66,7 +66,6 @@ class Event(db.Model):
     type = db.Column(db.Enum('crime', 'traffic', 'weather', name='event_type'))
     severity = db.Column(db.Enum('very low', 'low', 'medium', 'high', 'severe', name='severity_level'))
     status = db.Column(db.Enum('active', 'resolved', name='current_status_of_event'))
-    location_id = db.Column(db.String(255))
     date_from = db.Column(db.DateTime, default=datetime.utcnow)
     date_to = db.Column(db.DateTime, default=datetime.utcnow)
     page = db.Column(db.Integer)
@@ -85,7 +84,6 @@ class Event(db.Model):
             "type": self.type,
             "severity": self.severity,
             "status": self.status,
-            "location_id": self.location_id,
             "date_from": self.date_from.isoformat() if self.date_from else None,
             "date_to": self.date_to.isoformat() if self.date_to else None,
             "page": self.page,

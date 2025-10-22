@@ -213,7 +213,7 @@
     "type": "crime",
     "severity": 5,
     "status": "resolved",
-    "location_id": "loc_3",
+
     "date_from": "2025-10-21T14:43:40.800195",
     "date_to": "04/11/2006  19:23",
     "page": 1,

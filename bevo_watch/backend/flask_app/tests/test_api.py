@@ -4,8 +4,8 @@ import pytest
 
 # Important: import your app module where `api`, `db`, and models are defined.
 # If your file is named differently, change "app" below accordingly.
-import app as app_module
-from app import db, Resource, Event, Location
+from flask_app.app import api
+from flask_app.models import db, Resource, Event, Location
 
 
 @pytest.fixture(scope="function")
@@ -14,7 +14,6 @@ def client():
     Configure the Flask test client with an in-memory SQLite database.
     Recreate tables and seed test data per test for isolation.
     """
-    api = app_module.api  # the Flask instance defined in app.py
 
     # Use in-memory SQLite for tests
     api.config["TESTING"] = True

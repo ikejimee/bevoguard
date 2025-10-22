@@ -24,15 +24,15 @@ backend-tests:
   stage: test
   image: python:3.11-slim
   variables:
-    BACKEND_DIR: "bevo_watch/backend/flask_app"
+    BACKEND_PARENT: "$CI_PROJECT_DIR/bevo_watch/backend"   # parent of flask_app
+    PYTHONPATH: "$CI_PROJECT_DIR/bevo_watch/backend"       # allow `from flask_app...` imports
   before_script:
     - python --version
-    - pip install --no-cache-dir -r $BACKEND_DIR/requirements.txt
+    - pip install --no-cache-dir -r "$BACKEND_PARENT/flask_app/requirements.txt"
     - pip install --no-cache-dir pytest
   script:
-    - cd $BACKEND_DIR
-    # In-memory sqlite; no DB service needed
-    - pytest -q
+    - cd "$BACKEND_PARENT"                                  # run pytest from the parent
+    - pytest -q flask_app/tests                             # target tests directory
   cache:
     key: "pip-$CI_COMMIT_REF_SLUG"
     paths:
@@ -40,3 +40,5 @@ backend-tests:
   rules:
     - if: $CI_PIPELINE_SOURCE == "push"
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+    

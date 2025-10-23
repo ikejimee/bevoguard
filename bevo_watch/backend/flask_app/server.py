@@ -36,7 +36,8 @@ def fetch_gitlab_stats(project_id="74742654", token=None):
 
     return members
 
-def fetch_austin_events(limit=20):
+
+def fetch_austin_events(limit=1000):
     """Fetch Austin crime data and compute event severity."""
     base_url = "https://data.austintexas.gov/resource/fdj4-gpfu.json"
     url = f"{base_url}?$limit={limit}&$order=occ_date_time DESC"
@@ -83,12 +84,31 @@ def fetch_locations():
     for d in data:
         district = d.get("council_district", "Unknown")
         name = d.get("location_description", f"District {district}")
-        lat = float(d.get("latitude", 30.267))
-        lng = float(d.get("longitude", -97.743))
         crime_type = d.get("crime_type", "Unknown")
 
+        # ✅ Extract latitude and longitude correctly
+        lat = None
+        lng = None
+
+        # Case 1: top-level keys
+        if "latitude" in d and "longitude" in d:
+            lat = d["latitude"]
+            lng = d["longitude"]
+        # Case 2: nested in 'location' field
+        elif "location" in d and isinstance(d["location"], dict):
+            lat = d["location"].get("latitude")
+            lng = d["location"].get("longitude")
+
+        # Fallback defaults if missing
+        try:
+            lat = float(lat) if lat else 30.267
+            lng = float(lng) if lng else -97.743
+        except ValueError:
+            lat, lng = 30.267, -97.743
+
+        # Compute safety metrics
         severity = calc_crime_severity(crime_type)
-        population = 1000  # placeholder for density-based scaling
+        population = 1000
         safety_score = calc_safety_score(1, severity, population)
 
         if district not in locations:
@@ -111,13 +131,13 @@ def fetch_locations():
         loc["_count"] += 1
         loc["safety_score"] = (loc["safety_score"] * (loc["_count"] - 1) + safety_score) / loc["_count"]
 
-    # cleanup helper key
     for loc in locations.values():
         del loc["_count"]
 
     save_json("locations.json", list(locations.values()))
     print(f"✅ Saved {len(locations)} locations with calc_safety_score().")
     return list(locations.values())
+
 
 def fetch_resources():
     resources = [
@@ -160,6 +180,7 @@ def fetch_resources():
     print(f"✅ Saved {len(resources)} resources")
     return resources
 
+
 def save_json(filename, data):
     os.makedirs(DATA_DIR, exist_ok=True)
     filepath = os.path.join(DATA_DIR, filename)
@@ -167,11 +188,10 @@ def save_json(filename, data):
         json.dump(data, f, indent=2)
     print(f"💾 Saved {filename} ({len(data)} records)")
 
+
 if __name__ == "__main__":
     print("🚀 Starting data scraping...\n")
-
     fetch_locations()
     fetch_austin_events()
     fetch_resources()
-
     print("\n✅ All model data saved into /data/")

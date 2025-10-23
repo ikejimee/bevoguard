@@ -34,16 +34,77 @@ const members = [
 ];
 
 function About() {
-  const [stats, setStats] = useState({});
+  const [memberStats, setMemberStats] = useState({
+    "Daniel Nguyen": { username: "danieln.guyen", gitlabAuthor: "Daniel Nguyen", commits: 0, issues: 0, tests: 0 },
+    "Bethany Aung": { username: "bethany.aung", gitlabAuthor: "Bethany", commits: 0, issues: 0, tests: 0 },
+    "Seher Taneja": { username: "seher.taneja", gitlabAuthor: "Seher Taneja", commits: 0, issues: 0, tests: 0 },
+    "Gautham Saravanan": { username: "gautham.saravanan", gitlabAuthor: "Gautham", commits: 0, issues: 0, tests: 0 },
+  });
 
   useEffect(() => {
     async function fetchStats() {
       try {
-        const response = await fetch("http://localhost:5050/gitlab/statistics");
-        const data = await response.json();
-        setStats(data);
+        const PROJECT_ID = process.env.REACT_APP_PROJECT_ID || "74742654";
+        const TOKEN = process.env.REACT_APP_GITLAB_TOKEN;
+
+        const headers = {
+          Accept: "application/json",
+          ...(TOKEN && { "PRIVATE-TOKEN": TOKEN }),
+        };
+
+        const updated = { ...memberStats };
+
+        // Fetch commits
+        const commitResponse = await fetch(
+          `https://gitlab.com/api/v4/projects/${PROJECT_ID}/repository/commits?per_page=100`,
+          { headers }
+        );
+        const commitsData = await commitResponse.json();
+
+        // Reset counts
+        for (const name in updated) updated[name].commits = 0;
+
+        // Count commits
+        for (const commit of commitsData) {
+          const authorName = (commit.author_name || "").toLowerCase();
+          for (const name in updated) {
+            const authorKey = updated[name].gitlabAuthor.toLowerCase();
+
+            if (
+              authorName.includes(authorKey.split(" ")[0]) ||
+              authorName.includes(authorKey.split(" ")[1])
+            ) {
+              updated[name].commits++;
+            }
+          }
+        }
+
+        // Fetch issues
+        const issueResponse = await fetch(
+          `https://gitlab.com/api/v4/projects/${PROJECT_ID}/issues?per_page=100`,
+          { headers }
+        );
+        const issuesData = await issueResponse.json();
+
+        // Reset issue counts
+        for (const name in updated) updated[name].issues = 0;
+
+        // Count issues
+        for (const issue of issuesData) {
+          const issueAuthor = (issue.author?.username || "").toLowerCase();
+          for (const name in updated) {
+            if (issueAuthor === updated[name].username.toLowerCase()) {
+              updated[name].issues++;
+            }
+          }
+        }
+        
+        setMemberStats(updated);
+
+        console.log("Final member stats:", updated);
+
       } catch (error) {
-        console.error("Error fetching stats:", error);
+        console.error("Error fetching GitLab stats:", error);
       }
     }
 
@@ -314,10 +375,9 @@ function About() {
               <Card.Body>
                 <Card.Title>{m.name}</Card.Title>
                 <Card.Text>{m.bio}</Card.Text>
-                <p>Responsibilities: {m.responsibilities}</p>
-                <p>Commits: {stats[m.name]?.commits ?? 0}</p>
-                <p>Issues: {stats[m.name]?.issues ?? 0}</p>
-                <p>Tests: {stats[m.name]?.tests ?? 0}</p>
+                <p>Commits: {memberStats[m.name]?.commits ?? 0}</p>
+                <p>Issues: {memberStats[m.name]?.issues ?? 0}</p>
+                <p>Tests: {memberStats[m.name]?.tests ?? 0}</p>
               </Card.Body>
             </Card>
           </Col>

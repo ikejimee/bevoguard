@@ -39,3 +39,20 @@ back:
 
 clean:
 	rm -rf bevo_watch/frontend/node_modules bevo_watch/frontend/build bevo_watch/backend/node_modules
+
+# --- BACKEND COMMANDS ---
+
+run-backend:
+	cd bevo_watch/backend/flask_app && flask run --port=5000
+
+test-backend:
+	cd bevo_watch/backend/flask_app && pytest -q
+
+install-backend:
+	cd bevo_watch/backend/flask_app && pip install -r requirements.txt
+
+docker-backend:
+	cd bevo_watch/backend/flask_app && docker build -t bevo-backend .
+
+docker-run-backend:
+	docker run -p 5000:5000 bevo-backend

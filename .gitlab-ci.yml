@@ -1,6 +1,10 @@
 stages:
   - check
+  - test
 
+
+
+# --------------- CHECKS ---------------
 check-repo:
   stage: check
   image: alpine:3.20
@@ -13,3 +17,28 @@ check-repo:
     - git --version
     - git status
     - git branch
+
+# --------------- BACKEND TESTS ---------------
+
+backend-tests:
+  stage: test
+  image: python:3.11-slim
+  variables:
+    BACKEND_PARENT: "$CI_PROJECT_DIR/bevo_watch/backend"   # parent of flask_app
+    PYTHONPATH: "$CI_PROJECT_DIR/bevo_watch/backend"       # allow `from flask_app...` imports
+  before_script:
+    - python --version
+    - pip install --no-cache-dir -r "$BACKEND_PARENT/flask_app/requirements.txt"
+    - pip install --no-cache-dir pytest
+  script:
+    - cd "$BACKEND_PARENT"                                  # run pytest from the parent
+    - pytest -q flask_app/tests                             # target tests directory
+  cache:
+    key: "pip-$CI_COMMIT_REF_SLUG"
+    paths:
+      - ~/.cache/pip
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+    

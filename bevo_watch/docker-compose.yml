@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  gateway:
+    build: ./gateway
+    ports:
+      - "8080:8080"        # EB expects single app port; locally open http://localhost:8080
+    depends_on:
+      - backend
+      - frontend
+    restart: always
+
+  backend:
+    build: ./backend       # folder that contains your backend Dockerfile
+    expose:
+      - "5000"             # internal only (gateway will talk to it)
+    environment:
+      # Optional: if you use envs (EB will inject these automatically if set)
+      - DB_ENGINE=${DB_ENGINE}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_HOST=${DB_HOST}
+      - DB_PORT=${DB_PORT}
+      - DB_NAME=${DB_NAME}
+
+  frontend:
+    build: ./frontend      # folder that contains your frontend Dockerfile
+    expose:
+      - "80"               # internal only (gateway will talk to it)
+

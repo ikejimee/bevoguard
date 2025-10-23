@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link } from "react-router";
 import { Container, Spinner } from "react-bootstrap";
 
 function LocationDetail() {
   const { id } = useParams();
   const [location, setLocation] = useState(null);
   const [loading, setLoading] = useState(true);
-  const baseURL = "http://localhost:5000/api/locations";
+  const baseURL = "http://api.bevoguard.me/locations";
 
   useEffect(() => {
     async function fetchLocation() {
+      setLoading(true);
       try {
         const response = await fetch(`${baseURL}/${id}`);
         const result = await response.json();
@@ -32,7 +33,8 @@ function LocationDetail() {
       <p><strong>Neighborhood:</strong> {location.neighborhood}</p>
       <p><strong>City:</strong> {location.city}</p>
       <p><strong>Safety Score:</strong> {location.safety_score}</p>
-      <p><strong>Coordinates:</strong> {location.latitude}, {location.longitude}</p>
+      <p><strong>Type:</strong> {location.type}</p>
+      <p><strong>Risk:</strong> {location.risk}</p>
       <Link to="/locations">← Back to all locations</Link>
     </Container>
   );

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link } from "react-router";
 import { Container, Spinner, Alert } from "react-bootstrap";
 
 function ResourceDetail() {
@@ -7,16 +7,23 @@ function ResourceDetail() {
   const [resource, setResource] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const baseURL = "http://api.bevoguard.me/resources";
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/resources/${id}`)
-      .then((res) => {
+    async function fetchResource() {
+      setLoading(true);
+      try {
+        const res = await fetch(`${baseURL}/${id}`);
         if (!res.ok) throw new Error("Resource not found");
-        return res.json();
-      })
-      .then((data) => setResource(data.data))
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
+        const data = await res.json();
+        setResource(data.data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchResource();
   }, [id]);
 
   if (loading) return <Container className="mt-4"><Spinner animation="border" /></Container>;
@@ -25,7 +32,7 @@ function ResourceDetail() {
 
   return (
     <Container className="mt-4">
-      <h2>Resource - {resource.title}</h2>
+      <h2>Resource: {resource.title}</h2>
       <p><strong>Topic:</strong> {resource.topic || "N/A"}</p>
       <p><strong>Type:</strong> {resource.type || "N/A"}</p>
       <p><strong>Source:</strong> {resource.source || "N/A"}</p>
@@ -33,9 +40,10 @@ function ResourceDetail() {
 
       <h4>Connections</h4>
       <ul>
-        <li><Link to={`/events`}>View Related Events</Link></li>
-        <li><Link to={`/locations`}>View Related Locations</Link></li>
+        <li><Link to="/events">View Related Events</Link></li>
+        <li><Link to="/locations">View Related Locations</Link></li>
       </ul>
+      <Link to="/resources">← Back to all resources</Link>
     </Container>
   );
 }

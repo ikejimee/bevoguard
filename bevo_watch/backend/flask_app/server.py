@@ -139,45 +139,35 @@ def fetch_locations():
     return list(locations.values())
 
 
-def fetch_resources():
-    resources = [
-        {
-            "id": "res_001",
-            "title": "How to Stay Safe in Low-Light Areas",
-            "topic": "robbery_prevention",
-            "source": "Ready.gov",
-            "type": "guide",
-            "published": "2025-09-03T00:00:00Z",
-            "last_updated": "2025-09-03T22:59:59Z",
+def fetch_resources(limit=10, query="disaster OR safety OR flood OR fire OR violence"):
+    """Fetch resource links dynamically from ReliefWeb API."""
+    print("🌍 Fetching resources from ReliefWeb...")
+    url = f"https://api.reliefweb.int/v1/reports?appname=BevoGuard&query[value]={query}&profile=full&limit={limit}"
+
+    try:
+        response = requests.get(url, timeout=10)
+        response.raise_for_status()
+        data = response.json().get("data", [])
+    except Exception as e:
+        print(f"⚠️ Failed to fetch ReliefWeb resources: {e}")
+        data = []
+
+    resources = []
+    for i, item in enumerate(data, start=1):
+        fields = item.get("fields", {})
+        resources.append({
+            "id": f"res_{i:03d}",
+            "title": fields.get("title", "Untitled"),
+            "source": ", ".join(src["name"] for src in fields.get("source", [])) if fields.get("source") else "ReliefWeb",
+            "url": fields.get("url", ""),
+            "type": "report",
+            "published": fields.get("date", {}).get("created", datetime.now().isoformat()),
             "page": 1,
-            "per_page": 20
-        },
-        {
-            "id": "res_002",
-            "title": "Flood Safety Checklist",
-            "topic": "flood_prevention",
-            "source": "Ready.gov",
-            "type": "checklist",
-            "published": "2025-09-02T00:00:00Z",
-            "last_updated": "2025-09-02T22:59:59Z",
-            "page": 1,
-            "per_page": 20
-        },
-        {
-            "id": "res_003",
-            "title": "Fire Evacuation Guide",
-            "topic": "fire_safety",
-            "source": "FEMA",
-            "type": "guide",
-            "published": "2025-09-01T00:00:00Z",
-            "last_updated": "2025-09-01T22:59:59Z",
-            "page": 1,
-            "per_page": 20
-        }
-    ]
+            "per_page": limit
+        })
 
     save_json("resources.json", resources)
-    print(f"✅ Saved {len(resources)} resources")
+    print(f"✅ Saved {len(resources)} ReliefWeb resources.")
     return resources
 
 
@@ -193,5 +183,5 @@ if __name__ == "__main__":
     print("🚀 Starting data scraping...\n")
     fetch_locations()
     fetch_austin_events()
-    fetch_resources()
+    fetch_resources(limit=10)
     print("\n✅ All model data saved into /data/")

@@ -2,8 +2,6 @@ stages:
   - check
   - test
 
-
-
 # --------------- CHECKS ---------------
 check-repo:
   stage: check
@@ -19,20 +17,19 @@ check-repo:
     - git branch
 
 # --------------- BACKEND TESTS ---------------
-
 backend-tests:
   stage: test
   image: python:3.11-slim
   variables:
-    BACKEND_PARENT: "$CI_PROJECT_DIR/bevo_watch/backend"   # parent of flask_app
-    PYTHONPATH: "$CI_PROJECT_DIR/bevo_watch/backend"       # allow `from flask_app...` imports
+    BACKEND_PARENT: "$CI_PROJECT_DIR/bevo_watch/backend"
+    PYTHONPATH: "$CI_PROJECT_DIR/bevo_watch/backend"
   before_script:
     - python --version
     - pip install --no-cache-dir -r "$BACKEND_PARENT/flask_app/requirements.txt"
     - pip install --no-cache-dir pytest
   script:
-    - cd "$BACKEND_PARENT"                                  # run pytest from the parent
-    - pytest -q flask_app/tests                             # target tests directory
+    - cd "$BACKEND_PARENT"
+    - pytest -q flask_app/tests
   cache:
     key: "pip-$CI_COMMIT_REF_SLUG"
     paths:
@@ -41,4 +38,29 @@ backend-tests:
     - if: $CI_PIPELINE_SOURCE == "push"
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
-    
+# --------------- FRONTEND TESTS ---------------
+frontend-tests:
+  stage: test
+  image: node:20-alpine
+  variables:
+    FRONTEND_DIR: "$CI_PROJECT_DIR/frontend"
+    CI: "true"
+  before_script:
+    - node --version
+    - npm --version
+    - cd "$FRONTEND_DIR"
+    - npm ci
+  script:
+    - npm test -- --watchAll=false --coverage
+  cache:
+    key: "npm-$CI_COMMIT_REF_SLUG"
+    paths:
+      - $FRONTEND_DIR/node_modules
+  artifacts:
+    when: always
+    paths:
+      - "$FRONTEND_DIR/coverage"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+

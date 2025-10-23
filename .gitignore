@@ -27,6 +27,7 @@ __pycache__/
 *.pyd
 venv/
 *.zip
+models.cpython-311.pyc 
 
 # Logs
 npm-debug.log*

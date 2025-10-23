@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link } from "react-router";
 import { Container, Spinner, Alert } from "react-bootstrap";
 
 function EventDetail() {
@@ -7,16 +7,23 @@ function EventDetail() {
   const [event, setEvent] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const baseURL = "http://api.bevoguard.me/events";
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/events/${id}`)
-      .then((res) => {
+    async function fetchEvent() {
+      setLoading(true);
+      try {
+        const res = await fetch(`${baseURL}/${id}`);
         if (!res.ok) throw new Error("Event not found");
-        return res.json();
-      })
-      .then((data) => setEvent(data.data))
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
+        const data = await res.json();
+        setEvent(data.data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchEvent();
   }, [id]);
 
   if (loading) return <Container className="mt-4"><Spinner animation="border" /></Container>;
@@ -25,17 +32,18 @@ function EventDetail() {
 
   return (
     <Container className="mt-4">
-      <h2>Event Report - #{event.id}</h2>
-      <p><strong>Type:</strong> {event.event_type}</p>
-      <p><strong>Description:</strong> {event.description || "None"}</p>
+      <h2>Event #{event.id} - {event.type}</h2>
+      <p><strong>Description:</strong> {event.description || "N/A"}</p>
       <p><strong>Severity:</strong> {event.severity || "N/A"}</p>
-      <p><strong>Date:</strong> {event.date ? new Date(event.date).toLocaleString() : "N/A"}</p>
+      <p><strong>Status:</strong> {event.status || "N/A"}</p>
+      <p><strong>Date:</strong> {event.date_to}</p>
 
       <h4>Connections</h4>
       <ul>
-        <li><Link to={`/resources`}>View Related Resources</Link></li>
-        <li><Link to={`/locations`}>View Related Locations</Link></li>
+        <li><Link to="/resources">View Related Resources</Link></li>
+        <li><Link to="/locations">View Related Locations</Link></li>
       </ul>
+      <Link to="/events">← Back to all events</Link>
     </Container>
   );
 }

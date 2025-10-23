@@ -1,5 +1,5 @@
 import React from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router';
 import NavigationBar from './components/NavigationBar';
 import Home from './pages/Home';
 // Location pages
@@ -20,27 +20,74 @@ function App() {
   return (
     <>
       <NavigationBar />
-      <div className="container mt-4">
-        <Routes>
-          {/* Home */}
-          <Route path="/" element={<Home />} />
+      <Routes>
+        {/* Home */}
+        <Route path="/" element={<Home />} />
 
-          {/* Locations */}
-          <Route path="/locations" element={<LocationsList />} />
-          <Route path="/locations/:id" element={<LocationDetail />} />
+        {/* Locations */}
+        <Route
+          path="/locations"
+          element={
+            <div className="container mt-4">
+              <LocationsList />
+            </div>
+          }
+        />
+        <Route
+          path="/locations/:id"
+          element={
+            <div className="container mt-4">
+              <LocationDetail />
+            </div>
+          }
+        />
 
-          {/* Events */}
-          <Route path="/events" element={<EventsList />} />
-          <Route path="/events/:id" element={<EventDetail />} />
+        {/* Events */}
+        <Route
+          path="/events"
+          element={
+            <div className="container mt-4">
+              <EventsList />
+            </div>
+          }
+        />
+        <Route
+          path="/events/:id"
+          element={
+            <div className="container mt-4">
+              <EventDetail />
+            </div>
+          }
+        />
 
-          {/* Resources */}
-          <Route path="/resources" element={<ResourcesList />} />
-          <Route path="/resources/:id" element={<ResourceDetail />} />
+        {/* Resources */}
+        <Route
+          path="/resources"
+          element={
+            <div className="container mt-4">
+              <ResourcesList />
+            </div>
+          }
+        />
+        <Route
+          path="/resources/:id"
+          element={
+            <div className="container mt-4">
+              <ResourceDetail />
+            </div>
+          }
+        />
 
-          {/* About */}
-          <Route path="/about" element={<About />} />
-        </Routes>
-      </div>
+        {/* About */}
+        <Route
+          path="/about"
+          element={
+            <div className="container mt-4">
+              <About />
+            </div>
+          }
+        />
+      </Routes>
     </>
   );
 }

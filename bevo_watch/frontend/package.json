@@ -12,7 +12,8 @@
     "react": "^19.1.1",
     "react-bootstrap": "^2.10.10",
     "react-dom": "^19.1.1",
-    "react-router-dom": "^7.9.3",
+    "react-router": "^7.9.4",
+    "react-router-dom": "^7.9.4",
     "react-scripts": "5.0.1",
     "web-vitals": "^2.1.4"
   },
@@ -20,7 +21,8 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "test:unit": "react-scripts test --watchAll=false --coverage",
+    "test:selenium": "start-server-and-test start http://localhost:3000 'jest src/pages/Tests/Acceptance.test.js'"
   },
   "eslintConfig": {
     "extends": [
@@ -39,5 +41,12 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "chai": "^6.2.0",
+    "chromedriver": "^141.0.4",
+    "mocha": "^11.7.4",
+    "selenium-webdriver": "^4.37.0",
+    "start-server-and-test": "^2.1.2"
   }
 }

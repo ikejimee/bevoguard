@@ -162,6 +162,13 @@ This platform promotes civic engagement by making city data accessible, actionab
 ### Link to website
 - https://bevoguard.me/
 
+### Link to backend API (test http://api.bevoguard.me/health)
+- http://api.bevoguard.me/
+
+### Link to API docs
+- https://cs373-fall-2025.slack.com/archives/C09G9KADTPG/p1759290220938859
+
+
 ### Estimated completion time for each member (hours: int)
 - Gautham: 10 hours
 - Daniel: 10 hours

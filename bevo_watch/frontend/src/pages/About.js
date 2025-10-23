@@ -1,6 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { Card, Row, Col } from "react-bootstrap";
 import "../styles/members.css";
+import MapView from "../components/MapView";
+import HeatMapView from "../components/HeatmapView";
+import SatelliteImageView from "../components/SatelliteImageView";
+import WeatherWidget from "../components/WeatherWidget";
+import ResourcesMedia from "../components/ResourcesMedia";
 
 const members = [
   {
@@ -113,6 +118,41 @@ function About() {
 
   return (
     <div className="container mt-4">
+      <h4>Interactive Safety Map (Preview)</h4>
+      <p>Below is a live preview of the interactive map showing Austin safety data from our backend.</p>
+      <MapView />
+      
+      <h4 style={{ marginTop: "2rem" }}>Crime & Disaster Heatmap (Density Visualization)</h4>
+      <p>
+        This heatmap visualizes event frequency and severity across Austin.
+        Hotter areas indicate higher incident density.
+      </p>
+      <HeatMapView />
+
+      <h4 style={{ marginTop: "2rem" }}>Location Media (Satellite & Weather)</h4>
+      <p>Below are live satellite views and weather updates for selected locations in Texas.</p>
+
+      <Row className="mb-4">
+        <Col md={6}>
+          <SatelliteImageView location="GIDDINGS" />
+        </Col>
+        <Col md={6} className="d-flex justify-content-center align-items-center">
+          <WeatherWidget location="GIDDINGS" />
+        </Col>
+      </Row>
+
+      <Row className="mb-4">
+        <Col md={6}>
+          <SatelliteImageView location="AUSTIN" />
+        </Col>
+        <Col md={6} className="d-flex justify-content-center align-items-center">
+          <WeatherWidget location="AUSTIN" />
+        </Col>
+      </Row>
+
+      <h4 style={{ marginTop: "2rem" }}>Global Safety Resources</h4>
+      <ResourcesMedia />
+
       <h2>About BevoGuard</h2>
       <p>
       BevoGuard is a web application designed to help new Texas residents like

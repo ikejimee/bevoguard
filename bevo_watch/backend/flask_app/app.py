@@ -2,7 +2,11 @@ import os
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 from dotenv import load_dotenv
-from .models import db, Location, Event, Resource
+try:
+    from .models import db, Location, Event, Resource  # when running as a package
+except ImportError:
+    from models import db, Location, Event, Resource   # when running as a module
+    
 from sqlalchemy.orm import Query
 
 load_dotenv()

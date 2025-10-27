@@ -1,6 +1,4 @@
-import app
-
-application = app.api
+from app import app as application
 
 if __name__ == "__main__":
-    app.api.run(port=5000, debug=True)
+    application.run(port=5000, debug=True)

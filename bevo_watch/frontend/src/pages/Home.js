@@ -8,9 +8,9 @@ function Home() {
     <div className="home-background d-flex align-items-center">
       <div fluid className="text-center py-5">
         <div className="title">
-          <h1 className="display-4 fw-bold mb-4">Welcome to BevoWatch</h1>
+          <h1 className="display-4 fw-bold mb-4">Welcome to BevoGuard</h1>
           <p className="lead mb-5">
-            BevoWatch helps new Texas residents — from students to seniors —
+            BevoGuard helps new Texas residents — from students to seniors —
             understand safety in their neighborhoods. Explore real-time events,
             safety resources, and local area insights all in one place.
           </p>

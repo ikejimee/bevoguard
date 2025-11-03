@@ -7,7 +7,7 @@ function EventDetail() {
   const [event, setEvent] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const baseURL = "http://api.bevoguard.me/events";
+  const baseURL = "https://api.bevoguard.me/events";
 
   useEffect(() => {
     async function fetchEvent() {

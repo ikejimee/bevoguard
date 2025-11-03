@@ -31,7 +31,7 @@ describe("Bevo Watch Selenium E2E Tests", () => {
       5000
     );
     const text = await el.getText();
-    expect(text).toContain("Welcome to BevoWatch");
+    expect(text).toContain("Welcome to BevoGuard");
   });
 
   // 2. Locations page header exists

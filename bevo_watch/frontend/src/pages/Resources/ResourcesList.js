@@ -11,7 +11,7 @@ function ResourcesList() {
   const [sortBy, setSortBy] = useState("last_updated");
   const [order, setOrder] = useState("desc");
 
-  const baseURL = "http://api.bevoguard.me/resources";
+  const baseURL = "https://api.bevoguard.me/resources";
 
   useEffect(() => {
     async function fetchResources() {

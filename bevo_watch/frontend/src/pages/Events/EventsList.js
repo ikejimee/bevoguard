@@ -11,7 +11,7 @@ function EventsList() {
   const [sortBy, setSortBy] = useState("date");
   const [order, setOrder] = useState("desc");
 
-  const baseURL = "http://api.bevoguard.me/events";
+  const baseURL = "https://api.bevoguard.me/events";
 
   useEffect(() => {
     async function fetchEvents() {

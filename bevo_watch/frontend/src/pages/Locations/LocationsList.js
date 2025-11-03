@@ -11,7 +11,7 @@ function LocationsList() {
   const [sortBy, setSortBy] = useState("name");
   const [order, setOrder] = useState("asc");
 
-  const baseURL = "http://api.bevoguard.me/locations";
+  const baseURL = "https://api.bevoguard.me/locations";
 
   useEffect(() => {
     async function fetchLocations() {

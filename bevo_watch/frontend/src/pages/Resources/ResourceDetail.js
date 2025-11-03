@@ -7,7 +7,7 @@ function ResourceDetail() {
   const [resource, setResource] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const baseURL = "http://api.bevoguard.me/resources";
+  const baseURL = "https://api.bevoguard.me/resources";
 
   useEffect(() => {
     async function fetchResource() {

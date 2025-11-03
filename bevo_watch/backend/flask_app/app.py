@@ -51,7 +51,7 @@ def _compute_database_uri() -> str:
 load_dotenv()
 
 api = Flask(__name__)
-CORS(api)
+CORS(api, resources={r"/*": {"origins": "*"}})
 
 # DB_ENGINE = os.getenv("DB_ENGINE", "postgresql")
 # DB_USER = os.getenv("DB_USER")

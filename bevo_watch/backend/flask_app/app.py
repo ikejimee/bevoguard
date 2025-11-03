@@ -1,4 +1,5 @@
 import os
+import sys
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 from dotenv import load_dotenv
@@ -14,16 +15,24 @@ from sqlalchemy.orm import Query
 def _compute_database_uri() -> str:
     """
     Build a safe SQLALCHEMY_DATABASE_URI:
-    1) Use DATABASE_URL or SQLALCHEMY_DATABASE_URI if provided.
-    2) Else, try to build Postgres URL from parts, only adding :port if set.
-    3) Else, fall back to SQLite (in-memory for testing; file for dev).
+    1) In tests, force in-memory SQLite.
+    2) If DATABASE_URL / SQLALCHEMY_DATABASE_URI is set, use it.
+    3) Else assemble Postgres from parts (include :port only if numeric).
+    4) Else fallback to local SQLite file.
     """
-    # 1) Full URL provided?
+    # 1) Tests: detected either via FLASK_ENV=testing or pytest import
+    if os.getenv("FLASK_ENV") == "testing" or "pytest" in sys.modules:
+        return "sqlite:///:memory:"
+
+    # 2) Full URL provided?
     direct = os.getenv("DATABASE_URL") or os.getenv("SQLALCHEMY_DATABASE_URI")
     if direct:
         return direct
 
-    # 2) Assemble from parts if we have enough
+    # 3) Assemble from parts
+    # Pick ONE driver you actually intend to use:
+    #   - "postgresql+psycopg"   -> psycopg v3
+    #   - "postgresql+psycopg2"  -> psycopg2 (binary)
     engine = os.getenv("DB_ENGINE", "postgresql+psycopg2")
     user   = os.getenv("DB_USER")
     pwd    = os.getenv("DB_PASSWORD") or ""
@@ -32,19 +41,15 @@ def _compute_database_uri() -> str:
     name   = os.getenv("DB_NAME")
 
     if user and host and name:
-        # Build host[:port]
         hostpart = host
         if port:
             try:
-                hostpart = f"{host}:{int(port)}"   # only include a numeric port
+                hostpart = f"{host}:{int(port)}"  # include only numeric port
             except ValueError:
-                pass  # ignore non-numeric port rather than crashing
-
+                pass
         return f"{engine}://{user}:{pwd}@{hostpart}/{name}"
 
-    # 3) Safe fallback (prevents import-time failure)
-    if os.getenv("FLASK_ENV") == "testing":
-        return "sqlite:///:memory:"
+    # 4) Dev fallback (prevents import-time failure)
     return "sqlite:///app.db"
 
 

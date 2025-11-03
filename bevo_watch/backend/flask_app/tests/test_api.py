@@ -1,8 +1,13 @@
 # backend/flask_app/tests/test_api.py
 import pytest
+import sys
+import os
 
-from flask_app.app import api
-from flask_app.models import db, Resource, Event, Location
+parent_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(parent_dir)
+
+from app import api
+from models import db, Resource, Event, Location
 
 @pytest.fixture(scope="function")
 def client():

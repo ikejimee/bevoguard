@@ -9,21 +9,60 @@ except ImportError:
     
 from sqlalchemy.orm import Query
 
+
+
+def _compute_database_uri() -> str:
+    """
+    Build a safe SQLALCHEMY_DATABASE_URI:
+    1) Use DATABASE_URL or SQLALCHEMY_DATABASE_URI if provided.
+    2) Else, try to build Postgres URL from parts, only adding :port if set.
+    3) Else, fall back to SQLite (in-memory for testing; file for dev).
+    """
+    # 1) Full URL provided?
+    direct = os.getenv("DATABASE_URL") or os.getenv("SQLALCHEMY_DATABASE_URI")
+    if direct:
+        return direct
+
+    # 2) Assemble from parts if we have enough
+    engine = os.getenv("DB_ENGINE", "postgresql+psycopg2")
+    user   = os.getenv("DB_USER")
+    pwd    = os.getenv("DB_PASSWORD") or ""
+    host   = os.getenv("DB_HOST")
+    port   = os.getenv("DB_PORT")
+    name   = os.getenv("DB_NAME")
+
+    if user and host and name:
+        # Build host[:port]
+        hostpart = host
+        if port:
+            try:
+                hostpart = f"{host}:{int(port)}"   # only include a numeric port
+            except ValueError:
+                pass  # ignore non-numeric port rather than crashing
+
+        return f"{engine}://{user}:{pwd}@{hostpart}/{name}"
+
+    # 3) Safe fallback (prevents import-time failure)
+    if os.getenv("FLASK_ENV") == "testing":
+        return "sqlite:///:memory:"
+    return "sqlite:///app.db"
+
+
 load_dotenv()
 
 api = Flask(__name__)
 CORS(api)
 
-DB_ENGINE = os.getenv("DB_ENGINE", "postgresql")
-DB_USER = os.getenv("DB_USER")
-DB_PASSWORD = os.getenv("DB_PASSWORD")
-DB_HOST = os.getenv("DB_HOST")
-DB_PORT = os.getenv("DB_PORT")
-DB_NAME = os.getenv("DB_NAME")
+# DB_ENGINE = os.getenv("DB_ENGINE", "postgresql")
+# DB_USER = os.getenv("DB_USER")
+# DB_PASSWORD = os.getenv("DB_PASSWORD")
+# DB_HOST = os.getenv("DB_HOST")
+# DB_PORT = os.getenv("DB_PORT")
+# DB_NAME = os.getenv("DB_NAME")
 
-DATABASE_URL = f"{DB_ENGINE}://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
+# DATABASE_URL = f"{DB_ENGINE}://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
 
-api.config["SQLALCHEMY_DATABASE_URI"] = DATABASE_URL
+api.config["SQLALCHEMY_DATABASE_URI"] = _compute_database_uri()
 api.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 # bind db to the API

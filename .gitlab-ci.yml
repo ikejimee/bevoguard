@@ -23,15 +23,15 @@ backend-tests:
   variables:
     BACKEND_PARENT: "$CI_PROJECT_DIR/bevo_watch/backend"
     PYTHONPATH: "$CI_PROJECT_DIR/bevo_watch/backend"
-    FLASK_ENV: "testing"                         # ensure your app picks test mode
-    SQLALCHEMY_DATABASE_URI: "sqlite:///:memory:"  # force in-memory SQLite in CI
+    FLASK_ENV: "testing"              # force SQLite in your _compute_database_uri()
   before_script:
     - python --version
-    - pip install --no-cache-dir -r "$BACKEND_PARENT/flask_app/requirements.txt"
+    - pip install --no-cache-dir -r "$BACKEND_PARENT/requirements.txt"
+    # if pytest isn't in requirements.txt, keep this next line:
     - pip install --no-cache-dir pytest
   script:
     - cd "$BACKEND_PARENT"
-    - pytest -q flask_app/tests --maxfail=1
+    - pytest -q flask_app/tests --maxfail=1 --disable-warnings -rA
   cache:
     key: "pip-$CI_COMMIT_REF_SLUG"
     paths:
@@ -42,11 +42,10 @@ backend-tests:
       junit: report.xml
     paths:
       - report.xml
-  after_script:
-    - pytest -q flask_app/tests --junitxml=report.xml || true
   rules:
     - if: $CI_PIPELINE_SOURCE == "push"
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
 
 
 # --------------- FRONTEND TESTS ---------------

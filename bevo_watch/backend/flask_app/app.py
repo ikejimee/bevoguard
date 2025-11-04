@@ -73,6 +73,13 @@ api.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 # bind db to the API
 db.init_app(api)
 
+# NEW (create tables if they don't exist)
+with api.app_context():
+    try:
+        db.create_all()
+    except Exception as e:
+        api.logger.exception("DB init failed")
+
 @api.route("/")
 def main_route():
     return jsonify({"message": "Bevo Watch API is running"}), 200

@@ -13,7 +13,7 @@ services:
   backend:
     build: ./backend       # folder that contains your backend Dockerfile
     expose:
-      - "5000"             # internal only (gateway will talk to it)
+      - "80"             # internal only (gateway will talk to it)
     environment:
       # Optional: if you use envs (EB will inject these automatically if set)
       - DB_ENGINE=${DB_ENGINE}

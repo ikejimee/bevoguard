@@ -8,7 +8,7 @@ try:
 except ImportError:
     from models import db, Location, Event, Resource   # when running as a module
     
-from sqlalchemy.orm import Query
+from sqlalchemy.orm import Query, joinedload 
 
 
 
@@ -151,6 +151,10 @@ def get_pagination_info(page: int, per_page: int, total_items: int) -> dict:
         "has_next": has_next
     }
     
+    
+def _parse_include() -> set[str]:
+    raw_include = request.args.get("include", "")
+    return {part.strip().lower() for part in raw_include.split(",") if part.strip()}
 
 # Sorting/filtering helper methods (phase III)
 
@@ -175,12 +179,27 @@ def get_locations():
 
 @api.route('/locations/<int:location_id>', methods=["GET"]) # fix
 def get_location_by_id(location_id):
-    location_item = Location.query.get(location_id)
+    includes = _parse_include() # for the resources, events relationships
+    
+    query = Location.query 
+    if "events" in includes:
+        query = query.options(joinedload(Location.events))
+    if "resources" in includes:
+        query = query.options(joinedload(Location.resources))
+    
+    location_item = query.get(location_id)
     
     if not location_item:
         return {"error": "Location not found"}, 404
+    
+    data = location_item.to_dict()
+    
+    if "events" in includes:
+        data["events"] = [event.to_dict() for event in location_item.events]
+    if "resources" in includes:
+        data["resources"] = [res.to_dict() for res in location_item.resources]
 
-    return {"data": location_item.to_dict()}, 200
+    return {"data": data}, 200
 
 
 #---------EVENT--------
@@ -204,12 +223,27 @@ def get_events():
 
 @api.route('/events/<int:event_id>', methods=["GET"]) # fix
 def get_event_by_id(event_id):
-    event_item = Event.query.get(event_id)
+    includes = _parse_include() # for the resource, locations relationships
+    
+    query = Event.query
+    if "locations" in includes:
+        query = query.options(joinedload(Event.locations))
+    if "resources" in includes:
+        query = query.options(joinedload(Event.resources))
+        
+    event_item = query.get(event_id)
     
     if not event_item:
         return {"error": "Event not found"}, 404
 
-    return {"data": event_item.to_dict()}, 200
+    data = event_item.to_dict()
+    
+    if "locations" in includes:
+        data["locations"] = [loc.to_dict() for loc in event_item.locations]
+    if "resources" in includes:
+        data["resources"] = [res.to_dict() for res in event_item.resources]
+        
+    return {"data": data}, 200
 
 
 #------RESOURCE--------
@@ -233,12 +267,27 @@ def get_resources():
 
 @api.route('/resources/<int:resource_id>', methods=["GET"]) # fix
 def get_resource_by_id(resource_id):
-    resource_item = Resource.query.get(resource_id)
+    includes = _parse_include() # for the events, locations relationships
+    
+    query = Resource.query
+    if "events" in includes:
+        query = query.options(joinedload(Resource.events))
+    if "locations" in includes:
+        query = query.options(joinedload(Resource.locations))  
+    
+    resource_item = query.get(resource_id)
     
     if not resource_item:
         return {"error": "Resource not found"}, 404
+    
+    data = resource_item.to_dict()
+    
+    if "events" in includes:
+        data["events"] = [event.to_dict() for event in resource_item.events]
+    if "locations" in includes:
+        data["locations"] = [loc.to_dict() for loc in resource_item.locations]
 
-    return {"data": resource_item.to_dict()}, 200
+    return {"data": data}, 200
 
 
 

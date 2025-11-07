@@ -1,7 +1,9 @@
 import json
 from datetime import datetime
-from .app import api, db
-from .models import Resource, Event, Location
+from app import api, db
+from models import Resource, Event, Location
+
+
 import os
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 def load_json(filename):

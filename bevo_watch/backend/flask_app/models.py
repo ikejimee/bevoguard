@@ -3,7 +3,7 @@ from flask_sqlalchemy import SQLAlchemy
 
 db = SQLAlchemy()
 
-# Many-to-many: Resources <-> Events
+# Many-to-many: Resources <->
 resource_event = db.Table(
     'resource_event',
     db.Column('resource_id', db.Integer, db.ForeignKey('resources.id'), primary_key=True),

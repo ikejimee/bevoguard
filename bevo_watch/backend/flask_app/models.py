@@ -32,7 +32,7 @@ class Resource(db.Model):
     title = db.Column(db.String(255), nullable=False)
     topic = db.Column(db.String(100))
     source = db.Column(db.String(255))
-    type = db.Column(db.Enum('guide', 'checklist', 'video', 'hotline', name='resource_type'))
+    type = db.Column(db.String(32), nullable=True)
     published = db.Column(db.DateTime, default=datetime.utcnow)
     last_updated = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     page = db.Column(db.Integer)

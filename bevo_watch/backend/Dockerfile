@@ -7,7 +7,7 @@
 # EXPOSE 80
 # CMD ["gunicorn", "-b", ":80", "flask_app.app:api"]
 
-FROM python:latest
+FROM python:3.11-slim
 
 COPY ./requirements.txt .
 

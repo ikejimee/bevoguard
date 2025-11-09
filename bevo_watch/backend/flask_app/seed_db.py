@@ -1,7 +1,14 @@
 import json
 from datetime import datetime
 from app import api, db
-from models import Resource, Event, Location
+from models import (
+    Resource, Event, Location,
+    link_event_to_location,
+    link_resource_to_event,
+    link_resource_to_location 
+)
+import re
+
 
 
 import os
@@ -10,6 +17,13 @@ def load_json(filename):
     filepath = os.path.join(DATA_DIR, filename)
     with open(filepath, "r") as f:
         return json.load(f)
+
+def extract_keywords(text):
+    if not text:
+        return []
+    words = re.findall(r"[a-zA-Z]+", text.lower())
+    return words
+
 def seed_resources():
     print("Inserting resources...")
     resources = load_json("resources.json")
@@ -17,6 +31,7 @@ def seed_resources():
         published = r.get("published")
         last_updated = r.get("last_updated")
         resource = Resource(
+            external_id=r["id"],
             title=r["title"],
             topic=r.get("topic"),
             source=r.get("source"),
@@ -26,6 +41,7 @@ def seed_resources():
             page=r.get("page"),
             per_page=r.get("per_page")
         )
+        resource.keywords = extract_keywords(resource.title)
         db.session.add(resource)
     db.session.commit()
     print(f"Inserted {len(resources)} resources")
@@ -34,6 +50,7 @@ def seed_locations():
     locations = load_json("locations.json")
     for l in locations:
         location = Location(
+            external_id=l["id"],
             name=l["name"],
             city=l.get("city"),
             limit=l.get("limit"),
@@ -64,8 +81,8 @@ def seed_events():
     for e in events:
         df = parse_date(e.get("date_from"))
         dt = parse_date(e.get("date_to"))
-        e.pop("location_id", None) # Remove location_id if exists
         event = Event(
+            external_id=e["id"], 
             type=e.get("type"),
             severity=map_severity(e.get("severity")),
             status=map_status(e.get("status")),
@@ -74,31 +91,51 @@ def seed_events():
             page=e.get("page"),
             per_page=e.get("per_page")
         )
-        # Try to match with a location based on naming similarity
-        possible_location = None
-        if "loc_" in e.get("id", ""):
-            possible_location = Location.query.filter(
-                Location.name.ilike(f"%{e.get('id').replace('event_', '').strip()}%")
-            ).first()
-        if not possible_location:
-            possible_location = Location.query.first()  # fallback
-        if possible_location:
-            event.locations.append(possible_location)
+
+        loc_ext_id = e.get("location_id")  # e.g., "loc_8"
+        if loc_ext_id:
+            loc = Location.query.filter_by(external_id=loc_ext_id).first()
+            if loc:
+                link_event_to_location(event, loc)
         db.session.add(event)
     db.session.commit()
     print(f"Inserted {len(events)} events and linked them to locations")
-def link_resources_to_events():
-    print("Linking resources to events for demo...")
-    events = Event.query.all()
+     
+def link_resources_to_events_and_locations():
+    print("Linking resources to events & locations...")
+
     resources = Resource.query.all()
-    if events and resources:
-        for e in events:
-            for r in resources[:2]:  # Link first 2 resources to each event
-                if r not in e.resources:
-                    e.resources.append(r)
-        db.session.commit()
-        print(f"Linked {len(resources[:2])} resources to {len(events)} events")
-        
+    events = Event.query.all()
+    locations = Location.query.all()
+
+    # Create lookup maps
+    events_by_type = {
+        "crime": [e for e in events if e.type == "crime"],
+        "weather": [e for e in events if e.type == "weather"],
+        "traffic": [e for e in events if e.type == "traffic"]
+    }
+
+    for resource in resources:
+        # --- 1) Match resource to events by topic ---
+        if resource.topic in events_by_type:
+            for event in events_by_type[resource.topic]:
+                link_resource_to_event(resource, event)
+
+                # Also link resource to all locations of that event
+                for loc in event.locations:
+                    link_resource_to_location(resource, loc)
+
+        # --- 2) Match resource to locations by keyword overlap with risk text ---
+        keywords = set((resource.keywords or []) + ([resource.topic] if resource.topic else []))
+
+        for loc in locations:
+            risk_words = set(extract_keywords(loc.risk or ""))
+            if keywords & risk_words:
+                link_resource_to_location(resource, loc)
+
+    db.session.commit()
+    print("Completed: Resource ↔ Event ↔ Location linking.")
+
 def map_severity(value):
     if isinstance(value, (int, float, str)) and str(value).isdigit():
         level = int(value)
@@ -131,9 +168,10 @@ def map_status(value):
 if __name__ == "__main__":
     with api.app_context():
         print("\n Seeding database from scraped JSON data...\n")
+        db.drop_all()
         db.create_all()
         seed_resources()
         seed_locations()
         seed_events()
-        link_resources_to_events()
+        link_resources_to_events_and_locations()
         print("\nDatabase successfully seeded with full relationships!")

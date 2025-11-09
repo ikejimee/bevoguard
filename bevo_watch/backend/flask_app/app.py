@@ -136,7 +136,6 @@ def get_pagination_info(page: int, per_page: int, total_items: int) -> dict:
     Builds pagination JSON info for page info like total pages, current page, per page, page, has_next, has_prev 
     """
     total_pages = (total_items + per_page - 1) // per_page  # ceiling division
-    
     # safety check
     if total_pages < 1:
         total_pages = 1
@@ -315,9 +314,7 @@ def get_resource_by_id(resource_id):
     return {"data": data}, 200
 
 
-
-
 if __name__ == "__main__":
-    with api.app_context(): # local only!!
+    with api.app_context():
         db.create_all()
     api.run(port=5000, debug=True)

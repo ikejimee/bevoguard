@@ -29,12 +29,14 @@ class Resource(db.Model):
     __tablename__ = 'resources'
 
     id = db.Column(db.Integer, primary_key=True)
+    external_id = db.Column(db.String(64), unique=True, index=True)
     title = db.Column(db.String(255), nullable=False)
     topic = db.Column(db.String(100))
     source = db.Column(db.String(255))
     type = db.Column(db.String(32), nullable=True)
     published = db.Column(db.DateTime, default=datetime.utcnow)
     last_updated = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    keywords = db.Column(db.JSON)
     page = db.Column(db.Integer)
     per_page = db.Column(db.Integer)
 
@@ -48,12 +50,14 @@ class Resource(db.Model):
     def to_dict(self):
         return {
             "id": self.id,
+            "external_id": self.external_id,
             "title": self.title,
             "topic": self.topic,
             "source": self.source,
             "type": self.type,
             "published": self.published.isoformat() if self.published else None,
             "last_updated": self.last_updated.isoformat() if self.last_updated else None,
+            "keywords": self.keywords or [],
             "page": self.page,
             "per_page": self.per_page
         }
@@ -63,6 +67,7 @@ class Event(db.Model):
     __tablename__ = 'events'
 
     id = db.Column(db.Integer, primary_key=True)
+    external_id = db.Column(db.String(64), unique=True, index=True)
     type = db.Column(db.Enum('crime', 'traffic', 'weather', name='event_type'))
     severity = db.Column(db.Enum('very low', 'low', 'medium', 'high', 'severe', name='severity_level'))
     status = db.Column(db.Enum('active', 'resolved', name='current_status_of_event'))
@@ -81,6 +86,7 @@ class Event(db.Model):
     def to_dict(self):
         return {
             "id": self.id,
+            "external_id": self.external_id,
             "type": self.type,
             "severity": self.severity,
             "status": self.status,
@@ -95,6 +101,7 @@ class Location(db.Model):
     __tablename__ = 'locations'
 
     id = db.Column(db.Integer, primary_key=True)
+    external_id = db.Column(db.String(64), unique=True, index=True)
     name = db.Column(db.String(255), nullable=False)
     city = db.Column(db.String(255))
     limit = db.Column(db.Integer)
@@ -116,6 +123,7 @@ class Location(db.Model):
     def to_dict(self):
         return {
             "id": self.id,
+            "external_id": self.external_id,
             "name": self.name,
             "city": self.city,
             "limit": self.limit,

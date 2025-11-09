@@ -3,6 +3,8 @@ import sys
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 from dotenv import load_dotenv
+from utils_search import apply_search, build_highlights
+
 try:
     from .models import db, Location, Event, Resource  # when running as a package
 except ImportError:
@@ -159,23 +161,30 @@ def _parse_include() -> set[str]:
 # Sorting/filtering helper methods (phase III)
 
 #------LOCATION--------
-
-@api.route('/locations', methods=["GET"]) # fix
+@api.route('/locations', methods=["GET"])
 def get_locations():
+    q = request.args.get("q", "")
     page, per_page = get_pagination_params()
-    
+
     query = Location.query
-    total_items = query.count() # total items before pagination (no of rows)
+    query, fields = apply_search(query, Location, q,
+        fields=["name", "city", "risk"]
+    )
+
+    total_items = query.count()
     current_page_rows = apply_pagination(query, page, per_page)
-    
-    page_info = []
-    for loc in current_page_rows:
-        page_info.append(loc.to_dict())
-    
-    pagination_info = get_pagination_info(page, per_page, total_items)
-   
-    return {"data": page_info,
-            "pagination": pagination_info}, 200
+
+    items = [l.to_dict() for l in current_page_rows]
+    highlights = build_highlights(current_page_rows, q, fields)
+
+    pagination = get_pagination_info(page, per_page, total_items)
+
+    return {
+        "items": items,
+        "pagination": pagination,
+        "applied": {"q": q},
+        "highlights": highlights
+    }, 200
 
 @api.route('/locations/<int:location_id>', methods=["GET"]) # fix
 def get_location_by_id(location_id):
@@ -203,23 +212,31 @@ def get_location_by_id(location_id):
 
 
 #---------EVENT--------
-
-@api.route('/events', methods=["GET"]) # fix
+@api.route('/events', methods=["GET"])
 def get_events():
+    q = request.args.get("q", "")
     page, per_page = get_pagination_params()
-    
+
     query = Event.query
-    total_items = query.count() # total items before pagination (no of rows)
+
+    query, fields = apply_search(query, Event, q,
+        fields=["type", "severity", "status"]
+    )
+
+    total_items = query.count()
     current_page_rows = apply_pagination(query, page, per_page)
-    
-    page_info = []
-    for event in current_page_rows:
-        page_info.append(event.to_dict())
-    
-    pagination_info = get_pagination_info(page, per_page, total_items)
-   
-    return {"data": page_info,
-            "pagination": pagination_info}, 200
+
+    items = [e.to_dict() for e in current_page_rows]
+    highlights = build_highlights(current_page_rows, q, fields)
+
+    pagination = get_pagination_info(page, per_page, total_items)
+
+    return {
+        "items": items,
+        "pagination": pagination,
+        "applied": {"q": q},
+        "highlights": highlights
+    }, 200
 
 @api.route('/events/<int:event_id>', methods=["GET"]) # fix
 def get_event_by_id(event_id):
@@ -247,23 +264,31 @@ def get_event_by_id(event_id):
 
 
 #------RESOURCE--------
-
-@api.route('/resources', methods=["GET"]) # fix
+@api.route('/resources', methods=["GET"])
 def get_resources():
+    q = request.args.get("q", "")
     page, per_page = get_pagination_params()
-    
+
     query = Resource.query
-    total_items = query.count() # total items before pagination (no of rows)
+    query, fields = apply_search(query, Resource, q,
+        fields=["title", "topic", "source"]
+    )
+
+    total_items = query.count()
     current_page_rows = apply_pagination(query, page, per_page)
-    
-    page_info = []
-    for res in current_page_rows:
-        page_info.append(res.to_dict())
-    
-    pagination_info = get_pagination_info(page, per_page, total_items)
-   
-    return {"data": page_info,
-            "pagination": pagination_info}, 200
+
+    items = [r.to_dict() for r in current_page_rows]
+    highlights = build_highlights(current_page_rows, q, fields)
+
+    pagination = get_pagination_info(page, per_page, total_items)
+
+    return {
+        "items": items,
+        "pagination": pagination,
+        "applied": {"q": q},
+        "highlights": highlights
+    }, 200
+
 
 @api.route('/resources/<int:resource_id>', methods=["GET"]) # fix
 def get_resource_by_id(resource_id):

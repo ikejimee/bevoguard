@@ -90,7 +90,10 @@ function EventDetail() {
           <Card className="mb-3 shadow-sm">
             <Card.Body>
               <Card.Title>☁️ Weather Conditions</Card.Title>
-              <WeatherWidget location={event.location_name || "Austin"} />
+              <WeatherWidget
+                location={event.location_name || "Austin"}
+                date={event.date_to || event.date_from}
+              />
             </Card.Body>
           </Card>
         </Col>

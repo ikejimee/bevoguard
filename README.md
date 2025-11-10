@@ -154,7 +154,8 @@ This platform promotes civic engagement by making city data accessible, actionab
 - 
 
 ### Project leaders (one per phase, pick and describe responsibilities)
-- 
+- Bethany
+- Helped deploy the backend to AWS EC2, created user stories, created pagination helper functions, created endpoints in the backend that return the requested formatted JSON data, created the tests for the endpoints, created the docker-compose.yml and Dockerfile for the backend, updated the makefile accordingly and helped created the UML diagram.
 
 ### Link to GitLab pipelines
 - https://gitlab.com/danieln.guyen/cs373-fall-2025-55090_04/-/pipelines
@@ -166,7 +167,7 @@ This platform promotes civic engagement by making city data accessible, actionab
 - https://api.bevoguard.me/
 
 ### Link to API docs
-- https://cs373-fall-2025.slack.com/archives/C09G9KADTPG/p1759290220938859
+- https://documenter.getpostman.com/view/48831577/2sB3QFRCmp
 
 
 ### Estimated completion time for each member (hours: int)
@@ -179,7 +180,7 @@ This platform promotes civic engagement by making city data accessible, actionab
 - Gautham: 
 - Daniel: 
 - Seher: 
-- Bethany: 
+- Bethany: 25 hours
 
 ### Comments
-- 
+- N/A

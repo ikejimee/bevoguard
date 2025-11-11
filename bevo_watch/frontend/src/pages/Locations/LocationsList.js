@@ -26,8 +26,8 @@ function LocationsList() {
         });
         const response = await fetch(`${baseURL}?${params}`);
         const result = await response.json();
-        setLocations(result.data);
-        setPagination(result.pagination);
+        setLocations(result.items || []);
+        setPagination(result.pagination || {});
       } catch (err) {
         console.error("Error fetching locations:", err);
       } finally {

@@ -135,3 +135,16 @@ class Location(db.Model):
             "page": self.page,
             "per_page": self.per_page
         }
+
+# ---------- LINKING HELPERS ----------
+def link_event_to_location(event, location):
+    if location not in event.locations:
+        event.locations.append(location)
+
+def link_resource_to_event(resource, event):
+    if event not in resource.events:
+        resource.events.append(event)
+
+def link_resource_to_location(resource, location):
+    if location not in resource.locations:
+        resource.locations.append(location)

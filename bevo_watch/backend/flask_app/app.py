@@ -3,7 +3,8 @@ import sys
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 from dotenv import load_dotenv
-from utils_search import apply_search, build_highlights
+from flask_app.utils_search import apply_search, build_highlights
+
 
 try:
     from .models import db, Location, Event, Resource  # when running as a package

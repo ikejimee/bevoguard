@@ -91,7 +91,7 @@ describe("Bevo Watch Selenium E2E Tests", () => {
   // 8. Locations page has at least one card or location item
   test("Locations page has at least one location card", async () => {
     const el = await driver.wait(
-      until.elementLocated(By.css(".location-card")),
+      until.elementLocated(By.css(".card")),
       5000
     );
     expect(el).toBeDefined();
@@ -100,7 +100,7 @@ describe("Bevo Watch Selenium E2E Tests", () => {
   // 9. Events page has at least one event item
   test("Events page has at least one event card", async () => {
     const el = await driver.wait(
-      until.elementLocated(By.css(".event-card")),
+      until.elementLocated(By.css(".card")),
       5000
     );
     expect(el).toBeDefined();
@@ -109,7 +109,7 @@ describe("Bevo Watch Selenium E2E Tests", () => {
   // 10. Resources page has at least one resource item
   test("Resources page has at least one resource card", async () => {
     const el = await driver.wait(
-      until.elementLocated(By.css(".resource-card")),
+      until.elementLocated(By.css(".card")),
       5000
     );
     expect(el).toBeDefined();

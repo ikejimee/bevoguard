@@ -19,7 +19,7 @@ function LocationsList() {
       try {
         const params = new URLSearchParams({
           page,
-          per_page: 10,
+          per_page: 8,
           sort_by: sortBy,
           order,
           ...filters

@@ -53,13 +53,14 @@ frontend-tests:
   stage: test
   image: node:20-alpine
   variables:
-    FRONTEND_DIR: "$CI_PROJECT_DIR/frontend"
+    FRONTEND_DIR: "$CI_PROJECT_DIR/bevo_watch/frontend"
     CI: "true"
   before_script:
     - node --version
     - npm --version
     - cd "$FRONTEND_DIR"
     - npm ci
+    - npm start
   script:
     - npm test -- --watchAll=false --coverage
   cache:

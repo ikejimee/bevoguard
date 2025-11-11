@@ -82,14 +82,11 @@ function EventsList() {
           <Col key={e.id}>
             <Card>
               <Card.Body>
-                <Card.Title>{e.type}</Card.Title>
-                <Card.Subtitle className="mb-2 text-muted">
-                  {e.date_to}
-                </Card.Subtitle>
+                <Card.Title>{e.type} at {e.date_from}</Card.Title>
                 <Card.Text>
+                  <strong>Lasting Until:</strong> {e.date_to || "N/A"}<br/>
                   <strong>Severity:</strong> {e.severity || "N/A"}<br/>
                   <strong>Status:</strong> {e.status || "N/A"}<br/>
-                  <strong>Description:</strong> {e.description || "None"}
                 </Card.Text>
                 <Link to={`/events/${e.id}`} className="btn btn-primary">View Details</Link>
               </Card.Body>

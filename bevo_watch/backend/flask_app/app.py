@@ -313,54 +313,53 @@ def get_resource_by_id(resource_ext_id):
 # ---------- RELATIONSHIP ENDPOINTS ----------
 
 # ---- Event Relationships ----
-@api.route("/events/<string:event_ext_id>/locations", methods=["GET"])
-def get_event_locations(event_ext_id):
-    event = Event.query.filter_by(external_id=event_ext_id).first()
+@api.route("/events/<int:event_id>/locations", methods=["GET"])
+def get_event_locations(event_id):
+    event = Event.query.get(event_id)
     if not event:
         return {"error": "Event not found"}, 404
-    return {"event_id": event.external_id, "locations": [l.to_dict() for l in event.locations]}, 200
+    return {"event_id": event.id, "locations": [l.to_dict() for l in event.locations]}, 200
 
 
-@api.route("/events/<string:event_ext_id>/resources", methods=["GET"])
-def get_event_resources(event_ext_id):
-    event = Event.query.filter_by(external_id=event_ext_id).first()
+@api.route("/events/<int:event_id>/resources", methods=["GET"])
+def get_event_resources(event_id):
+    event = Event.query.get(event_id)
     if not event:
         return {"error": "Event not found"}, 404
-    return {"event_id": event.external_id, "resources": [res.to_dict() for res in event.resources]}, 200
+    return {"event_id": event.id, "resources": [r.to_dict() for r in event.resources]}, 200
 
 
 # ---- Location Relationships ----
-@api.route("/locations/<string:loc_ext_id>/events", methods=["GET"])
-def get_location_events(loc_ext_id):
-    loc = Location.query.filter_by(external_id=loc_ext_id).first()
+@api.route("/locations/<int:loc_id>/events", methods=["GET"])
+def get_location_events(loc_id):
+    loc = Location.query.get(loc_id)
     if not loc:
         return {"error": "Location not found"}, 404
-    return {"location_id": loc.external_id, "events": [e.to_dict() for e in loc.events]}, 200
+    return {"location_id": loc.id, "events": [e.to_dict() for e in loc.events]}, 200
 
 
-@api.route("/locations/<string:loc_ext_id>/resources", methods=["GET"])
-def get_location_resources(loc_ext_id):
-    loc = Location.query.filter_by(external_id=loc_ext_id).first()
+@api.route("/locations/<int:loc_id>/resources", methods=["GET"])
+def get_location_resources(loc_id):
+    loc = Location.query.get(loc_id)
     if not loc:
         return {"error": "Location not found"}, 404
-    return {"location_id": loc.external_id, "resources": [r.to_dict() for r in loc.resources]}, 200
+    return {"location_id": loc.id, "resources": [r.to_dict() for r in loc.resources]}, 200
 
 
 # ---- Resource Relationships ----
-@api.route("/resources/<string:res_ext_id>/events", methods=["GET"])
-def get_resource_events(res_ext_id):
-    res = Resource.query.filter_by(external_id=res_ext_id).first()
+@api.route("/resources/<int:res_id>/events", methods=["GET"])
+def get_resource_events(res_id):
+    res = Resource.query.get(res_id)
     if not res:
         return {"error": "Resource not found"}, 404
-    return {"resource_id": res.external_id, "events": [e.to_dict() for e in res.events]}, 200
+    return {"resource_id": res.id, "events": [e.to_dict() for e in res.events]}, 200
 
-
-@api.route("/resources/<string:res_ext_id>/locations", methods=["GET"])
-def get_resource_locations(res_ext_id):
-    res = Resource.query.filter_by(external_id=res_ext_id).first()
+@api.route("/resources/<int:res_id>/locations", methods=["GET"])
+def get_resource_locations(res_id):
+    res = Resource.query.get(res_id)
     if not res:
         return {"error": "Resource not found"}, 404
-    return {"resource_id": res.external_id, "locations": [l.to_dict() for l in res.locations]}, 200
+    return {"resource_id": res.id, "locations": [l.to_dict() for l in res.locations]}, 200
 
 
 if __name__ == "__main__":

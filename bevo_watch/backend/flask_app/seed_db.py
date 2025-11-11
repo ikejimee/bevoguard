@@ -31,6 +31,7 @@ def seed_resources():
         published = r.get("published")
         last_updated = r.get("last_updated")
         resource = Resource(
+            external_id=r["id"],
             title=r["title"],
             topic=r.get("topic"),
             source=r.get("source"),
@@ -49,6 +50,7 @@ def seed_locations():
     locations = load_json("locations.json")
     for l in locations:
         location = Location(
+            external_id=l["id"],
             name=l["name"],
             city=l.get("city"),
             limit=l.get("limit"),
@@ -79,7 +81,8 @@ def seed_events():
     for e in events:
         df = parse_date(e.get("date_from"))
         dt = parse_date(e.get("date_to"))
-        event = Event( 
+        event = Event(
+            external_id=e["id"], 
             type=e.get("type"),
             severity=map_severity(e.get("severity")),
             status=map_status(e.get("status")),
@@ -89,12 +92,10 @@ def seed_events():
             per_page=e.get("per_page")
         )
 
-        loc_id = e.get("location_id")
-        if isinstance(loc_id, str) and loc_id.startswith("loc_"):
-            loc_id = int(loc_id.replace("loc_", ""))
-        if loc_id:
-            loc = Location.query.get(loc_id)
-            if loc: 
+        loc_ext_id = e.get("location_id")  # e.g., "loc_8"
+        if loc_ext_id:
+            loc = Location.query.filter_by(external_id=loc_ext_id).first()
+            if loc:
                 link_event_to_location(event, loc)
         db.session.add(event)
     db.session.commit()
@@ -107,31 +108,33 @@ def link_resources_to_events_and_locations():
     events = Event.query.all()
     locations = Location.query.all()
 
-    def norm(s):
-        return (s or "").lower().strip()
+    # Create lookup maps
+    events_by_type = {
+        "crime": [e for e in events if e.type == "crime"],
+        "weather": [e for e in events if e.type == "weather"],
+        "traffic": [e for e in events if e.type == "traffic"]
+    }
 
     for resource in resources:
-        topic = norm(resource.topic)
-
-        # 1) Link resources to events if event.type appears IN the topic text
-        for event in events:
-            if norm(event.type) in topic:
+        # --- 1) Match resource to events by topic ---
+        if resource.topic in events_by_type:
+            for event in events_by_type[resource.topic]:
                 link_resource_to_event(resource, event)
 
-                # also inherit all event→location links
+                # Also link resource to all locations of that event
                 for loc in event.locations:
                     link_resource_to_location(resource, loc)
 
-        # 2) Link resource to locations by risk keyword overlap
-        keywords = set((resource.keywords or []) + ([topic] if topic else []))
+        # --- 2) Match resource to locations by keyword overlap with risk text ---
+        keywords = set((resource.keywords or []) + ([resource.topic] if resource.topic else []))
+
         for loc in locations:
-            loc_words = set(extract_keywords(loc.risk or ""))
-            if keywords & loc_words:
+            risk_words = set(extract_keywords(loc.risk or ""))
+            if keywords & risk_words:
                 link_resource_to_location(resource, loc)
 
     db.session.commit()
-    print("✅ Completed: Resource ↔ Event ↔ Location links built successfully.")
-
+    print("Completed: Resource ↔ Event ↔ Location linking.")
 
 def map_severity(value):
     if isinstance(value, (int, float, str)) and str(value).isdigit():

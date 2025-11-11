@@ -27,8 +27,9 @@ event_location = db.Table(
 
 class Resource(db.Model):
     __tablename__ = 'resources'
-    
+
     id = db.Column(db.Integer, primary_key=True)
+    external_id = db.Column(db.String(64), unique=True, index=True)
     title = db.Column(db.String(255), nullable=False)
     topic = db.Column(db.String(100))
     source = db.Column(db.String(255))
@@ -49,6 +50,7 @@ class Resource(db.Model):
     def to_dict(self):
         return {
             "id": self.id,
+            "external_id": self.external_id,
             "title": self.title,
             "topic": self.topic,
             "source": self.source,
@@ -65,6 +67,7 @@ class Event(db.Model):
     __tablename__ = 'events'
 
     id = db.Column(db.Integer, primary_key=True)
+    external_id = db.Column(db.String(64), unique=True, index=True)
     type = db.Column(db.Enum('crime', 'traffic', 'weather', name='event_type'))
     severity = db.Column(db.Enum('very low', 'low', 'medium', 'high', 'severe', name='severity_level'))
     status = db.Column(db.Enum('active', 'resolved', name='current_status_of_event'))
@@ -83,6 +86,7 @@ class Event(db.Model):
     def to_dict(self):
         return {
             "id": self.id,
+            "external_id": self.external_id,
             "type": self.type,
             "severity": self.severity,
             "status": self.status,
@@ -97,6 +101,7 @@ class Location(db.Model):
     __tablename__ = 'locations'
 
     id = db.Column(db.Integer, primary_key=True)
+    external_id = db.Column(db.String(64), unique=True, index=True)
     name = db.Column(db.String(255), nullable=False)
     city = db.Column(db.String(255))
     limit = db.Column(db.Integer)
@@ -118,6 +123,7 @@ class Location(db.Model):
     def to_dict(self):
         return {
             "id": self.id,
+            "external_id": self.external_id,
             "name": self.name,
             "city": self.city,
             "limit": self.limit,
@@ -129,16 +135,3 @@ class Location(db.Model):
             "page": self.page,
             "per_page": self.per_page
         }
-
-# ---------- LINKING HELPERS ----------
-def link_event_to_location(event, location):
-    if location not in event.locations:
-        event.locations.append(location)
-
-def link_resource_to_event(resource, event):
-    if event not in resource.events:
-        resource.events.append(event)
-
-def link_resource_to_location(resource, location):
-    if location not in resource.locations:
-        resource.locations.append(location)

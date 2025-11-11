@@ -1,11 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Card, Row, Col } from "react-bootstrap";
 import "../styles/members.css";
-import MapView from "../components/MapView";
-import HeatMapView from "../components/HeatmapView";
-import SatelliteImageView from "../components/SatelliteImageView";
-import WeatherWidget from "../components/WeatherWidget";
-import ResourcesMedia from "../components/ResourcesMedia";
 
 const members = [
   {
@@ -137,7 +132,7 @@ function About() {
       </a>
       <br />
       <a
-        href="https://cs373-fall-2025.slack.com/archives/C09G9KADTPG/p1759290220938859"
+        href="https://documenter.getpostman.com/view/48831577/2sB3QFRCmp"
         target="_blank"
         rel="noopener noreferrer"
       >

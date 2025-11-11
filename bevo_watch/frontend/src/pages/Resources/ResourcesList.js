@@ -26,8 +26,8 @@ function ResourcesList() {
         });
         const response = await fetch(`${baseURL}?${params}`);
         const result = await response.json();
-        setResources(result.data || []);
-        setPagination(result.pagination || {});
+        setResources(result.data || result.items || result || []);
+        setPagination(result.pagination || result.meta || {});
       } catch (err) {
         console.error("Error fetching resources:", err);
       } finally {

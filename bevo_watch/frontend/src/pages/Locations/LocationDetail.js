@@ -80,6 +80,19 @@ function LocationDetail() {
           </Card>
         </Col>
       </Row>
+      <h4 style={{ marginTop: "2rem" }}>Connections</h4>
+      <ul>
+        <li>
+          <Link to="/resources">View Related Resources</Link>
+        </li>
+        <li>
+          <Link to="/events">View Related Events</Link>
+        </li>
+      </ul>
+
+      <Link to="/locations" className="btn btn-secondary mb-4">
+        ← Back to all locations
+      </Link>
     </Container>
   );
 }

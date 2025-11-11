@@ -26,8 +26,8 @@ function EventsList() {
         });
         const response = await fetch(`${baseURL}?${params}`);
         const result = await response.json();
-        setEvents(result.data || []);
-        setPagination(result.pagination || {});
+        setEvents(result.data || result.items || result || []);
+        setPagination(result.pagination || result.meta || {});
       } catch (err) {
         console.error("Error fetching events:", err);
       } finally {

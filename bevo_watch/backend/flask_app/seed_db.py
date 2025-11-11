@@ -1,6 +1,6 @@
 import json
 from datetime import datetime
-from flask_app.app import api, db
+from app import api, db
 from models import (
     Resource, Event, Location,
     link_event_to_location,

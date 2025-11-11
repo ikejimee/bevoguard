@@ -1,0 +1,19 @@
+............                                                             [100%]
+============================== warnings summary ===============================
+flask_app/tests/test_api.py::test_get_location_by_id_found
+flask_app/tests/test_api.py::test_get_location_by_id_not_found
+  C:\Users\admin\Downloads\CS 373 - Software Engineering\Projects\cs373-fall-2025-55090_04\bevo_watch\backend\flask_app\app.py:123: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    location_item = Location.query.get(location_id)
+
+flask_app/tests/test_api.py::test_get_event_by_id_found
+flask_app/tests/test_api.py::test_get_event_by_id_not_found
+  C:\Users\admin\Downloads\CS 373 - Software Engineering\Projects\cs373-fall-2025-55090_04\bevo_watch\backend\flask_app\app.py:152: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    event_item = Event.query.get(event_id)
+
+flask_app/tests/test_api.py::test_get_resource_by_id_found
+flask_app/tests/test_api.py::test_get_resource_by_id_not_found
+  C:\Users\admin\Downloads\CS 373 - Software Engineering\Projects\cs373-fall-2025-55090_04\bevo_watch\backend\flask_app\app.py:181: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    resource_item = Resource.query.get(resource_id)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+12 passed, 6 warnings in 35.78s

@@ -70,7 +70,7 @@ frontend-tests:
   artifacts:
     when: always
     paths:
-      - bevo_watch/frontend/coverage
+      - "$FRONTEND_DIR/coverage"
   rules:
     - if: $CI_PIPELINE_SOURCE == "push"
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"

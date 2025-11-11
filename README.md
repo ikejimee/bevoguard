@@ -174,7 +174,7 @@ This platform promotes civic engagement by making city data accessible, actionab
 - Gautham: 10 hours
 - Daniel: 10 hours
 - Seher: 10 hours
-- Bethany: 10 hours
+- Bethany: 10 hours 
 
 ### Actual completion time for each member (hours: int)
 - Gautham: 15 hours

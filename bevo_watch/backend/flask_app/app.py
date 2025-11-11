@@ -186,8 +186,8 @@ def get_locations():
         "highlights": highlights
     }, 200
 
-@api.route('/locations/<string:location_ext_id>', methods=["GET"])
-def get_location_by_id(location_ext_id):
+@api.route('/locations/<int:id>', methods=["GET"])
+def get_location_by_id(id):
     includes = _parse_include()
 
     query = Location.query
@@ -196,7 +196,7 @@ def get_location_by_id(location_ext_id):
     if "resources" in includes:
         query = query.options(joinedload(Location.resources))
 
-    location_item = query.filter_by(external_id=location_ext_id).first()
+    location_item = query.get(id)
     if not location_item:
         return {"error": "Location not found"}, 404
 
@@ -208,6 +208,7 @@ def get_location_by_id(location_ext_id):
         data["resources"] = [res.to_dict() for res in location_item.resources]
 
     return {"data": data}, 200
+
 
 
 #---------EVENT--------
@@ -237,8 +238,8 @@ def get_events():
         "highlights": highlights
     }, 200
 
-@api.route('/events/<string:event_ext_id>', methods=["GET"])
-def get_event_by_id(event_ext_id):
+@api.route('/events/<int:event_id>', methods=["GET"])
+def get_event_by_id(event_id):
     includes = _parse_include()
 
     query = Event.query
@@ -247,7 +248,7 @@ def get_event_by_id(event_ext_id):
     if "resources" in includes:
         query = query.options(joinedload(Event.resources))
 
-    event_item = query.filter_by(external_id=event_ext_id).first()
+    event_item = query.get(event_id)
     if not event_item:
         return {"error": "Event not found"}, 404
 
@@ -259,6 +260,8 @@ def get_event_by_id(event_ext_id):
         data["resources"] = [res.to_dict() for res in event_item.resources]
 
     return {"data": data}, 200
+
+
 
 
 #------RESOURCE--------
@@ -288,8 +291,8 @@ def get_resources():
     }, 200
 
 
-@api.route('/resources/<string:resource_ext_id>', methods=["GET"])
-def get_resource_by_id(resource_ext_id):
+@api.route('/resources/<int:id>', methods=["GET"])
+def get_resource_by_id(id):
     includes = _parse_include()
 
     query = Resource.query
@@ -298,7 +301,7 @@ def get_resource_by_id(resource_ext_id):
     if "locations" in includes:
         query = query.options(joinedload(Resource.locations))
 
-    resource_item = query.filter_by(external_id=resource_ext_id).first()
+    resource_item = query.get(id)
     if not resource_item:
         return {"error": "Resource not found"}, 404
 

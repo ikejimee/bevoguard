@@ -7,6 +7,11 @@ from flask_app.utils_search import apply_search, build_highlights
 
 
 try:
+    from .utils_search import apply_search, build_highlights  # package-relative
+except ImportError:
+    from utils_search import apply_search, build_highlights   # script-run fallback
+
+try:
     from .models import db, Location, Event, Resource  # when running as a package
 except ImportError:
     from models import db, Location, Event, Resource   # when running as a module

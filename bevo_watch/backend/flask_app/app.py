@@ -3,6 +3,7 @@ import sys
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 from dotenv import load_dotenv
+from flask_app.utils_search import apply_search, build_highlights
 
 
 try:

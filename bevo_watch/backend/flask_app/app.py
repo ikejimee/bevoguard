@@ -238,8 +238,8 @@ def get_events():
         "highlights": highlights
     }, 200
 
-@api.route('/events/<int:id>', methods=["GET"])
-def get_event_by_id(id):
+@api.route('/events/<int:event_id>', methods=["GET"])
+def get_event_by_id(event_id):
     includes = _parse_include()
 
     query = Event.query
@@ -248,7 +248,7 @@ def get_event_by_id(id):
     if "resources" in includes:
         query = query.options(joinedload(Event.resources))
 
-    event_item = query.get(id)
+    event_item = query.get(event_id)
     if not event_item:
         return {"error": "Event not found"}, 404
 
@@ -260,6 +260,7 @@ def get_event_by_id(id):
         data["resources"] = [res.to_dict() for res in event_item.resources]
 
     return {"data": data}, 200
+
 
 
 

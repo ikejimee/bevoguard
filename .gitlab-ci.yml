@@ -60,6 +60,7 @@ frontend-tests:
     - npm --version
     - cd "$FRONTEND_DIR"
     - npm ci
+    - npm start
   script:
     - npm test -- --watchAll=false --coverage
   cache:

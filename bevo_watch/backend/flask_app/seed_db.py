@@ -31,7 +31,6 @@ def seed_resources():
         published = r.get("published")
         last_updated = r.get("last_updated")
         resource = Resource(
-            external_id=r["id"],
             title=r["title"],
             topic=r.get("topic"),
             source=r.get("source"),
@@ -50,7 +49,6 @@ def seed_locations():
     locations = load_json("locations.json")
     for l in locations:
         location = Location(
-            external_id=l["id"],
             name=l["name"],
             city=l.get("city"),
             limit=l.get("limit"),
@@ -81,8 +79,7 @@ def seed_events():
     for e in events:
         df = parse_date(e.get("date_from"))
         dt = parse_date(e.get("date_to"))
-        event = Event(
-            external_id=e["id"], 
+        event = Event( 
             type=e.get("type"),
             severity=map_severity(e.get("severity")),
             status=map_status(e.get("status")),
@@ -92,10 +89,12 @@ def seed_events():
             per_page=e.get("per_page")
         )
 
-        loc_ext_id = e.get("location_id")  # e.g., "loc_8"
-        if loc_ext_id:
-            loc = Location.query.filter_by(external_id=loc_ext_id).first()
-            if loc:
+        loc_id = e.get("location_id")
+        if isinstance(loc_id, str) and loc_id.startswith("loc_"):
+            loc_id = int(loc_id.replace("loc_", ""))
+        if loc_id:
+            loc = Location.query.get(loc_id)
+            if loc: 
                 link_event_to_location(event, loc)
         db.session.add(event)
     db.session.commit()

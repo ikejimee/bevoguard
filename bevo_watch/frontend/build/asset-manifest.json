@@ -1,0 +1,14 @@
+{
+  "files": {
+    "main.css": "/static/css/main.ad226efc.css",
+    "main.js": "/static/js/main.7609c0ce.js",
+    "static/media/eastaustin.jpg": "/static/media/eastaustin.e48333f15cc7ba9c1d27.jpg",
+    "index.html": "/index.html",
+    "main.ad226efc.css.map": "/static/css/main.ad226efc.css.map",
+    "main.7609c0ce.js.map": "/static/js/main.7609c0ce.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.ad226efc.css",
+    "static/js/main.7609c0ce.js"
+  ]
+}

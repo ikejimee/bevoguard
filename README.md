@@ -177,7 +177,7 @@ This platform promotes civic engagement by making city data accessible, actionab
 
 ### Actual completion time for each member (hours: int)
 - Gautham: 
-- Daniel: 
+- Daniel: 14
 - Seher: 
 - Bethany: 
 

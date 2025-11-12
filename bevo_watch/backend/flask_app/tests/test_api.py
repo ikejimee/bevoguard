@@ -197,3 +197,85 @@ def test_get_resource_by_id_not_found(client):
     assert resp.status_code == 404
     assert resp.is_json
     assert resp.get_json().get("error") == "Resource not found"
+
+
+# ======================
+# Relationship endpoints
+# ======================
+
+# ---- Event -> Locations / Resources ----
+def test_get_event_locations(client):
+    evt_id = client.get("/events").get_json()["data"][0]["id"]
+    resp = client.get(f"/events/{evt_id}/locations")
+    assert_ok_json(resp)
+    body = resp.get_json()
+    assert body["event_id"] == evt_id
+    assert isinstance(body["locations"], list)
+
+
+def test_get_event_resources(client):
+    evt_id = client.get("/events").get_json()["data"][0]["id"]
+    resp = client.get(f"/events/{evt_id}/resources")
+    assert_ok_json(resp)
+    body = resp.get_json()
+    assert body["event_id"] == evt_id
+    assert isinstance(body["resources"], list)
+
+
+def test_get_event_relationships_not_found(client):
+    resp1 = client.get("/events/999999/locations")
+    resp2 = client.get("/events/999999/resources")
+    assert resp1.status_code == 404
+    assert resp2.status_code == 404
+
+
+# ---- Location -> Events / Resources ----
+def test_get_location_events(client):
+    loc_id = client.get("/locations").get_json()["data"][0]["id"]
+    resp = client.get(f"/locations/{loc_id}/events")
+    assert_ok_json(resp)
+    body = resp.get_json()
+    assert body["location_id"] == loc_id
+    assert isinstance(body["events"], list)
+
+
+def test_get_location_resources(client):
+    loc_id = client.get("/locations").get_json()["data"][0]["id"]
+    resp = client.get(f"/locations/{loc_id}/resources")
+    assert_ok_json(resp)
+    body = resp.get_json()
+    assert body["location_id"] == loc_id
+    assert isinstance(body["resources"], list)
+
+
+def test_get_location_relationships_not_found(client):
+    resp1 = client.get("/locations/999999/events")
+    resp2 = client.get("/locations/999999/resources")
+    assert resp1.status_code == 404
+    assert resp2.status_code == 404
+
+
+# ---- Resource -> Events / Locations ----
+def test_get_resource_events(client):
+    res_id = client.get("/resources").get_json()["data"][0]["id"]
+    resp = client.get(f"/resources/{res_id}/events")
+    assert_ok_json(resp)
+    body = resp.get_json()
+    assert body["resource_id"] == res_id
+    assert isinstance(body["events"], list)
+
+
+def test_get_resource_locations(client):
+    res_id = client.get("/resources").get_json()["data"][0]["id"]
+    resp = client.get(f"/resources/{res_id}/locations")
+    assert_ok_json(resp)
+    body = resp.get_json()
+    assert body["resource_id"] == res_id
+    assert isinstance(body["locations"], list)
+
+
+def test_get_resource_relationships_not_found(client):
+    resp1 = client.get("/resources/999999/events")
+    resp2 = client.get("/resources/999999/locations")
+    assert resp1.status_code == 404
+    assert resp2.status_code == 404

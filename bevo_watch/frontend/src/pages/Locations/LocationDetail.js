@@ -7,23 +7,36 @@ import HeatMapView from "../../components/HeatmapView";
 function LocationDetail() {
   const { id } = useParams();
   const [location, setLocation] = useState(null);
+  const [resources, setResources] = useState([]);
+  const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
-  const baseURL = "https://api.bevoguard.me/locations";
+  const baseURL = "https://api.bevoguard.me";
 
   useEffect(() => {
-    async function fetchLocation() {
+    async function fetchData() {
       setLoading(true);
       try {
-        const response = await fetch(`${baseURL}/${id}`);
-        const result = await response.json();
-        setLocation(result.data);
+        // Fetch location info
+        const locRes = await fetch(`${baseURL}/locations/${id}`);
+        const locData = await locRes.json();
+        setLocation(locData.data);
+
+        // Fetch related resources
+        const resRes = await fetch(`${baseURL}/locations/${id}/resources`);
+        const resData = await resRes.json();
+        setResources(resData.resources || resData.data || []);
+
+        // Fetch related events
+        const evtRes = await fetch(`${baseURL}/locations/${id}/events`);
+        const evtData = await evtRes.json();
+        setEvents(evtData.events || evtData.data || []);
       } catch (err) {
-        console.error("Error fetching location:", err);
+        console.error("Error fetching location details:", err);
       } finally {
         setLoading(false);
       }
     }
-    fetchLocation();
+    fetchData();
   }, [id]);
 
   if (loading)
@@ -80,15 +93,34 @@ function LocationDetail() {
           </Card>
         </Col>
       </Row>
+
       <h4 style={{ marginTop: "2rem" }}>Connections</h4>
-      <ul>
-        <li>
-          <Link to="/resources">View Related Resources</Link>
-        </li>
-        <li>
-          <Link to="/events">View Related Events</Link>
-        </li>
-      </ul>
+      
+      <h5>Related Resources</h5>
+      {resources.length ? (
+        <ul>
+          {resources.map((res) => (
+            <li key={res.id}>
+              <Link to={`/resources/${res.id}`}>{res.name}</Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>No related resources found.</p>
+      )}
+
+      <h5>Related Events</h5>
+      {events.length ? (
+        <ul>
+          {events.map((event) => (
+            <li key={event.id}>
+              <Link to={`/events/${event.id}`}>{event.type} — #{event.id}</Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>No related events found.</p>
+      )}
 
       <Link to="/locations" className="btn btn-secondary mb-4">
         ← Back to all locations

@@ -35,10 +35,34 @@ const members = [
 
 function About() {
   const [memberStats, setMemberStats] = useState({
-    "Daniel Nguyen": { username: "danieln.guyen", gitlabAuthor: "Daniel Nguyen", commits: 0, issues: 0, tests: 0 },
-    "Bethany Aung": { username: "bethany.aung", gitlabAuthor: "Bethany", commits: 0, issues: 0, tests: 0 },
-    "Seher Taneja": { username: "seher.taneja", gitlabAuthor: "Seher Taneja", commits: 0, issues: 0, tests: 0 },
-    "Gautham Saravanan": { username: "gautham.saravanan", gitlabAuthor: "Gautham", commits: 0, issues: 0, tests: 0 },
+    "Daniel Nguyen": {
+      username: "danieln.guyen",
+      gitlabAuthor: "Daniel Nguyen",
+      commits: 0,
+      issues: 0,
+      tests: 24,
+    },
+    "Bethany Aung": {
+      username: "bethany.aung",
+      gitlabAuthor: "Bethany",
+      commits: 0,
+      issues: 0,
+      tests: 6,
+    },
+    "Seher Taneja": {
+      username: "seher.taneja",
+      gitlabAuthor: "Seher Taneja",
+      commits: 0,
+      issues: 0,
+      tests: 6,
+    },
+    "Gautham Saravanan": {
+      username: "gautham.saravanan",
+      gitlabAuthor: "Gautham",
+      commits: 0,
+      issues: 0,
+      tests: 22,
+    },
   });
 
   useEffect(() => {
@@ -98,11 +122,10 @@ function About() {
             }
           }
         }
-        
+
         setMemberStats(updated);
 
         console.log("Final member stats:", updated);
-
       } catch (error) {
         console.error("Error fetching GitLab stats:", error);
       }
@@ -115,7 +138,7 @@ function About() {
     <div className="container mt-4">
       <h2>About BevoGuard</h2>
       <p>
-      BevoGuard is a web application designed to help new Texas residents like
+        BevoGuard is a web application designed to help new Texas residents like
         students new to a city or elderly populations to track and understand
         safety issues in their neighborhoods. By combining official city
         incident data, alerts, and curated safety resources, BevoGuard provides
@@ -145,8 +168,8 @@ function About() {
       <ul>
         <li>
           <strong>React-Bootstrap:</strong> Optional styling library used for
-          responsive components like Card, Row, and Col. Not strictly required, but makes layout and UI
-          development faster.
+          responsive components like Card, Row, and Col. Not strictly required,
+          but makes layout and UI development faster.
         </li>
         <li>
           <strong>Node.js / Express:</strong> Backend server to fetch GitLab
@@ -158,6 +181,30 @@ function About() {
         </li>
         <li>
           <strong>Postman:</strong> Tool to test API endpoints independently.
+        </li>
+        <li>
+          <strong>Flask + SQLAlchemy:</strong> Backend framework and ORM used
+          for managing BevoGuard’s event, location, and resource data models,
+          providing RESTful API routes, pagination, and relational mapping.
+        </li>
+        <li>
+          <strong>PostgreSQL (AWS RDS):</strong> Cloud-hosted relational
+          database that stores event, location, and resource data persistently
+          and supports complex queries efficiently.
+        </li>
+        <li>
+          <strong>Docker:</strong> Containerization tool used to package the
+          backend environment, ensuring consistent deployment across development
+          and production servers.
+        </li>
+        <li>
+          <strong>EC2:</strong> Deployment and hosting services for the backend
+          application, providing scalability and continuous uptime.
+        </li>
+        <li>
+          <strong>Nginx:</strong> Reverse proxy server used to route traffic
+          between frontend and backend containers and handle static file
+          serving.
         </li>
       </ul>
 
@@ -176,6 +223,18 @@ function About() {
         </li>
       </ul>
 
+      <h4>Integrating Disparate Data</h4>
+      <ul>
+        <li>
+          Integrating disparate data often uncovers connections that aren’t
+          visible when datasets are analyzed separately. For example, linking
+          resources, events, and locations can reveal patterns of activity or
+          risk hotspots that inform better decision-making. This approach
+          transforms raw information into actionable insights,
+          highlighting relationships and trends that might otherwise go
+          unnoticed.
+        </li>
+      </ul>
       <h4>Connections Between Models</h4>
       <ul>
         <li>Locations suggest resources based on common risks</li>
@@ -240,7 +299,11 @@ function About() {
           SpotCrime API
           <ul>
             <li>
-              <a href="https://spotcrime.com/" target="_blank" rel="noopener noreferrer">
+              <a
+                href="https://spotcrime.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 https://spotcrime.com/
               </a>
             </li>
@@ -305,7 +368,11 @@ function About() {
           National Weather Service API
           <ul>
             <li>
-              <a href="https://www.weather.gov" target="_blank" rel="noopener noreferrer">
+              <a
+                href="https://www.weather.gov"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 https://www.weather.gov
               </a>
             </li>
@@ -331,7 +398,11 @@ function About() {
           FEMA Preparedness Guides
           <ul>
             <li>
-              <a href="https://www.ready.gov" target="_blank" rel="noopener noreferrer">
+              <a
+                href="https://www.ready.gov"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 https://www.ready.gov
               </a>
             </li>

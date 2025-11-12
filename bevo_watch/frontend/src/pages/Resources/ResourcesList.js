@@ -83,10 +83,10 @@ function ResourcesList() {
             <Card>
               <Card.Body>
                 <Card.Title>{r.title}</Card.Title>
-                <Card.Subtitle className="mb-2 text-muted">{r.source || "N/A"}</Card.Subtitle>
                 <Card.Text>
-                  <strong>Topic:</strong> {r.topic || "N/A"}<br/>
+                  <strong>Source:</strong> {r.source || "N/A"}<br/>
                   <strong>Type:</strong> {r.type || "N/A"}<br/>
+                  <strong>Published:</strong> {r.published ? new Date(r.published).toLocaleDateString() : "N/A"}<br/>
                   <strong>Last Updated:</strong> {r.last_updated ? new Date(r.last_updated).toLocaleDateString() : "N/A"}
                 </Card.Text>
                 <Link to={`/resources/${r.id}`} className="btn btn-primary">View Details</Link>

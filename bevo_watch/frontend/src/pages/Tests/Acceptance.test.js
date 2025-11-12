@@ -24,7 +24,6 @@ describe("Bevo Watch Selenium E2E Tests", () => {
     if (driver) await driver.quit();
   });
 
-  // 1. Home page loads
   test("Home page loads and shows welcome text", async () => {
     const el = await driver.wait(
       until.elementLocated(By.css(".display-4")),
@@ -34,84 +33,70 @@ describe("Bevo Watch Selenium E2E Tests", () => {
     expect(text).toContain("Welcome to BevoGuard");
   });
 
-  // 2. Locations page header exists
   test("Locations page displays header", async () => {
+    await driver.get("http://localhost:3000/locations");
     const el = await driver.wait(
-      until.elementLocated(By.xpath("//*[contains(text(),'Explore Locations')]")),
+      until.elementLocated(By.xpath("//*[contains(text(),'Locations')]")),
       5000
     );
     expect(el).toBeDefined();
   });
 
-  // 3. Events page header exists
   test("Events page displays header", async () => {
+    await driver.get("http://localhost:3000/events");
     const el = await driver.wait(
-      until.elementLocated(By.xpath("//*[contains(text(),'View Events')]")),
+      until.elementLocated(By.xpath("//*[contains(text(),'Events')]")),
       5000
     );
     expect(el).toBeDefined();
   });
 
-  // 4. Resources page header exists
   test("Resources page displays header", async () => {
+    await driver.get("http://localhost:3000/resources");
     const el = await driver.wait(
-      until.elementLocated(By.xpath("//*[contains(text(),'Browse Resources')]")),
+      until.elementLocated(By.xpath("//*[contains(text(),'Resources')]")),
       5000
     );
     expect(el).toBeDefined();
   });
 
-  // 5. Home link exists
-  test("Home link exists", async () => {
+  test("Home link exists in the navigation bar", async () => {
+    await driver.get("http://localhost:3000");
     const el = await driver.wait(
-      until.elementLocated(By.xpath("//a[contains(text(),'Home')]")),
+      until.elementLocated(By.xpath("//a[contains(text(),'BevoGuard')]")),
       5000
     );
     expect(el).toBeDefined();
   });
 
-  // 6. Navigation bar exists
   test("Navigation bar is present", async () => {
-    const nav = await driver.wait(
-      until.elementLocated(By.css("nav")),
-      5000
-    );
+    await driver.get("http://localhost:3000");
+    const nav = await driver.wait(until.elementLocated(By.css("nav")), 5000);
     expect(nav).toBeDefined();
   });
 
-  // 7. Home page has a background image
   test("Home page has a background image", async () => {
-    await driver.get("http://localhost:3000"); // Make sure we're on the home page
-    const container = await driver.findElement(By.css(".home-background")); // the div with background
+    await driver.get("http://localhost:3000");
+    const container = await driver.findElement(By.css(".home-background"));
     const bgImage = await container.getCssValue("background-image");
-    expect(bgImage).toMatch(/url\(/); // just check that it contains a URL
+    expect(bgImage).toMatch(/url\(/);
   });
 
-
-  // 8. Locations page has at least one card or location item
   test("Locations page has at least one location card", async () => {
-    const el = await driver.wait(
-      until.elementLocated(By.css(".card")),
-      5000
-    );
+    await driver.get("http://localhost:3000/locations");
+    const el = await driver.wait(until.elementLocated(By.css(".card")), 5000);
     expect(el).toBeDefined();
   });
 
-  // 9. Events page has at least one event item
   test("Events page has at least one event card", async () => {
-    const el = await driver.wait(
-      until.elementLocated(By.css(".card")),
-      5000
-    );
+    await driver.get("http://localhost:3000/events");
+    const el = await driver.wait(until.elementLocated(By.css(".card")), 5000);
     expect(el).toBeDefined();
   });
 
-  // 10. Resources page has at least one resource item
   test("Resources page has at least one resource card", async () => {
-    const el = await driver.wait(
-      until.elementLocated(By.css(".card")),
-      5000
-    );
+    await driver.get("http://localhost:3000/resources");
+    const el = await driver.wait(until.elementLocated(By.css(".card")), 5000);
     expect(el).toBeDefined();
   });
 });

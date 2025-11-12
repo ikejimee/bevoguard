@@ -6,25 +6,44 @@ import ResourcesMedia from "../../components/ResourcesMedia";
 function ResourceDetail() {
   const { id } = useParams();
   const [resource, setResource] = useState(null);
+  const [events, setEvents] = useState([]);
+  const [locations, setLocations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
   const baseURL = "https://api.bevoguard.me/resources";
 
   useEffect(() => {
-    async function fetchResource() {
+    async function fetchData() {
       setLoading(true);
       try {
-        const res = await fetch(`${baseURL}/${id}`);
-        if (!res.ok) throw new Error("Resource not found");
-        const data = await res.json();
-        setResource(data.data);
+        // Fetch main resource
+        const resRes = await fetch(`${baseURL}/${id}`);
+        if (!resRes.ok) throw new Error("Resource not found");
+        const resData = await resRes.json();
+        setResource(resData.data);
+
+        // Fetch related events
+        const eventsRes = await fetch(`${baseURL}/${id}/events`);
+        if (eventsRes.ok) {
+          const eventsData = await eventsRes.json();
+          setEvents(eventsData.events || []);
+        }
+
+        // Fetch related locations
+        const locRes = await fetch(`${baseURL}/${id}/locations`);
+        if (locRes.ok) {
+          const locData = await locRes.json();
+          setLocations(locData.locations || []);
+        }
       } catch (err) {
         setError(err.message);
       } finally {
         setLoading(false);
       }
     }
-    fetchResource();
+
+    fetchData();
   }, [id]);
 
   if (loading)
@@ -55,13 +74,13 @@ function ResourceDetail() {
       <p><strong>Type:</strong> {resource.type || "N/A"}</p>
       <p><strong>Source:</strong> {resource.source || "N/A"}</p>
       <p>
-        <strong>Last Updated:</strong>{" "}
-        {resource.last_updated
-          ? new Date(resource.last_updated).toLocaleDateString()
+        <strong>Published:</strong>{" "}
+        {resource.published
+          ? new Date(resource.published).toLocaleDateString()
           : "N/A"}
       </p>
 
-      {/* ✅ RESOURCE MEDIA SECTION (the 2 media types) */}
+      {/* RESOURCE MEDIA SECTION */}
       <h4 style={{ marginTop: "2rem" }}>Resource Media</h4>
       <p>
         This section displays linked PDFs, articles, videos, or images related
@@ -69,13 +88,37 @@ function ResourceDetail() {
       </p>
       <ResourcesMedia />
 
-      <h4>Connections</h4>
-      <ul>
-        <li><Link to="/events">View Related Events</Link></li>
-        <li><Link to="/locations">View Related Locations</Link></li>
-      </ul>
+      <h4 style={{ marginTop: "2rem" }}>Connections</h4>
 
-      <Link to="/resources">← Back to all resources</Link>
+      <h5>Related Events</h5>
+      {events.length ? (
+        <ul>
+          {events.map((event) => (
+            <li key={event.id}>
+              <Link to={`/events/${event.id}`}>{event.type} — #{event.id}</Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>No related events found.</p>
+      )}
+
+      <h5>Related Locations</h5>
+      {locations.length ? (
+        <ul>
+          {locations.map((loc) => (
+            <li key={loc.id}>
+              <Link to={`/locations/${loc.id}`}>{loc.name}</Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>No related locations found.</p>
+      )}
+
+      <Link to="/resources" className="btn btn-secondary mt-4">
+        ← Back to all resources
+      </Link>
     </Container>
   );
 }

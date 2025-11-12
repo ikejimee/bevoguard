@@ -7,25 +7,43 @@ import WeatherWidget from "../../components/WeatherWidget";
 function EventDetail() {
   const { id } = useParams();
   const [event, setEvent] = useState(null);
+  const [resources, setResources] = useState([]);
+  const [locations, setLocations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const baseURL = "https://api.bevoguard.me/events";
+  const eventURL = "https://api.bevoguard.me/events";
 
   useEffect(() => {
-    async function fetchEvent() {
+    async function fetchData() {
       setLoading(true);
       try {
-        const res = await fetch(`${baseURL}/${id}`);
-        if (!res.ok) throw new Error("Event not found");
-        const data = await res.json();
-        setEvent(data.data);
+        // Fetch main event
+        const eventRes = await fetch(`${eventURL}/${id}`);
+        if (!eventRes.ok) throw new Error("Event not found");
+        const eventData = await eventRes.json();
+        setEvent(eventData.data);
+
+        // Fetch related resources
+        const resRes = await fetch(`${eventURL}/${id}/resources`);
+        if (resRes.ok) {
+          const resData = await resRes.json();
+          setResources(resData.resources || []);
+        }
+
+        // Fetch related locations
+        const locRes = await fetch(`${eventURL}/${id}/locations`);
+        if (locRes.ok) {
+          const locData = await locRes.json();
+          setLocations(locData.locations || []);
+        }
       } catch (err) {
         setError(err.message);
       } finally {
         setLoading(false);
       }
     }
-    fetchEvent();
+
+    fetchData();
   }, [id]);
 
   if (loading)
@@ -100,14 +118,32 @@ function EventDetail() {
       </Row>
 
       <h4 style={{ marginTop: "2rem" }}>Connections</h4>
-      <ul>
-        <li>
-          <Link to="/resources">View Related Resources</Link>
-        </li>
-        <li>
-          <Link to="/locations">View Related Locations</Link>
-        </li>
-      </ul>
+
+      <h5>Related Resources</h5>
+      {resources.length ? (
+        <ul>
+          {resources.map((res) => (
+            <li key={res.id}>
+              <Link to={`/resources/${res.id}`}>{res.name}</Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>No related resources found.</p>
+      )}
+
+      <h5>Related Locations</h5>
+      {locations.length ? (
+        <ul>
+          {locations.map((loc) => (
+            <li key={loc.id}>
+              <Link to={`/locations/${loc.id}`}>{loc.name}</Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>No related locations found.</p>
+      )}
 
       <Link to="/events" className="btn btn-secondary mb-4">
         ← Back to all events

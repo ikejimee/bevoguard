@@ -9,9 +9,6 @@
     "@testing-library/user-event": "^13.5.0",
     "bootstrap": "^5.3.8",
     "dotenv": "^17.2.2",
-    "leaflet": "^1.9.4",
-    "leaflet-control-geocoder": "^3.3.1",
-    "leaflet.heat": "^0.2.0",
     "react": "^19.1.1",
     "react-bootstrap": "^2.10.10",
     "react-dom": "^19.1.1",
@@ -24,7 +21,7 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "test:unit": "react-scripts test --watchAll=false --coverage",
+    "test:unit": "react-scripts test --watchAll=false",
     "test:selenium": "start-server-and-test start http://localhost:3000 'jest src/pages/Tests/Acceptance.test.js'"
   },
   "eslintConfig": {

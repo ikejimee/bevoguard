@@ -1,26 +1,70 @@
 import React, { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 
 function ResourcesMedia() {
   const [resources, setResources] = useState([]);
+  const { id } = useParams();
 
   useEffect(() => {
     async function loadResources() {
       try {
         const res = await fetch("/tempres.json");
         const data = await res.json();
+        if (!Array.isArray(data) || data.length === 0) return;
 
-        if (!Array.isArray(data) || data.length === 0) {
+        console.log("Loaded data:", data);
+        console.log("Current ID from URL:", id);
+
+        // Normalize numeric IDs (e.g., "1" → "res_001")
+        let normalizedId = id;
+        if (!id.startsWith("res_")) {
+          const num = parseInt(id, 10);
+          normalizedId = `res_${num.toString().padStart(3, "0")}`;
+        }
+
+        console.log("Normalized ID:", normalizedId);
+
+        const mainResource = data.find((r) => r.id === normalizedId);
+        if (!mainResource) {
+          console.warn("No matching resource found for:", normalizedId);
           return;
         }
 
-        setResources(data);
+        // --- Strict Filtering Logic ---
+        // 1️⃣ Same source only
+        let related = data.filter(
+          (r) => r.id !== mainResource.id && r.source === mainResource.source
+        );
+
+        // 2️⃣ If no same-source found, fallback to strong keyword match
+        if (related.length === 0) {
+          const titleWords = (mainResource.title || "")
+            .toLowerCase()
+            .split(/\W+/)
+            .filter(
+              (w) =>
+                w.length > 3 &&
+                !["report", "safety", "update", "disaster", "fire"].includes(w)
+            );
+
+          // Require at least *two* overlapping words to count as "related"
+          related = data.filter((r) => {
+            if (r.id === mainResource.id) return false;
+            const rWords = (r.title || "").toLowerCase().split(/\W+/);
+            const overlap = titleWords.filter((w) => rWords.includes(w));
+            return overlap.length >= 2;
+          });
+        }
+
+        console.log("✅ Related resources:", related);
+        setResources(related);
       } catch (err) {
-        console.error("Error loading JSON file:", err);
+        console.error("Error loading related resources:", err);
       }
     }
 
     loadResources();
-  }, []);
+  }, [id]);
 
   return (
     <div className="container mt-4">
@@ -31,6 +75,12 @@ function ResourcesMedia() {
       </p>
 
       <div className="row">
+        {resources.length === 0 && (
+          <p style={{ color: "#888", fontStyle: "italic" }}>
+            No related media found for this resource.
+          </p>
+        )}
+
         {resources.map((r, i) => {
           const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?data=${encodeURIComponent(
             r.url

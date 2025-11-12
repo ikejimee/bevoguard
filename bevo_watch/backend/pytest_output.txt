@@ -1,19 +1,238 @@
-............                                                             [100%]
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.3.2, pluggy-1.6.0 -- C:\Users\admin\Downloads\CS 373 - Software Engineering\Projects\cs373-fall-2025-55090_04\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\admin\Downloads\CS 373 - Software Engineering\Projects\cs373-fall-2025-55090_04\bevo_watch\backend
+configfile: pytest.ini
+collecting ... collected 21 items
+
+flask_app/tests/test_api.py::test_health_ok PASSED                       [  4%]
+flask_app/tests/test_api.py::test_get_locations_default_pagination FAILED [  9%]
+flask_app/tests/test_api.py::test_get_locations_custom_pagination FAILED [ 14%]
+flask_app/tests/test_api.py::test_get_locations_invalid_pagination_falls_back_to_defaults FAILED [ 19%]
+flask_app/tests/test_api.py::test_get_location_by_id_found FAILED        [ 23%]
+flask_app/tests/test_api.py::test_get_location_by_id_not_found PASSED    [ 28%]
+flask_app/tests/test_api.py::test_get_events_list FAILED                 [ 33%]
+flask_app/tests/test_api.py::test_get_event_by_id_found FAILED           [ 38%]
+flask_app/tests/test_api.py::test_get_event_by_id_not_found PASSED       [ 42%]
+flask_app/tests/test_api.py::test_get_resources_list FAILED              [ 47%]
+flask_app/tests/test_api.py::test_get_resource_by_id_found FAILED        [ 52%]
+flask_app/tests/test_api.py::test_get_resource_by_id_not_found PASSED    [ 57%]
+flask_app/tests/test_api.py::test_get_event_locations FAILED             [ 61%]
+flask_app/tests/test_api.py::test_get_event_resources FAILED             [ 66%]
+flask_app/tests/test_api.py::test_get_event_relationships_not_found PASSED [ 71%]
+flask_app/tests/test_api.py::test_get_location_events FAILED             [ 76%]
+flask_app/tests/test_api.py::test_get_location_resources FAILED          [ 80%]
+flask_app/tests/test_api.py::test_get_location_relationships_not_found PASSED [ 85%]
+flask_app/tests/test_api.py::test_get_resource_events FAILED             [ 90%]
+flask_app/tests/test_api.py::test_get_resource_locations FAILED          [ 95%]
+flask_app/tests/test_api.py::test_get_resource_relationships_not_found PASSED [100%]
+
+================================== FAILURES ===================================
+____________________ test_get_locations_default_pagination ____________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    def test_get_locations_default_pagination(client):
+        resp = client.get("/locations")
+        assert_ok_json(resp)
+        payload = resp.get_json()
+>       data = payload["data"]
+E       KeyError: 'data'
+
+flask_app\tests\test_api.py:76: KeyError
+____________________ test_get_locations_custom_pagination _____________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    def test_get_locations_custom_pagination(client):
+        resp = client.get("/locations?page=1&per_page=2")
+        assert_ok_json(resp)
+        payload = resp.get_json()
+        assert payload["pagination"]["total_items"] == 3
+        assert payload["pagination"]["total_pages"] == 2
+        assert payload["pagination"]["page"] == 1
+        assert payload["pagination"]["per_page"] == 2
+        assert payload["pagination"]["has_prev"] is False
+        assert payload["pagination"]["has_next"] is True
+>       assert len(payload["data"]) == 2
+E       KeyError: 'data'
+
+flask_app\tests\test_api.py:102: KeyError
+________ test_get_locations_invalid_pagination_falls_back_to_defaults _________
+
+client = <FlaskClient <Flask 'app'>>
+
+    def test_get_locations_invalid_pagination_falls_back_to_defaults(client):
+        resp = client.get("/locations?page=abc&per_page=-5")
+        assert_ok_json(resp)
+        payload = resp.get_json()
+        assert payload["pagination"]["page"] == 1
+        assert payload["pagination"]["per_page"] == 10
+>       assert len(payload["data"]) == 3
+E       KeyError: 'data'
+
+flask_app\tests\test_api.py:119: KeyError
+________________________ test_get_location_by_id_found ________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    def test_get_location_by_id_found(client):
+        list_resp = client.get("/locations")
+>       loc_id = list_resp.get_json()["data"][0]["id"]
+E       KeyError: 'data'
+
+flask_app\tests\test_api.py:124: KeyError
+____________________________ test_get_events_list _____________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    def test_get_events_list(client):
+        resp = client.get("/events")
+        assert_ok_json(resp)
+        payload = resp.get_json()
+        assert payload["pagination"]["total_items"] == 2
+>       assert len(payload["data"]) == 2
+E       KeyError: 'data'
+
+flask_app\tests\test_api.py:148: KeyError
+_________________________ test_get_event_by_id_found __________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    def test_get_event_by_id_found(client):
+        list_resp = client.get("/events")
+>       evt_id = list_resp.get_json()["data"][0]["id"]
+E       KeyError: 'data'
+
+flask_app\tests\test_api.py:156: KeyError
+___________________________ test_get_resources_list ___________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    def test_get_resources_list(client):
+        resp = client.get("/resources")
+        assert_ok_json(resp)
+        payload = resp.get_json()
+        assert payload["pagination"]["total_items"] == 2
+>       assert len(payload["data"]) == 2
+E       KeyError: 'data'
+
+flask_app\tests\test_api.py:180: KeyError
+________________________ test_get_resource_by_id_found ________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    def test_get_resource_by_id_found(client):
+        list_resp = client.get("/resources")
+>       res_id = list_resp.get_json()["data"][0]["id"]
+E       KeyError: 'data'
+
+flask_app\tests\test_api.py:186: KeyError
+__________________________ test_get_event_locations ___________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    def test_get_event_locations(client):
+>       evt_id = client.get("/events").get_json()["data"][0]["id"]
+E       KeyError: 'data'
+
+flask_app\tests\test_api.py:208: KeyError
+__________________________ test_get_event_resources ___________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    def test_get_event_resources(client):
+>       evt_id = client.get("/events").get_json()["data"][0]["id"]
+E       KeyError: 'data'
+
+flask_app\tests\test_api.py:217: KeyError
+__________________________ test_get_location_events ___________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    def test_get_location_events(client):
+>       loc_id = client.get("/locations").get_json()["data"][0]["id"]
+E       KeyError: 'data'
+
+flask_app\tests\test_api.py:234: KeyError
+_________________________ test_get_location_resources _________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    def test_get_location_resources(client):
+>       loc_id = client.get("/locations").get_json()["data"][0]["id"]
+E       KeyError: 'data'
+
+flask_app\tests\test_api.py:243: KeyError
+__________________________ test_get_resource_events ___________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    def test_get_resource_events(client):
+>       res_id = client.get("/resources").get_json()["data"][0]["id"]
+E       KeyError: 'data'
+
+flask_app\tests\test_api.py:260: KeyError
+_________________________ test_get_resource_locations _________________________
+
+client = <FlaskClient <Flask 'app'>>
+
+    def test_get_resource_locations(client):
+>       res_id = client.get("/resources").get_json()["data"][0]["id"]
+E       KeyError: 'data'
+
+flask_app\tests\test_api.py:269: KeyError
 ============================== warnings summary ===============================
-flask_app/tests/test_api.py::test_get_location_by_id_found
 flask_app/tests/test_api.py::test_get_location_by_id_not_found
-  C:\Users\admin\Downloads\CS 373 - Software Engineering\Projects\cs373-fall-2025-55090_04\bevo_watch\backend\flask_app\app.py:123: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
-    location_item = Location.query.get(location_id)
+  C:\Users\admin\Downloads\CS 373 - Software Engineering\Projects\cs373-fall-2025-55090_04\bevo_watch\backend\flask_app\app.py:203: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    location_item = query.get(id)
 
-flask_app/tests/test_api.py::test_get_event_by_id_found
 flask_app/tests/test_api.py::test_get_event_by_id_not_found
-  C:\Users\admin\Downloads\CS 373 - Software Engineering\Projects\cs373-fall-2025-55090_04\bevo_watch\backend\flask_app\app.py:152: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
-    event_item = Event.query.get(event_id)
+  C:\Users\admin\Downloads\CS 373 - Software Engineering\Projects\cs373-fall-2025-55090_04\bevo_watch\backend\flask_app\app.py:255: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    event_item = query.get(event_id)
 
-flask_app/tests/test_api.py::test_get_resource_by_id_found
 flask_app/tests/test_api.py::test_get_resource_by_id_not_found
-  C:\Users\admin\Downloads\CS 373 - Software Engineering\Projects\cs373-fall-2025-55090_04\bevo_watch\backend\flask_app\app.py:181: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
-    resource_item = Resource.query.get(resource_id)
+  C:\Users\admin\Downloads\CS 373 - Software Engineering\Projects\cs373-fall-2025-55090_04\bevo_watch\backend\flask_app\app.py:308: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    resource_item = query.get(id)
+
+flask_app/tests/test_api.py::test_get_event_relationships_not_found
+  C:\Users\admin\Downloads\CS 373 - Software Engineering\Projects\cs373-fall-2025-55090_04\bevo_watch\backend\flask_app\app.py:326: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    event = Event.query.get(event_id)
+
+flask_app/tests/test_api.py::test_get_event_relationships_not_found
+  C:\Users\admin\Downloads\CS 373 - Software Engineering\Projects\cs373-fall-2025-55090_04\bevo_watch\backend\flask_app\app.py:334: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    event = Event.query.get(event_id)
+
+flask_app/tests/test_api.py::test_get_location_relationships_not_found
+  C:\Users\admin\Downloads\CS 373 - Software Engineering\Projects\cs373-fall-2025-55090_04\bevo_watch\backend\flask_app\app.py:343: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    loc = Location.query.get(loc_id)
+
+flask_app/tests/test_api.py::test_get_location_relationships_not_found
+  C:\Users\admin\Downloads\CS 373 - Software Engineering\Projects\cs373-fall-2025-55090_04\bevo_watch\backend\flask_app\app.py:351: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    loc = Location.query.get(loc_id)
+
+flask_app/tests/test_api.py::test_get_resource_relationships_not_found
+  C:\Users\admin\Downloads\CS 373 - Software Engineering\Projects\cs373-fall-2025-55090_04\bevo_watch\backend\flask_app\app.py:360: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    res = Resource.query.get(res_id)
+
+flask_app/tests/test_api.py::test_get_resource_relationships_not_found
+  C:\Users\admin\Downloads\CS 373 - Software Engineering\Projects\cs373-fall-2025-55090_04\bevo_watch\backend\flask_app\app.py:367: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    res = Resource.query.get(res_id)
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-12 passed, 6 warnings in 35.78s
+=========================== short test summary info ===========================
+FAILED flask_app/tests/test_api.py::test_get_locations_default_pagination - K...
+FAILED flask_app/tests/test_api.py::test_get_locations_custom_pagination - Ke...
+FAILED flask_app/tests/test_api.py::test_get_locations_invalid_pagination_falls_back_to_defaults
+FAILED flask_app/tests/test_api.py::test_get_location_by_id_found - KeyError:...
+FAILED flask_app/tests/test_api.py::test_get_events_list - KeyError: 'data'
+FAILED flask_app/tests/test_api.py::test_get_event_by_id_found - KeyError: 'd...
+FAILED flask_app/tests/test_api.py::test_get_resources_list - KeyError: 'data'
+FAILED flask_app/tests/test_api.py::test_get_resource_by_id_found - KeyError:...
+FAILED flask_app/tests/test_api.py::test_get_event_locations - KeyError: 'data'
+FAILED flask_app/tests/test_api.py::test_get_event_resources - KeyError: 'data'
+FAILED flask_app/tests/test_api.py::test_get_location_events - KeyError: 'data'
+FAILED flask_app/tests/test_api.py::test_get_location_resources - KeyError: '...
+FAILED flask_app/tests/test_api.py::test_get_resource_events - KeyError: 'data'
+FAILED flask_app/tests/test_api.py::test_get_resource_locations - KeyError: '...
+================== 14 failed, 7 passed, 9 warnings in 1.71s ===================

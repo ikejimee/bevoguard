@@ -101,7 +101,7 @@ class Location(db.Model):
     city = db.Column(db.String(255))
     limit = db.Column(db.Integer)
     safety_score = db.Column(db.Integer)
-    type = db.Column(db.Enum('neighbourhood', 'street', 'district', name='location_type'))
+    type = db.Column(db.Enum('facility','neighbourhood', 'street', 'district', name='location_type'))
     risk = db.Column(db.String(255))
     latitude = db.Column(db.Float)
     longitude = db.Column(db.Float)

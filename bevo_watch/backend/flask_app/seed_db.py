@@ -136,8 +136,12 @@ def link_resources_to_events_and_locations():
             if keywords & loc_words:
                 link_resource_to_location(resource, loc)
 
+        for event in events: 
+            for loc in event.locations:
+                if event not in loc.events:
+                    link_event_to_location(event, loc)
     db.session.commit()
-    print("✅ Completed: Resource ↔ Event ↔ Location links built successfully.")
+    print("Completed: Resource ↔ Event ↔ Location links built successfully.")
 
 
 def map_severity(value):

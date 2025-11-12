@@ -50,8 +50,14 @@ def seed_resources():
 def seed_locations():
     print("Inserting locations...")
     locations = load_json("locations.json")
-    for l in locations:
-        loc_num = int(l["id"].replace("loc_", ""))
+    for i, l in enumerate(locations, start=1):
+        loc_id_str = l["id"]
+        loc_num = None
+        if isinstance(loc_id_str, str) and loc_id_str.startswith("loc_"):
+            try:
+                loc_num = int(loc_id_str.replace("loc_", ""))
+            except ValueError:
+                loc_num = 1000 + i 
         location = Location(
             id=loc_num,
             name=l["name"],

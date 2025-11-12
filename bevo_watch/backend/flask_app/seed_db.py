@@ -29,9 +29,11 @@ def seed_resources():
     print("Inserting resources...")
     resources = load_json("resources.json")
     for r in resources:
+        res_num = int(r["id"].replace("res_", ""))
         published = r.get("published")
         last_updated = r.get("last_updated")
         resource = Resource(
+            id=res_num, 
             title=r["title"],
             topic=r.get("topic"),
             source=r.get("source"),
@@ -49,7 +51,9 @@ def seed_locations():
     print("Inserting locations...")
     locations = load_json("locations.json")
     for l in locations:
+        loc_num = int(l["id"].replace("loc_", ""))
         location = Location(
+            id=loc_num,
             name=l["name"],
             city=l.get("city"),
             limit=l.get("limit"),
@@ -80,7 +84,9 @@ def seed_events():
     for e in events:
         df = parse_date(e.get("date_from"))
         dt = parse_date(e.get("date_to"))
+        event_num = int(e["id"].replace("event_", ""))
         event = Event( 
+            id=event_num, 
             type=e.get("type"),
             severity=map_severity(e.get("severity")),
             status=map_status(e.get("status")),

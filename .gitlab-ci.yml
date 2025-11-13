@@ -76,20 +76,19 @@ frontend-unit-tests:
 # ---------------- FRONTEND E2E (SELENIUM) TESTS ----------------
 frontend-e2e-tests:
   stage: test
-  image: selenium/standalone-chrome:latest
+  image: node:20-bullseye
   services:
-    - selenium/standalone-chrome:latest
+    - name: selenium/standalone-chrome:latest
+      alias: selenium
   variables:
     FRONTEND_DIR: "$CI_PROJECT_DIR/bevo_watch/frontend"
     CI: "true"
-    DISPLAY: ":99"
+    SELENIUM_REMOTE_URL: "http://selenium:4444/wd/hub"
   before_script:
-    - google-chrome --version || echo "Chrome not found in base image, using built-in Selenium"
     - cd "$FRONTEND_DIR"
-    - apt-get update && apt-get install -y curl gnupg nodejs npm
     - npm ci
   script:
-    # Run only Selenium-based acceptance tests
+    - echo "Running Selenium E2E tests..."
     - npm test -- --watchAll=false --testPathPattern="Acceptance.test.js"
   cache:
     key: "npm-e2e-$CI_COMMIT_REF_SLUG"

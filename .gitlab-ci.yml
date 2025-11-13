@@ -2,6 +2,7 @@ stages:
   - check
   - test
 
+
 # --------------- CHECKS ---------------
 check-repo:
   stage: check
@@ -75,7 +76,7 @@ frontend-unit-tests:
 
 # ---------------- FRONTEND E2E (SELENIUM) TESTS ----------------
 frontend-e2e:
-  stage: e2e
+  stage: test
   image: node:20-bullseye
   services:
     - name: selenium/standalone-chrome:latest

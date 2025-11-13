@@ -73,7 +73,7 @@ frontend-tests:
     - npm start &          # run in background
     - npx wait-on http://localhost:3000   # wait for frontend to be ready
   script:
-    - npm test -- --watchAll=false --testPathPattern="Acceptance.test.js"
+    - npm test -- --watchAll=false"
   cache:
     key: "npm-$CI_COMMIT_REF_SLUG"
     paths:

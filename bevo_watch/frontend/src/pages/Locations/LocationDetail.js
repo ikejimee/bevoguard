@@ -59,15 +59,10 @@ function LocationDetail() {
   return (
     <Container className="mt-4">
       <h2>{location.name}</h2>
-      <p><strong>Neighborhood:</strong> {location.neighborhood || "N/A"}</p>
       <p><strong>City:</strong> {location.city}</p>
       <p><strong>Safety Score:</strong> {location.safety_score}</p>
       <p><strong>Type:</strong> {location.type}</p>
       <p><strong>Risk:</strong> {location.risk}</p>
-
-      <Link to="/locations" className="btn btn-secondary mb-4">
-        ← Back to all locations
-      </Link>
 
       <h4 style={{ marginTop: "2rem" }}>Location Media</h4>
       <p>
@@ -112,7 +107,7 @@ function LocationDetail() {
       <h5>Related Events</h5>
       {events.length ? (
         <ul>
-          {events.map((event) => (
+          {events.slice(0, 5).map((event) => (
             <li key={event.id}>
               <Link to={`/events/${event.id}`}>{event.type} — #{event.id}</Link>
             </li>

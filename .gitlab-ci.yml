@@ -57,7 +57,7 @@ frontend-unit-tests:
     - cd "$FRONTEND_DIR"
     - npm ci
   script:
-    - npm test -- --watchAll=false --testPathIgnorePattern="Acceptance.test.js"
+    - npm test -- --watchAll=false --testPathIgnorePatterns="Acceptance.test.js"
   cache:
     key: "npm-$CI_COMMIT_REF_SLUG"
     paths:

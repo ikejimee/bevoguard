@@ -75,31 +75,27 @@ frontend-unit-tests:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
 # ---------------- FRONTEND E2E (SELENIUM) TESTS ----------------
+variables:
+  FRONTEND_DIR: "frontend"
+  FRONTEND_URL: "http://0.0.0.0:3000"
+
+cache:
+  key: npm-e2e-main
+  paths:
+    - frontend/node_modules/
+
 frontend-e2e:
-  stage: test
   image: node:20-bullseye
   services:
     - name: selenium/standalone-chrome:latest
       alias: selenium
-  variables:
-    FRONTEND_DIR: "$CI_PROJECT_DIR/bevo_watch/frontend"
-    CI: "true"
-  before_script:
+  stage: test
+  script:
     - cd "$FRONTEND_DIR"
     - npm ci
-  script:
-    # 1. Start the React dev server in background
-    - npm start &
-    # 2. Wait for it to actually be reachable
+    - echo "Starting frontend..."
+    - PORT=3000 HOST=0.0.0.0 npm start &
     - echo "Waiting for frontend to be ready..."
-    - npx wait-on http://localhost:3000
-    # 3. Run E2E Selenium tests
+    - npx wait-on $FRONTEND_URL
     - echo "Running Selenium E2E tests..."
     - npm test -- --watchAll=false --testPathPattern="Acceptance.test.js"
-  cache:
-    key: "npm-e2e-$CI_COMMIT_REF_SLUG"
-    paths:
-      - $FRONTEND_DIR/node_modules
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "push"
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"

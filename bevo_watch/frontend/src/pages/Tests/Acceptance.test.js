@@ -6,19 +6,16 @@ let driver;
 jest.setTimeout(30000);
 
 describe("Bevo Watch Selenium E2E Tests", () => {
-  beforeAll(async () => {
-    const options = new chrome.Options();
-    options.addArguments("--headless=new");
-    options.addArguments("--no-sandbox");
-    options.addArguments("--disable-dev-shm-usage");
+  let driver;
+  const FRONTEND_URL = process.env.FRONTEND_URL || "http://0.0.0.0:3000";
 
+  beforeAll(async () => {
     driver = await new Builder()
       .forBrowser("chrome")
-      .setChromeOptions(options)
+      .usingServer("http://selenium:4444/wd/hub")
       .build();
-
-    await driver.get("http://localhost:3000");
-  });
+    await driver.get(FRONTEND_URL);
+  }, 30000);
 
   afterAll(async () => {
     if (driver) await driver.quit();

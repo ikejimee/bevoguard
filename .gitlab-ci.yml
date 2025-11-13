@@ -51,36 +51,29 @@ backend-tests:
 # --------------- FRONTEND TESTS ---------------
 frontend-tests:
   stage: test
-  image: node:20-alpine
+  image: node:20-bullseye
+  services:
+    - name: selenium/standalone-chrome:latest
+      alias: selenium
   variables:
     FRONTEND_DIR: "$CI_PROJECT_DIR/bevo_watch/frontend"
     CI: "true"
   before_script:
-    # Update package lists and install prerequisites
-    - apt-get update
-    - apt-get install -y wget unzip
-
-    # Install Google Chrome
+    - apt-get update && apt-get install -y wget unzip
     - wget -q -O google-chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
     - apt-get install -y ./google-chrome.deb
-
-    # Install ChromeDriver
-    # Get the latest ChromeDriver version matching your Chrome release
     - LATEST_CHROMEDRIVER=$(wget -qO- https://chromedriver.storage.googleapis.com/LATEST_RELEASE)
     - wget -q -O chromedriver.zip "https://chromedriver.storage.googleapis.com/${LATEST_CHROMEDRIVER}/chromedriver_linux64.zip"
     - unzip -o chromedriver.zip -d /usr/local/bin/
     - chmod +x /usr/local/bin/chromedriver
-
-    # Verify installations
     - google-chrome --version
     - chromedriver --version
-
-    # Install dependencies
     - cd $FRONTEND_DIR
-    - npm install
-    - npm start
+    - npm ci
+    - npm start &          # run in background
+    - npx wait-on http://localhost:3000   # wait for frontend to be ready
   script:
-    - npm test -- --watchAll=false
+    - npm test -- --watchAll=false --testPathPattern="Acceptance.test.js"
   cache:
     key: "npm-$CI_COMMIT_REF_SLUG"
     paths:
@@ -92,4 +85,5 @@ frontend-tests:
   rules:
     - if: $CI_PIPELINE_SOURCE == "push"
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
 

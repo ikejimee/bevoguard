@@ -76,7 +76,7 @@ frontend-unit-tests:
 
 # ---------------- FRONTEND E2E (SELENIUM) TESTS ----------------
 variables:
-  FRONTEND_DIR: "frontend"
+  FRONTEND_DIR: "$CI_PROJECT_DIR/bevo_watch/frontend"
   FRONTEND_URL: "http://0.0.0.0:3000"
 
 cache:

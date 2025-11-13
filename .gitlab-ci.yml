@@ -2,7 +2,6 @@ stages:
   - check
   - test
 
-
 # --------------- CHECKS ---------------
 check-repo:
   stage: check
@@ -49,53 +48,48 @@ backend-tests:
 
 
 
-# ---------------- FRONTEND UNIT TESTS ----------------
-frontend-unit-tests:
+# --------------- FRONTEND TESTS ---------------
+frontend-tests:
   stage: test
   image: node:20-alpine
   variables:
     FRONTEND_DIR: "$CI_PROJECT_DIR/bevo_watch/frontend"
     CI: "true"
   before_script:
-    - node --version
-    - npm --version
-    - cd "$FRONTEND_DIR"
-    - npm ci
+    # Update package lists and install prerequisites
+    - apt-get update
+    - apt-get install -y wget unzip
+
+    # Install Google Chrome
+    - wget -q -O google-chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+    - apt-get install -y ./google-chrome.deb
+
+    # Install ChromeDriver
+    # Get the latest ChromeDriver version matching your Chrome release
+    - LATEST_CHROMEDRIVER=$(wget -qO- https://chromedriver.storage.googleapis.com/LATEST_RELEASE)
+    - wget -q -O chromedriver.zip "https://chromedriver.storage.googleapis.com/${LATEST_CHROMEDRIVER}/chromedriver_linux64.zip"
+    - unzip -o chromedriver.zip -d /usr/local/bin/
+    - chmod +x /usr/local/bin/chromedriver
+
+    # Verify installations
+    - google-chrome --version
+    - chromedriver --version
+
+    # Install dependencies
+    - cd $FRONTEND_DIR
+    - npm install
+    - npm start
   script:
-    # Skip Selenium E2E tests here
-    - npm test -- --watchAll=false --testPathIgnorePatterns="Acceptance.test.js"
+    - npm test -- --watchAll=false
   cache:
     key: "npm-$CI_COMMIT_REF_SLUG"
     paths:
       - $FRONTEND_DIR/node_modules
   artifacts:
     when: always
+    paths:
+      - bevo_watch/frontend/coverage
   rules:
     - if: $CI_PIPELINE_SOURCE == "push"
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
-# ---------------- FRONTEND E2E (SELENIUM) TESTS ----------------
-variables:
-  FRONTEND_DIR: "$CI_PROJECT_DIR/bevo_watch/frontend"
-  FRONTEND_URL: "http://0.0.0.0:3000"
-
-cache:
-  key: npm-e2e-main
-  paths:
-    - frontend/node_modules/
-
-frontend-e2e:
-  image: node:20-bullseye
-  services:
-    - name: selenium/standalone-chrome:latest
-      alias: selenium
-  stage: test
-  script:
-    - cd "$FRONTEND_DIR"
-    - npm ci
-    - echo "Starting frontend..."
-    - PORT=3000 HOST=0.0.0.0 npm start &
-    - echo "Waiting for frontend to be ready..."
-    - npx wait-on $FRONTEND_URL
-    - echo "Running Selenium E2E tests..."
-    - npm test -- --watchAll=false --testPathPattern="Acceptance.test.js"

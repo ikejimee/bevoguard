@@ -47,9 +47,24 @@ backend-tests:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
 
+frontend-unit-tests:
+  stage: test
+  image: node:20-bullseye
+  variables:
+    FRONTEND_DIR: "$CI_PROJECT_DIR/bevo_watch/frontend"
+    CI: "true"
+  before_script:
+    - cd "$FRONTEND_DIR"
+    - npm ci
+  script:
+    - npm test -- --watchAll=false --testPathIgnorePattern="Acceptance.test.js"
+  cache:
+    key: "npm-$CI_COMMIT_REF_SLUG"
+    paths:
+      - $FRONTEND_DIR/node_modules
 
 # --------------- FRONTEND TESTS ---------------
-frontend-tests:
+frontend-selenium-tests:
   stage: test
   image: node:20-bullseye
   services:
@@ -73,7 +88,7 @@ frontend-tests:
     - npm start &          # run in background
     - npx wait-on http://localhost:3000   # wait for frontend to be ready
   script:
-    - npm test -- --watchAll=false"
+    - npm test -- --watchAll=false --testPathPattern="Acceptance.test.js"
   cache:
     key: "npm-$CI_COMMIT_REF_SLUG"
     paths:

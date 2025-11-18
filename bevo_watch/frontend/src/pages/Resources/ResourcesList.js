@@ -70,8 +70,8 @@ function ResourcesList() {
           onChange={handleFilterChange}
         />
         <Form.Select onChange={handleSortChange} defaultValue="last_updated-desc">
-          <option value="last_updated-desc">Last Updated ↓</option>
-          <option value="last_updated-asc">Last Updated ↑</option>
+          <option value="last_updated-desc">Published Date ↓</option>
+          <option value="last_updated-asc">Published Date ↑</option>
           <option value="title-asc">Title ↑</option>
           <option value="title-desc">Title ↓</option>
         </Form.Select>

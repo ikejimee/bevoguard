@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import "leaflet.heat";
+import "leaflet.heat/dist/leaflet-heat.js";
 
 const MAPTILER_KEY = "gA47XBoZMf56NLVt7TsI";
 

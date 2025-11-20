@@ -151,14 +151,14 @@ This platform promotes civic engagement by making city data accessible, actionab
 # Phase 2
 
 ### Git SHA
-- 
+- 750df1b0983a1404ded0c4a30da67c88dbc598ce
 
 ### Project leaders (one per phase, pick and describe responsibilities)
 - Bethany
 - Helped deploy the backend to AWS EC2, created user stories, created pagination helper functions, created endpoints in the backend that return the requested formatted JSON data, created the tests for the endpoints, created the docker-compose.yml and Dockerfile for the backend, updated the makefile accordingly and helped created the UML diagram.
 
 ### Link to GitLab pipelines
-- https://gitlab.com/danieln.guyen/cs373-fall-2025-55090_04/-/pipelines
+- https://gitlab.com/gautham.saravanan-cs373/cs373-bevoguard/-/pipelines
 
 ### Link to website
 - https://bevoguard.me/
@@ -181,6 +181,44 @@ This platform promotes civic engagement by making city data accessible, actionab
 - Daniel: 15 hours
 - Seher: 20 hours
 - Bethany: 25 hours
+
+### Comments
+- N/A
+
+
+# Phase 3
+
+### Git SHA
+- 
+
+### Project leaders (one per phase, pick and describe responsibilities)
+- Seher
+- 
+
+### Link to GitLab pipelines
+- https://gitlab.com/gautham.saravanan-cs373/cs373-bevoguard/-/pipelines
+
+### Link to website
+- https://bevoguard.me/
+
+### Link to backend API
+- https://api.bevoguard.me/
+
+### Link to API docs
+- https://documenter.getpostman.com/view/48831577/2sB3QFRCmp
+
+
+### Estimated completion time for each member (hours: int)
+- Gautham: 12 hours
+- Daniel: 12 hours
+- Seher: 12 hours
+- Bethany: 12 hours 
+
+### Actual completion time for each member (hours: int)
+- Gautham:
+- Daniel: 
+- Seher: 
+- Bethany: 
 
 ### Comments
 - N/A

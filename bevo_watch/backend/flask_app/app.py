@@ -4,8 +4,12 @@ from flask import Flask, jsonify, request
 from flask_cors import CORS
 from dotenv import load_dotenv
 from flask_app.utils_search import apply_search, build_highlights
+from sqlalchemy import or_
 
-
+try:
+    from .query_maps import EVENTS_FILTERS, EVENTS_SORTS, LOCATIONS_FILTERS, LOCATIONS_SORTS, RESOURCES_FILTERS, RESOURCES_SORTS  # when running as a package
+except ImportError:
+    from query_maps import EVENTS_FILTERS, EVENTS_SORTS, LOCATIONS_FILTERS, LOCATIONS_SORTS, RESOURCES_FILTERS, RESOURCES_SORTS  # when running as a module
 
 
 try:
@@ -16,6 +20,7 @@ except ImportError:
 from sqlalchemy.orm import Query, joinedload 
 
 
+# DATABASE HELPER
 
 def _compute_database_uri() -> str:
     """
@@ -63,14 +68,6 @@ load_dotenv()
 api = Flask(__name__)
 CORS(api, resources={r"/*": {"origins": "*"}})
 
-# DB_ENGINE = os.getenv("DB_ENGINE", "postgresql")
-# DB_USER = os.getenv("DB_USER")
-# DB_PASSWORD = os.getenv("DB_PASSWORD")
-# DB_HOST = os.getenv("DB_HOST")
-# DB_PORT = os.getenv("DB_PORT")
-# DB_NAME = os.getenv("DB_NAME")
-
-# DATABASE_URL = f"{DB_ENGINE}://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
 
 api.config["SQLALCHEMY_DATABASE_URI"] = _compute_database_uri()
 api.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
@@ -162,29 +159,120 @@ def _parse_include() -> set[str]:
 
 # Sorting/filtering helper methods (phase III)
 
+def apply_filters(query: Query, args, filter_map: dict) -> tuple[Query, dict]:
+    applied = {}
+    for name, column in filter_map.items():
+        value = args.get(name)
+        
+        if not value:
+            continue 
+        
+        if name == "risk": # there may be multiple risks
+            values = [v.strip().lower() for v in value.split(",") if v.strip()]
+            filter_conditions = []
+            
+            # build ilike conditions for each value
+            for v in values:
+                filter_conditions.append(column.ilike(f"%{v}%"))
+            
+            if filter_conditions:
+                query = query.filter(or_(*filter_conditions)) # unpacks filter conditions into or_
+        else:
+            query = query.filter(column == value) # exact match filter
+             
+        applied[name] = value # record applied filter
+        
+    return query, applied
+            
+
+def apply_sort(query: Query, params_to_sort: str|None, sort_map: dict) -> tuple[Query, str|None]:
+    # NOTE: conceptually, inside /events when sort=name
+    # query = query.order_by(Event.type.asc(), Event.date_from.asc())
+    
+    if not params_to_sort: # no sorting requested
+        return query, None
+    
+    order_list = []
+    parts = params_to_sort.split(",")
+    
+    for part in parts:
+        part = part.strip()
+        
+        if not part: # skip empty parts
+            continue
+        
+        if part[0] == "-":
+            direction = "desc"
+            key = part[1:] # remove leading -
+        else:
+            direction = "asc"
+            key = part
+        
+        if key in sort_map:
+            columns = sort_map[key]
+
+            if not isinstance(columns, (list, tuple)):
+                if direction == "asc":
+                    order_list.append(columns.asc())
+                else:
+                    order_list.append(columns.desc())
+            else: # handles event sort by name case with multiple columns
+                for col in columns:
+                    if direction == "asc":
+                        order_list.append(col.asc())
+                    else:
+                        order_list.append(col.desc())
+    
+    if order_list:
+        query = query.order_by(*order_list)
+        
+    return query, params_to_sort
+                
+        
+        
+        
+        
+
 #------LOCATION--------
-@api.route('/locations', methods=["GET"])
+@api.route('/locations', methods=[  "GET"])
 def get_locations():
+    # Get args
     q = request.args.get("q", "")
     page, per_page = get_pagination_params()
+    params_to_sort = request.args.get("sort")
+    
 
     query = Location.query
+    
+    # Search
     query, fields = apply_search(query, Location, q,
         fields=["name", "city", "risk"]
     )
+    
+    # Filters
+    query, applied_filters = apply_filters(query, request.args, LOCATIONS_FILTERS)
 
+    # Sorting
+    query, applied_sort = apply_sort(query, params_to_sort, LOCATIONS_SORTS)
+    
+    # Pagination
     total_items = query.count()
     current_page_rows = apply_pagination(query, page, per_page)
 
     items = [l.to_dict() for l in current_page_rows]
     highlights = build_highlights(current_page_rows, q, fields)
-
     pagination = get_pagination_info(page, per_page, total_items)
+
+    # Applied metadata
+    applied = {"q": q}
+    applied.update(applied_filters)
+    if applied_sort:
+        applied["sort"] = applied_sort
 
     return {
         "items": items,
         "pagination": pagination,
-        "applied": {"q": q},
+        "applied": applied,
         "highlights": highlights
     }, 200
 
@@ -216,27 +304,44 @@ def get_location_by_id(id):
 #---------EVENT--------
 @api.route('/events', methods=["GET"])
 def get_events():
+    
+    # Get params
     q = request.args.get("q", "")
     page, per_page = get_pagination_params()
+    params_to_sort = request.args.get("sort")
+    
 
     query = Event.query
 
+    # Search
     query, fields = apply_search(query, Event, q,
         fields=["type", "severity", "status"]
     )
+    
+    # Filters
+    query, applied_filters = apply_filters(query, request.args, EVENTS_FILTERS)
+    
+    # Sorting
+    query, applied_sort = apply_sort(query, params_to_sort, EVENTS_SORTS)
 
+    # Pagination
     total_items = query.count()
     current_page_rows = apply_pagination(query, page, per_page)
 
     items = [e.to_dict() for e in current_page_rows]
     highlights = build_highlights(current_page_rows, q, fields)
-
     pagination = get_pagination_info(page, per_page, total_items)
+    
+    # Applied metadata
+    applied = {"q": q}
+    applied.update(applied_filters)
+    if applied_sort:
+        applied["sort"] = applied_sort
 
     return {
         "items": items,
         "pagination": pagination,
-        "applied": {"q": q},
+        "applied": applied,
         "highlights": highlights
     }, 200
 
@@ -269,26 +374,43 @@ def get_event_by_id(event_id):
 #------RESOURCE--------
 @api.route('/resources', methods=["GET"])
 def get_resources():
+    
+    # Get params
     q = request.args.get("q", "")
     page, per_page = get_pagination_params()
+    params_to_sort = request.args.get("sort")
 
     query = Resource.query
+    
+    # Search
     query, fields = apply_search(query, Resource, q,
         fields=["title", "topic", "source"]
     )
+    
+    # Filters
+    query, applied_filters = apply_filters(query, request.args, RESOURCES_FILTERS)
+    
+    # Sorting
+    query, applied_sort = apply_sort(query, params_to_sort, RESOURCES_SORTS)
 
+    # Pagination
     total_items = query.count()
     current_page_rows = apply_pagination(query, page, per_page)
 
     items = [r.to_dict() for r in current_page_rows]
     highlights = build_highlights(current_page_rows, q, fields)
-
     pagination = get_pagination_info(page, per_page, total_items)
+
+    # Applied metadata
+    applied = {"q": q}
+    applied.update(applied_filters)
+    if applied_sort:
+        applied["sort"] = applied_sort
 
     return {
         "items": items,
         "pagination": pagination,
-        "applied": {"q": q},
+        "applied": applied,
         "highlights": highlights
     }, 200
 
@@ -316,6 +438,9 @@ def get_resource_by_id(id):
 
     return {"data": data}, 200
 
+
+
+
 # ---------- RELATIONSHIP ENDPOINTS ----------
 
 # ---- Event Relationships ----
@@ -323,7 +448,7 @@ def get_resource_by_id(id):
 def get_event_locations(event_id):
     event = Event.query.get(event_id)
     if not event:
-        return {"erro"
+        return {"error"
         "r": "Event not found"}, 404
     return {"event_id": event.id, "locations": [l.to_dict() for l in event.locations]}, 200
 

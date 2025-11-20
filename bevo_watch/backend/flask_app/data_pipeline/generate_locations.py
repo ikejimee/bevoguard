@@ -7,7 +7,7 @@ from collections import Counter
 sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 from utils import calc_severity_score, calc_safety_score
 
-INPUT = "../data/utpd_events.json"
+INPUT = "../data/events1.json"
 OUTPUT = "../data/locations1.json"
 
 POPULATION_ESTIMATE = 800
@@ -98,7 +98,6 @@ def generate_locations():
             "id": id_counter,
             "name": street,
             "crimeFrequency": num_crimes,
-            "severityScore": severity,
             "safetyScore": safety,
             "risk": risk,
             "isOnCampus": is_on_campus(street),

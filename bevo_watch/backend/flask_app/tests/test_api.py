@@ -1,6 +1,7 @@
 import pytest
 import sys
 import os
+from datetime import datetime
 
 parent_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(parent_dir)
@@ -19,16 +20,66 @@ def client():
         db.drop_all()
         db.create_all()
 
-        loc1 = Location(name="UT Austin", city="Austin", safety_score=72, latitude=30.2849, longitude=-97.7341)
-        loc2 = Location(name="Downtown", city="Austin", safety_score=65, latitude=30.2672, longitude=-97.7431)
-        loc3 = Location(name="Zilker",   city="Austin", safety_score=80, latitude=30.2669, longitude=-97.7726)
+        # Locations with risk + type so filtering/sorting has data to work with
+        loc1 = Location(
+            name="UT Austin",
+            city="Austin",
+            safety_score=72,
+            latitude=30.2849,
+            longitude=-97.7341,
+            risk="theft assault",
+            type="facility",
+        )
+        loc2 = Location(
+            name="Downtown",
+            city="Austin",
+            safety_score=65,
+            latitude=30.2672,
+            longitude=-97.7431,
+            risk="flood",
+            type="neighbourhood",
+        )
+        loc3 = Location(
+            name="Zilker",
+            city="Austin",
+            safety_score=80,
+            latitude=30.2669,
+            longitude=-97.7726,
+            risk="assault",
+            type="district",
+        )
 
-        ev1 = Event(type="crime",   severity="low",  status="active")
-        ev2 = Event(type="weather", severity="high", status="resolved")
+        # Events with explicit dates
+        ev1 = Event(
+            type="crime",
+            severity="low",
+            status="active",
+            date_from=datetime(2025, 1, 1, 12, 0, 0),
+        )
+        ev2 = Event(
+            type="weather",
+            severity="high",
+            status="resolved",
+            date_from=datetime(2025, 1, 2, 12, 0, 0),
+        )
 
-        res1 = Resource(title="Campus Safety Guide", topic="safety",  source="UTPD",           type="guide")
-        res2 = Resource(title="Flood Hotline",       topic="weather", source="City of Austin", type="hotline")
+        # Resources with explicit published dates
+        res1 = Resource(
+            title="Campus Safety Guide",
+            topic="safety",
+            source="UTPD",
+            type="guide",
+            published=datetime(2025, 1, 5, 9, 0, 0),
+        )
+        res2 = Resource(
+            title="Flood Hotline",
+            topic="weather",
+            source="City of Austin",
+            type="hotline",
+            published=datetime(2025, 1, 3, 9, 0, 0),
+        )
 
+        # Relationships
         ev1.locations.append(loc1)
         ev2.locations.append(loc2)
         res1.locations.append(loc1)
@@ -39,6 +90,7 @@ def client():
         db.session.add_all([loc1, loc2, loc3, ev1, ev2, res1, res2])
         db.session.commit()
 
+    # ⬇️ this part stays the same
     with api.test_client() as c:
         yield c
 
@@ -257,3 +309,104 @@ def test_get_resource_locations(client):
 def test_get_resource_relationships_not_found(client):
     assert client.get("/resources/999999/events").status_code == 404
     assert client.get("/resources/999999/locations").status_code == 404
+
+
+
+# ======================
+# Filtering/Sorting
+# ======================
+
+# Locations filtering/sorting tests
+
+def test_filter_locations_by_risk_multi_value(client):
+    """
+    risk filter should support comma-separated values and OR them together.
+    We expect locations whose risk contains 'theft' or 'assault'.
+    """
+    resp = client.get("/locations?risk=theft,assault")
+    assert_ok_json(resp)
+    payload = resp.get_json()
+    items = payload["items"]
+    names = {item["name"] for item in items}
+
+    # loc1: "theft assault", loc3: "assault" -> both should match
+    assert "UT Austin" in names
+    assert "Zilker" in names
+    # loc2: "flood" -> should NOT match
+    assert "Downtown" not in names
+
+
+def test_sort_locations_by_safety_score_desc(client):
+    """
+    Ensure sort=-safety_score orders locations from highest to lowest safety_score.
+    """
+    resp = client.get("/locations?sort=-safety_score")
+    assert_ok_json(resp)
+    payload = resp.get_json()
+    items = payload["items"]
+    names_in_order = [item["name"] for item in items]
+
+    # safety_scores: Zilker=80, UT Austin=72, Downtown=65
+    assert names_in_order == ["Zilker", "UT Austin", "Downtown"]
+
+
+# Events filtering/sorting tests
+def test_filter_events_by_status(client):
+    """
+    Filter events by status=active should only return active events.
+    """
+    resp = client.get("/events?status=active")
+    assert_ok_json(resp)
+    payload = resp.get_json()
+    items = payload["items"]
+
+    assert len(items) == 1
+    assert items[0]["status"] == "active"
+    assert items[0]["type"] == "crime"  # ev1
+
+
+def test_sort_events_by_date_asc(client):
+    """
+    sort=date should order by Event.date_from ascending.
+    ev1: 2025-01-01, ev2: 2025-01-02
+    """
+    resp = client.get("/events?sort=date")
+    assert_ok_json(resp)
+    payload = resp.get_json()
+    items = payload["items"]
+    types_in_order = [item["type"] for item in items]
+
+    assert types_in_order == ["crime", "weather"]
+    
+# Resources filtering/sorting tests
+def test_filter_resources_by_source(client):
+    """
+    Filter resources by source=UTPD should only return res1.
+    """
+    resp = client.get("/resources?source=UTPD")
+    assert_ok_json(resp)
+    payload = resp.get_json()
+    items = payload["items"]
+
+    assert len(items) == 1
+    assert items[0]["title"] == "Campus Safety Guide"
+    assert items[0]["source"] == "UTPD"
+
+
+def test_sort_resources_by_title_asc(client):
+    """
+    sort=title should order resources alphabetically by title.
+    """
+    resp = client.get("/resources?sort=title")
+    assert_ok_json(resp)
+    payload = resp.get_json()
+    items = payload["items"]
+    titles_in_order = [item["title"] for item in items]
+
+    # "Campus Safety Guide" < "Flood Hotline"
+    assert titles_in_order == ["Campus Safety Guide", "Flood Hotline"]
+
+
+# ======================
+# Searching
+# ======================

@@ -4,15 +4,15 @@ import json
 import re
 import sys, os
 
-# add flask_app to import path
 sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 from utils import calc_crime_severity
 
 PDF_PATH = "crimelog_20251119.pdf"
-OUTPUT = "../data/utpd_events.json"
+OUTPUT = "../data/events1.json"
 
+# Correct pattern for actual UTPD log format
 PATTERN = re.compile(
-    r"^(\d+)\s+(.*?)\s+(\d{2}\/\d{2}\/\d{4})\s+(\d{2,4})\s+(.+)$"
+    r"^(\d+)\s+1\s+(.+?)\s+(\d{2}\/\d{2}\/\d{4})\s+(\d{3,4})\s+(\d+)\s+(.+?)\s+(\d{2}\/\d{2}\/\d{4})\s+(\d{3,4})\s+([A-Z]{2,4})$"
 )
 
 def parse_utpd():
@@ -28,19 +28,27 @@ def parse_utpd():
             for line in text.split("\n"):
                 m = PATTERN.match(line.strip())
                 if m:
-                    incident_id = m.group(1)
-                    offense = m.group(2)
-                    date = m.group(3)
-                    hour = m.group(4)
-                    street = m.group(5)
+                    inci_id = m.group(1)
+                    offense = m.group(2).strip()
+                    report_date = m.group(3)
+                    report_time = m.group(4)
+                    street_num = m.group(5)
+                    street_name = m.group(6).strip()
+                    occ_date = m.group(7)
+                    occ_time = m.group(8)
+                    status = m.group(9)
+
+                    full_street = f"{street_num} {street_name}"
 
                     events.append({
-                        "incident_number": incident_id,
+                        "incident_number": inci_id,
                         "crime_type": offense,
-                        "report_date": date,
-                        "report_time": hour,
-                        "street": street.strip(),
-                        "description": offense,
+                        "report_date": report_date,
+                        "report_time": report_time,
+                        "street": full_street,
+                        "occur_date": occ_date,
+                        "occur_time": occ_time,
+                        "disposition": status,
                         "severity": calc_crime_severity(offense)
                     })
 

@@ -60,46 +60,49 @@ def is_on_campus(name: str) -> bool:
     if any(k in s for k in off_keywords):
         return False
 
-    # default
     return True
 
 
 # -------------------------------------------------
-# MAIN GENERATION
+# MAIN GENERATION (DEDUP + MULTIPLE RISKS)
 # -------------------------------------------------
 def generate_locations():
-    print("Generating locations from UTPD streets...")
+    print("Generating deduplicated locations with risk lists...")
 
     with open(INPUT) as f:
         events = json.load(f)
 
+    # Map street -> list of crime types
     crime_map = {}
-    id_counter = 1
-    locations = []
 
-    # group events by street
     for e in events:
-        street = (e.get("street") or "").strip()
+        street = (e.get("street") or e.get("location") or "").strip()
         if not street:
             continue
+
         crime_map.setdefault(street, []).append(e["crime_type"])
 
-    # build locations
+    locations = []
+    id_counter = 1
+
     for street, crimes in crime_map.items():
         num_crimes = len(crimes)
+
+        # severity calculation based on ALL crimes
         severity = calc_severity_score(crimes)
+
+        # safety score using total frequency + severity
         safety = calc_safety_score(num_crimes, severity, POPULATION_ESTIMATE)
 
-        # Most common crime => risk label
-        common = Counter(crimes).most_common(1)[0][0]
-        risk = short_risk_label(common)
+        # NEW: risk becomes a list of all unique short labels
+        unique_short_labels = sorted({short_risk_label(c) for c in crimes})
 
         locations.append({
             "id": id_counter,
             "name": street,
             "crimeFrequency": num_crimes,
             "safetyScore": safety,
-            "risk": risk,
+            "risk": unique_short_labels,   # ← LIST NOW
             "isOnCampus": is_on_campus(street),
             "media": []
         })
@@ -109,7 +112,7 @@ def generate_locations():
     with open(OUTPUT, "w") as f:
         json.dump(locations, f, indent=4)
 
-    print(f"Created {len(locations)} locations → locations.json")
+    print(f"Created {len(locations)} deduplicated locations → {OUTPUT}")
 
 
 if __name__ == "__main__":

@@ -1,89 +1,84 @@
-# fetch_resources.py
+# fetch_resources_us.py
 import requests
 import json
 import hashlib
 
-API_KEY = "ee36e17ed5f49735d701424aa2b09fea"
-OUTPUT = "../data/resources.json"
+API_KEY = "pub_115238699a3448aeb0fb3e6d850fa8e9"
+OUTPUT = "../data/resources1.json"
 
-CATEGORIES = [
-    "theft", "burglary", "robbery", "assault", "harassment",
-    "vandalism", "arson", "drugs", "intoxication", "fraud",
-    "cybercrime", "identity theft", "stalking", "domestic violence",
-    "public safety", "campus safety", "self defense", "police", "crime"
+KEYWORDS = [
+    "crime", "burglary", "theft", "robbery",
+    "assault", "police", "public safety",
+    "campus safety", "fraud", "harassment",
+    "vandalism", "arson", "intoxication"
 ]
 
-# max allowed by GNews free tier is usually 100
-MAX_ARTICLES = 100
 
-
-def fetch_articles_for_category(category):
+def fetch_us_news(keyword):
     url = (
-        f"https://gnews.io/api/v4/search"
-        f"?q={category}&lang=en&max={MAX_ARTICLES}&apikey={API_KEY}"
+        "https://newsdata.io/api/1/news"
+        f"?apikey={API_KEY}&country=us&category=crime&q={keyword}"
     )
 
-    try:
-        r = requests.get(url)
-        data = r.json()
+    r = requests.get(url).json()
+    print("RAW FOR", keyword, ":", r)
 
-        if "articles" not in data:
-            print(f"⚠️ No articles for '{category}'")
-            return []
-
-        articles = []
-        for a in data["articles"]:
-            title = a.get("title")
-            description = a.get("description")
-            url = a.get("url")
-
-            if not title or not url:
-                continue
-
-            article_id = hashlib.md5(url.encode()).hexdigest()[:12]  # unique stable id
-
-            articles.append({
-                "id": f"res_{article_id}",
-                "title": title,
-                "description": description,
-                "link": url,
-                "published": a.get("publishedAt"),
-                "image": a.get("image"),
-                "category": category
-            })
-
-        return articles
-
-    except Exception as e:
-        print(f"❌ Error fetching {category}: {e}")
+    # Handle API error responses
+    if r.get("status") == "error":
+        print("API error:", r.get("results"))
         return []
 
+    results = r.get("results")
+    if not results or not isinstance(results, list):
+        print(f"No valid results for keyword '{keyword}'")
+        return []
 
-def fetch_all_resources():
-    all_resources = []
-    unique_ids = set()
+    articles = []
 
-    print("🚀 Fetching crime-related resources via GNews...\n")
+    for a in results:
+        if not isinstance(a, dict):
+            print("Skipping malformed entry:", a)
+            continue
 
-    for category in CATEGORIES:
-        print(f"📌 Fetching category: {category}")
+        title = a.get("title")
+        link = a.get("link")
 
-        articles = fetch_articles_for_category(category)
+        if not title or not link:
+            continue
 
-        for a in articles:
-            if a["id"] not in unique_ids:
-                unique_ids.add(a["id"])
-                all_resources.append(a)
+        article_id = hashlib.md5(link.encode()).hexdigest()[:12]
 
-    print("\n🧹 Removing duplicates & cleaning...")
-    print(f"Found {len(all_resources)} total resources.")
+        articles.append({
+            "id": f"us_{article_id}",
+            "title": title,
+            "description": a.get("description"),
+            "link": link,
+            "published": a.get("pubDate"),
+            "image": a.get("image_url"),
+            "keyword": keyword
+        })
+
+    return articles
+
+
+def fetch_all_us_news():
+    all_news = []
+    seen = set()
+
+    for kw in KEYWORDS:
+        print("\n🔎 Fetching keyword:", kw)
+        arts = fetch_us_news(kw)
+
+        for a in arts:
+            if a["id"] not in seen:
+                seen.add(a["id"])
+                all_news.append(a)
 
     with open(OUTPUT, "w") as f:
-        json.dump(all_resources, f, indent=4)
+        json.dump(all_news, f, indent=4)
 
-    print(f"\n✅ Saved {len(all_resources)} resources → {OUTPUT}")
-    print("Done!")
+    print(f"\n✅ Saved {len(all_news)} US-only news items → {OUTPUT}")
 
 
 if __name__ == "__main__":
-    fetch_all_resources()
+    fetch_all_us_news()

@@ -45,7 +45,7 @@ def parse_utpd():
                         "crime_type": offense,
                         "report_date": report_date,
                         "report_time": report_time,
-                        "street": full_street,
+                        "location": full_street,
                         "occur_date": occ_date,
                         "occur_time": occ_time,
                         "disposition": status,

@@ -177,6 +177,16 @@ def apply_filters(query: Query, args, filter_map: dict) -> tuple[Query, dict]:
             
             if filter_conditions:
                 query = query.filter(or_(*filter_conditions)) # unpacks filter conditions into or_
+        elif name == "on_campus":
+            # convert to boolean as the filter is originally text
+            val = value.lower()
+            if val in ("true", "1", "yes"):
+                bool_value = True
+            elif val in ("false", "0", "no"):
+                bool_value = False
+            else: # invalid boolean value, skip
+                continue
+            query = query.filter(column == bool_value)
         else:
             query = query.filter(column == value) # exact match filter
              

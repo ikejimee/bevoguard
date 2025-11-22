@@ -11,13 +11,13 @@ Query maps for filtering and sorting
 """
 
 LOCATIONS_FILTERS = {
-    "city": Location.city,
-    "type": Location.type,
+    "onCampus": Location.on_campus,
     "risk": Location.risk
 }
 
 LOCATIONS_SORTS = {
     "name": Location.name,
+    "crime_rate": Location.crime_rate,
     "safety_score": Location.safety_score
 }
 
@@ -27,18 +27,20 @@ EVENTS_FILTERS = {
 }
 
 EVENTS_SORTS = {
-    "name": [Event.type, Event.date_from],
-    "date": Event.date_from,
+    "report_date": Event.report_date,
+    "report_time": Event.report_time,
+    "date": Event.date,
+    "time":Event.time,
     "severity": Event.severity
 }
 
 RESOURCES_FILTERS = {
     "source": Resource.source,
     "topic": Resource.topic,
-    "type": Resource.type
 }
 
 RESOURCES_SORTS = {
     "title": Resource.title,
-    "published": Resource.published
+    "published": Resource.published,
+    "description": Resource.description
 }

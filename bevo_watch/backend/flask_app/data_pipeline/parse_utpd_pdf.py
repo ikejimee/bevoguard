@@ -8,7 +8,7 @@ sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 from utils import calc_crime_severity
 
 PDF_PATH = "crimelog_20251119.pdf"
-OUTPUT = "../data/events1.json"
+OUTPUT = "../data/utpd.json"
 
 # Correct pattern for actual UTPD log format
 PATTERN = re.compile(
@@ -48,7 +48,7 @@ def parse_utpd():
                         "location": full_street,
                         "occur_date": occ_date,
                         "occur_time": occ_time,
-                        "disposition": status,
+                        "status": status,
                         "severity": calc_crime_severity(offense)
                     })
 

@@ -2,7 +2,7 @@
     {
         "id": 1,
         "name": "2701 NUECES ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Trespass"
@@ -13,7 +13,7 @@
     {
         "id": 2,
         "name": "2001 ROBERT",
-        "crimeFrequency": 7,
+        "crimeRate": 7,
         "safetyScore": 0,
         "risk": [
             "Assault",
@@ -29,7 +29,7 @@
     {
         "id": 3,
         "name": "2246 GUADALUPE ST",
-        "crimeFrequency": 6,
+        "crimeRate": 6,
         "safetyScore": 0,
         "risk": [
             "Aoa",
@@ -44,7 +44,7 @@
     {
         "id": 4,
         "name": "1500 RED RIVER ST",
-        "crimeFrequency": 146,
+        "crimeRate": 146,
         "safetyScore": 0,
         "risk": [
             "Aoa",
@@ -72,7 +72,7 @@
     {
         "id": 5,
         "name": "300 W MARTIN",
-        "crimeFrequency": 9,
+        "crimeRate": 9,
         "safetyScore": 0,
         "risk": [
             "Theft",
@@ -84,7 +84,7 @@
     {
         "id": 6,
         "name": "108 E DEAN",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 38,
         "risk": [
             "Possess",
@@ -96,7 +96,7 @@
     {
         "id": 7,
         "name": "2025 GUADALUPE ST",
-        "crimeFrequency": 23,
+        "crimeRate": 23,
         "safetyScore": 0,
         "risk": [
             "Aoa",
@@ -112,7 +112,7 @@
     {
         "id": 8,
         "name": "3477 LAKE AUSTIN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Non"
@@ -123,7 +123,7 @@
     {
         "id": 9,
         "name": "303 W MARTIN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Obstructing"
@@ -134,7 +134,7 @@
     {
         "id": 10,
         "name": "100 E 21ST ST",
-        "crimeFrequency": 5,
+        "crimeRate": 5,
         "safetyScore": 0,
         "risk": [
             "Found",
@@ -149,7 +149,7 @@
     {
         "id": 11,
         "name": "2500 PEARL ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Aoa",
@@ -161,7 +161,7 @@
     {
         "id": 12,
         "name": "405 DELOSS",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Investigate"
@@ -172,7 +172,7 @@
     {
         "id": 13,
         "name": "2600 NUECES ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -183,7 +183,7 @@
     {
         "id": 14,
         "name": "400 W 26TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Non"
@@ -194,7 +194,7 @@
     {
         "id": 15,
         "name": "709 W 24TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Assault"
@@ -205,7 +205,7 @@
     {
         "id": 16,
         "name": "3605 CHAPPIE LN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -216,7 +216,7 @@
     {
         "id": 17,
         "name": "2552 GUADALUPE ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Possession"
@@ -227,7 +227,7 @@
     {
         "id": 18,
         "name": "215 W 24TH",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Evading"
@@ -238,7 +238,7 @@
     {
         "id": 19,
         "name": "2505 UNIVERSITY",
-        "crimeFrequency": 4,
+        "crimeRate": 4,
         "safetyScore": 0,
         "risk": [
             "Theft"
@@ -249,7 +249,7 @@
     {
         "id": 20,
         "name": "2900 MEDICAL ARTS",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -260,7 +260,7 @@
     {
         "id": 21,
         "name": "2800 RIO GRANDE",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Intoxication",
@@ -272,7 +272,7 @@
     {
         "id": 22,
         "name": "100 W DEAN",
-        "crimeFrequency": 8,
+        "crimeRate": 8,
         "safetyScore": 0,
         "risk": [
             "Aoa",
@@ -288,7 +288,7 @@
     {
         "id": 23,
         "name": "2555 GUADALUPE ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -299,7 +299,7 @@
     {
         "id": 24,
         "name": "110 INNER CAMPUS",
-        "crimeFrequency": 24,
+        "crimeRate": 24,
         "safetyScore": 0,
         "risk": [
             "Accidental",
@@ -321,7 +321,7 @@
     {
         "id": 25,
         "name": "2802 NUECES ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -332,7 +332,7 @@
     {
         "id": 26,
         "name": "2200 ROBERT",
-        "crimeFrequency": 15,
+        "crimeRate": 15,
         "safetyScore": 0,
         "risk": [
             "Burglary",
@@ -350,7 +350,7 @@
     {
         "id": 27,
         "name": "510 DELOSS",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Aoa",
@@ -362,7 +362,7 @@
     {
         "id": 28,
         "name": "1900 RED RIVER ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Aoa",
@@ -374,7 +374,7 @@
     {
         "id": 29,
         "name": "300 JESTER CIR",
-        "crimeFrequency": 3,
+        "crimeRate": 3,
         "safetyScore": 25,
         "risk": [
             "Fire/smoke/water",
@@ -386,7 +386,7 @@
     {
         "id": 30,
         "name": "2201 ROBERT",
-        "crimeFrequency": 6,
+        "crimeRate": 6,
         "safetyScore": 0,
         "risk": [
             "Accidental",
@@ -401,7 +401,7 @@
     {
         "id": 31,
         "name": "2505 LONGVIEW ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Welfare"
@@ -412,7 +412,7 @@
     {
         "id": 32,
         "name": "906 W 22ND ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Suspicious"
@@ -423,7 +423,7 @@
     {
         "id": 33,
         "name": "2101 SPEEDWAY",
-        "crimeFrequency": 23,
+        "crimeRate": 23,
         "safetyScore": 0,
         "risk": [
             "Aoa",
@@ -444,7 +444,7 @@
     {
         "id": 34,
         "name": "10100 BURNET RD",
-        "crimeFrequency": 5,
+        "crimeRate": 5,
         "safetyScore": 0,
         "risk": [
             "Criminal",
@@ -457,7 +457,7 @@
     {
         "id": 35,
         "name": "201 E 21ST ST",
-        "crimeFrequency": 40,
+        "crimeRate": 40,
         "safetyScore": 0,
         "risk": [
             "Assault",
@@ -482,7 +482,7 @@
     {
         "id": 36,
         "name": "307 E 21ST ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 25,
         "risk": [
             "Theft"
@@ -493,7 +493,7 @@
     {
         "id": 37,
         "name": "2100 RIO GRANDE",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Intoxication"
@@ -504,7 +504,7 @@
     {
         "id": 38,
         "name": "2300 SPEEDWAY",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Consumption",
@@ -516,7 +516,7 @@
     {
         "id": 39,
         "name": "2241 ROBERT",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Found"
@@ -527,7 +527,7 @@
     {
         "id": 40,
         "name": "101 E 21ST ST",
-        "crimeFrequency": 11,
+        "crimeRate": 11,
         "safetyScore": 0,
         "risk": [
             "Aoa",
@@ -542,7 +542,7 @@
     {
         "id": 41,
         "name": "2500 SPEEDWAY",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Reckless",
@@ -554,7 +554,7 @@
     {
         "id": 42,
         "name": "2001 SAN JACINTO",
-        "crimeFrequency": 4,
+        "crimeRate": 4,
         "safetyScore": 0,
         "risk": [
             "Medical",
@@ -566,7 +566,7 @@
     {
         "id": 43,
         "name": "10500 EXPLORATION",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -577,7 +577,7 @@
     {
         "id": 44,
         "name": "2111 RIO GRANDE",
-        "crimeFrequency": 5,
+        "crimeRate": 5,
         "safetyScore": 0,
         "risk": [
             "Burglary",
@@ -591,7 +591,7 @@
     {
         "id": 45,
         "name": "2222 GUADALUPE ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Aoa",
@@ -603,7 +603,7 @@
     {
         "id": 46,
         "name": "2200 CHICON ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Possession"
@@ -614,7 +614,7 @@
     {
         "id": 47,
         "name": "2308 WHITIS AVE",
-        "crimeFrequency": 5,
+        "crimeRate": 5,
         "safetyScore": 0,
         "risk": [
             "Possession",
@@ -627,7 +627,7 @@
     {
         "id": 48,
         "name": "600 W 28TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Possess"
@@ -638,7 +638,7 @@
     {
         "id": 49,
         "name": "2300 RED RIVER ST",
-        "crimeFrequency": 3,
+        "crimeRate": 3,
         "safetyScore": 25,
         "risk": [
             "Collision",
@@ -651,7 +651,7 @@
     {
         "id": 50,
         "name": "2400 GUADALUPE ST",
-        "crimeFrequency": 4,
+        "crimeRate": 4,
         "safetyScore": 0,
         "risk": [
             "Alcohol",
@@ -665,7 +665,7 @@
     {
         "id": 51,
         "name": "9000 S US 183 HWY",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Damaged"
@@ -676,7 +676,7 @@
     {
         "id": 52,
         "name": "700 W 22ND ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -687,7 +687,7 @@
     {
         "id": 53,
         "name": "1912 SPEEDWAY",
-        "crimeFrequency": 5,
+        "crimeRate": 5,
         "safetyScore": 0,
         "risk": [
             "Suspicious",
@@ -700,7 +700,7 @@
     {
         "id": 54,
         "name": "2501 WICHITA ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Suspicious"
@@ -711,7 +711,7 @@
     {
         "id": 55,
         "name": "2624 WHITIS AVE",
-        "crimeFrequency": 4,
+        "crimeRate": 4,
         "safetyScore": 0,
         "risk": [
             "Assault",
@@ -725,7 +725,7 @@
     {
         "id": 56,
         "name": "2401 SAN GABRIEL",
-        "crimeFrequency": 3,
+        "crimeRate": 3,
         "safetyScore": 12,
         "risk": [
             "Criminal",
@@ -738,7 +738,7 @@
     {
         "id": 57,
         "name": "2000 N IH 35 SVRD",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Unauthorized"
@@ -749,7 +749,7 @@
     {
         "id": 58,
         "name": "626 W 24TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -760,7 +760,7 @@
     {
         "id": 59,
         "name": "2317 SPEEDWAY",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Information"
@@ -771,7 +771,7 @@
     {
         "id": 60,
         "name": "2400 SAN ANTONIO",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -782,7 +782,7 @@
     {
         "id": 61,
         "name": "4901 GUADALUPE ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Aoa",
@@ -794,7 +794,7 @@
     {
         "id": 62,
         "name": "300 E 24TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -805,7 +805,7 @@
     {
         "id": 63,
         "name": "2900 HEMPHILL",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Suspicious"
@@ -816,7 +816,7 @@
     {
         "id": 64,
         "name": "3501 LAKE AUSTIN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Trespass"
@@ -827,7 +827,7 @@
     {
         "id": 65,
         "name": "2316 GUADALUPE ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Trespass"
@@ -838,7 +838,7 @@
     {
         "id": 66,
         "name": "300 E MARTIN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Trespass"
@@ -849,7 +849,7 @@
     {
         "id": 67,
         "name": "1908 NUECES ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Trespass"
@@ -860,7 +860,7 @@
     {
         "id": 68,
         "name": "2300 RIO GRANDE",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Driving"
@@ -871,7 +871,7 @@
     {
         "id": 69,
         "name": "600 W 24TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Duty"
@@ -882,7 +882,7 @@
     {
         "id": 70,
         "name": "2820 GUADALUPE ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Suspicious"
@@ -893,7 +893,7 @@
     {
         "id": 71,
         "name": "210 E MARTIN",
-        "crimeFrequency": 5,
+        "crimeRate": 5,
         "safetyScore": 0,
         "risk": [
             "Duty",
@@ -906,7 +906,7 @@
     {
         "id": 72,
         "name": "2100 SAN JACINTO",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 38,
         "risk": [
             "Intoxication",
@@ -918,7 +918,7 @@
     {
         "id": 73,
         "name": "300 W 22ND ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Obstructing"
@@ -929,7 +929,7 @@
     {
         "id": 74,
         "name": "108 E MARTIN",
-        "crimeFrequency": 3,
+        "crimeRate": 3,
         "safetyScore": 0,
         "risk": [
             "Collision",
@@ -941,7 +941,7 @@
     {
         "id": 75,
         "name": "105 W 21ST ST",
-        "crimeFrequency": 4,
+        "crimeRate": 4,
         "safetyScore": 0,
         "risk": [
             "Suspicious",
@@ -954,7 +954,7 @@
     {
         "id": 76,
         "name": "2301 TRINITY ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 38,
         "risk": [
             "Suspicious",
@@ -966,7 +966,7 @@
     {
         "id": 77,
         "name": "1710 RED RIVER ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Duty",
@@ -978,7 +978,7 @@
     {
         "id": 78,
         "name": "2609 UNIVERSITY",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Duty"
@@ -989,7 +989,7 @@
     {
         "id": 79,
         "name": "2100 NUECES ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -1000,7 +1000,7 @@
     {
         "id": 80,
         "name": "2300 SAN ANTONIO",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Aoa",
@@ -1012,7 +1012,7 @@
     {
         "id": 81,
         "name": "2400 LEON ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 38,
         "risk": [
             "Suspicious",
@@ -1024,7 +1024,7 @@
     {
         "id": 82,
         "name": "712 E MARTIN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -1035,7 +1035,7 @@
     {
         "id": 83,
         "name": "2605 WHITIS AVE",
-        "crimeFrequency": 12,
+        "crimeRate": 12,
         "safetyScore": 0,
         "risk": [
             "Aoa",
@@ -1052,7 +1052,7 @@
     {
         "id": 84,
         "name": "2503 WHITIS AVE",
-        "crimeFrequency": 5,
+        "crimeRate": 5,
         "safetyScore": 0,
         "risk": [
             "Intoxication",
@@ -1066,7 +1066,7 @@
     {
         "id": 85,
         "name": "2017 ROBERT",
-        "crimeFrequency": 3,
+        "crimeRate": 3,
         "safetyScore": 12,
         "risk": [
             "Collision",
@@ -1079,7 +1079,7 @@
     {
         "id": 86,
         "name": "600 W 26TH ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 38,
         "risk": [
             "Assault",
@@ -1091,7 +1091,7 @@
     {
         "id": 87,
         "name": "2021 GUADALUPE ST",
-        "crimeFrequency": 7,
+        "crimeRate": 7,
         "safetyScore": 0,
         "risk": [
             "Found",
@@ -1107,7 +1107,7 @@
     {
         "id": 88,
         "name": "123 E 21ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Accident/collision"
@@ -1118,7 +1118,7 @@
     {
         "id": 89,
         "name": "2610 GUADALUPE ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Aoa",
@@ -1130,7 +1130,7 @@
     {
         "id": 90,
         "name": "2517 ROBERT",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -1141,7 +1141,7 @@
     {
         "id": 91,
         "name": "504 W 24TH ST/SAN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Expired"
@@ -1152,7 +1152,7 @@
     {
         "id": 92,
         "name": "411 W MARTIN",
-        "crimeFrequency": 4,
+        "crimeRate": 4,
         "safetyScore": 0,
         "risk": [
             "Aoa",
@@ -1165,7 +1165,7 @@
     {
         "id": 93,
         "name": "812 W 23RD ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -1176,7 +1176,7 @@
     {
         "id": 94,
         "name": "1646 W 6TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Suspicious"
@@ -1187,7 +1187,7 @@
     {
         "id": 95,
         "name": "600 BLK W 25TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -1198,7 +1198,7 @@
     {
         "id": 96,
         "name": "505 W 22ND ST",
-        "crimeFrequency": 3,
+        "crimeRate": 3,
         "safetyScore": 25,
         "risk": [
             "Intoxication",
@@ -1210,7 +1210,7 @@
     {
         "id": 97,
         "name": "721 E DEAN",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 38,
         "risk": [
             "Possession",
@@ -1222,7 +1222,7 @@
     {
         "id": 98,
         "name": "309 E 21ST ST",
-        "crimeFrequency": 6,
+        "crimeRate": 6,
         "safetyScore": 0,
         "risk": [
             "Non",
@@ -1237,7 +1237,7 @@
     {
         "id": 99,
         "name": "210 E 24TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -1248,7 +1248,7 @@
     {
         "id": 100,
         "name": "305 E 23RD ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Found",
@@ -1260,7 +1260,7 @@
     {
         "id": 101,
         "name": "910 POPLAR ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Burglary"
@@ -1271,7 +1271,7 @@
     {
         "id": 102,
         "name": "900 W 22ND ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -1282,7 +1282,7 @@
     {
         "id": 103,
         "name": "914 MANOR RD/N IH",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -1293,7 +1293,7 @@
     {
         "id": 104,
         "name": "2008 WHITIS AVE",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Duty"
@@ -1304,7 +1304,7 @@
     {
         "id": 105,
         "name": "2600 SHOAL CREEK",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Intoxication"
@@ -1315,7 +1315,7 @@
     {
         "id": 106,
         "name": "2500 RIO GRANDE",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Aoa",
@@ -1327,7 +1327,7 @@
     {
         "id": 107,
         "name": "2400 NUECES ST",
-        "crimeFrequency": 4,
+        "crimeRate": 4,
         "safetyScore": 0,
         "risk": [
             "Aoa",
@@ -1341,7 +1341,7 @@
     {
         "id": 108,
         "name": "2500 SAN ANTONIO",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Disorderly Conduct"
@@ -1352,7 +1352,7 @@
     {
         "id": 109,
         "name": "2304 WHITIS AVE",
-        "crimeFrequency": 5,
+        "crimeRate": 5,
         "safetyScore": 0,
         "risk": [
             "Found",
@@ -1364,7 +1364,7 @@
     {
         "id": 110,
         "name": "2400 SPRING",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Welfare"
@@ -1375,7 +1375,7 @@
     {
         "id": 111,
         "name": "2600 GUADALUPE ST",
-        "crimeFrequency": 4,
+        "crimeRate": 4,
         "safetyScore": 0,
         "risk": [
             "Aoa",
@@ -1388,7 +1388,7 @@
     {
         "id": 112,
         "name": "2500 SAN GABRIEL",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 12,
         "risk": [
             "Terroristic",
@@ -1400,7 +1400,7 @@
     {
         "id": 113,
         "name": "160 W 21ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Medical"
@@ -1411,7 +1411,7 @@
     {
         "id": 114,
         "name": "2110 SPEEDWAY",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Graffiti"
@@ -1422,7 +1422,7 @@
     {
         "id": 115,
         "name": "727 E DEAN",
-        "crimeFrequency": 3,
+        "crimeRate": 3,
         "safetyScore": 0,
         "risk": [
             "Theft",
@@ -1434,7 +1434,7 @@
     {
         "id": 116,
         "name": "2625 NUECES ST/W",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Found"
@@ -1445,7 +1445,7 @@
     {
         "id": 117,
         "name": "1815 TRINITY ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Aoa",
@@ -1457,7 +1457,7 @@
     {
         "id": 118,
         "name": "2823 E MARTIN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -1468,7 +1468,7 @@
     {
         "id": 119,
         "name": "2313 RIO GRANDE",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Welfare"
@@ -1479,7 +1479,7 @@
     {
         "id": 120,
         "name": "1301 E DEAN",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Intoxication",
@@ -1491,7 +1491,7 @@
     {
         "id": 121,
         "name": "2810 SALADO ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -1502,7 +1502,7 @@
     {
         "id": 122,
         "name": "2105 COMAL ST",
-        "crimeFrequency": 6,
+        "crimeRate": 6,
         "safetyScore": 0,
         "risk": [
             "Accidental",
@@ -1517,7 +1517,7 @@
     {
         "id": 123,
         "name": "4330 OLENICK ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Suspicious"
@@ -1528,7 +1528,7 @@
     {
         "id": 124,
         "name": "2323 SAN ANTONIO",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 12,
         "risk": [
             "Assault",
@@ -1540,7 +1540,7 @@
     {
         "id": 125,
         "name": "2317 SHOAL CREEK",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Criminal"
@@ -1551,7 +1551,7 @@
     {
         "id": 126,
         "name": "305 INNER CAMPUS",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 25,
         "risk": [
             "Theft"
@@ -1562,7 +1562,7 @@
     {
         "id": 127,
         "name": "105 E 24TH ST",
-        "crimeFrequency": 7,
+        "crimeRate": 7,
         "safetyScore": 0,
         "risk": [
             "Emergency",
@@ -1576,7 +1576,7 @@
     {
         "id": 128,
         "name": "13301 DESSAU RD",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aband./endang."
@@ -1587,7 +1587,7 @@
     {
         "id": 129,
         "name": "300 E 21ST ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -1598,7 +1598,7 @@
     {
         "id": 130,
         "name": "2600 SPEEDWAY",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -1609,7 +1609,7 @@
     {
         "id": 131,
         "name": "1901 ALAMEDA DR",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Suspicious"
@@ -1620,7 +1620,7 @@
     {
         "id": 132,
         "name": "400 W 22ND ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Aoa",
@@ -1632,7 +1632,7 @@
     {
         "id": 133,
         "name": "1630 W 6TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -1643,7 +1643,7 @@
     {
         "id": 134,
         "name": "2201 SPEEDWAY",
-        "crimeFrequency": 6,
+        "crimeRate": 6,
         "safetyScore": 0,
         "risk": [
             "Assault",
@@ -1657,7 +1657,7 @@
     {
         "id": 135,
         "name": "2704 SAN PEDRO ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -1668,7 +1668,7 @@
     {
         "id": 136,
         "name": "201 EAST 21ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Non"
@@ -1679,7 +1679,7 @@
     {
         "id": 137,
         "name": "2630 SPEEDWAY",
-        "crimeFrequency": 3,
+        "crimeRate": 3,
         "safetyScore": 12,
         "risk": [
             "Lost/found",
@@ -1692,7 +1692,7 @@
     {
         "id": 138,
         "name": "117 E DEAN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -1703,7 +1703,7 @@
     {
         "id": 139,
         "name": "4210 W BALCONES",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Reckless"
@@ -1714,7 +1714,7 @@
     {
         "id": 140,
         "name": "2504 WHITIS AVE",
-        "crimeFrequency": 6,
+        "crimeRate": 6,
         "safetyScore": 0,
         "risk": [
             "Criminal",
@@ -1728,7 +1728,7 @@
     {
         "id": 141,
         "name": "301 E 23RD ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -1739,7 +1739,7 @@
     {
         "id": 142,
         "name": "1900 ROBERT",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Driving"
@@ -1750,7 +1750,7 @@
     {
         "id": 143,
         "name": "2015 SAN JACINTO",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Damaged"
@@ -1761,7 +1761,7 @@
     {
         "id": 144,
         "name": "2400 SETON AVE",
-        "crimeFrequency": 3,
+        "crimeRate": 3,
         "safetyScore": 12,
         "risk": [
             "Criminal",
@@ -1774,7 +1774,7 @@
     {
         "id": 145,
         "name": "2020 NUECES ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -1785,7 +1785,7 @@
     {
         "id": 146,
         "name": "2806 NUECES ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Criminal"
@@ -1796,7 +1796,7 @@
     {
         "id": 147,
         "name": "2409 GUADALUPE ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Minor"
@@ -1807,7 +1807,7 @@
     {
         "id": 148,
         "name": "2500 UNIVERSITY",
-        "crimeFrequency": 6,
+        "crimeRate": 6,
         "safetyScore": 0,
         "risk": [
             "Assault",
@@ -1822,7 +1822,7 @@
     {
         "id": 149,
         "name": "2620 RIO GRANDE",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Trespass"
@@ -1833,7 +1833,7 @@
     {
         "id": 150,
         "name": "2230 GUADALUPE ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 25,
         "risk": [
             "Theft"
@@ -1844,7 +1844,7 @@
     {
         "id": 151,
         "name": "2501 WHITIS AVE",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 25,
         "risk": [
             "Theft"
@@ -1855,7 +1855,7 @@
     {
         "id": 152,
         "name": "2319 ROBERT",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Suspicious"
@@ -1866,7 +1866,7 @@
     {
         "id": 153,
         "name": "2109 SAN JACINTO",
-        "crimeFrequency": 3,
+        "crimeRate": 3,
         "safetyScore": 12,
         "risk": [
             "Assault",
@@ -1879,7 +1879,7 @@
     {
         "id": 154,
         "name": "408 W 15TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Assault"
@@ -1890,7 +1890,7 @@
     {
         "id": 155,
         "name": "325 E 24TH ST/SAN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Duty"
@@ -1901,7 +1901,7 @@
     {
         "id": 156,
         "name": "2600 WHITIS AVE",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Intoxication"
@@ -1912,7 +1912,7 @@
     {
         "id": 157,
         "name": "1200 E MARTIN",
-        "crimeFrequency": 6,
+        "crimeRate": 6,
         "safetyScore": 0,
         "risk": [
             "Accident",
@@ -1925,7 +1925,7 @@
     {
         "id": 158,
         "name": "3459 LAKE AUSTIN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Assault"
@@ -1936,7 +1936,7 @@
     {
         "id": 159,
         "name": "2501 SAN JACINTO",
-        "crimeFrequency": 5,
+        "crimeRate": 5,
         "safetyScore": 0,
         "risk": [
             "Burglary",
@@ -1949,7 +1949,7 @@
     {
         "id": 160,
         "name": "411 E DEAN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -1960,7 +1960,7 @@
     {
         "id": 161,
         "name": "2100 SAN ANTONIO",
-        "crimeFrequency": 3,
+        "crimeRate": 3,
         "safetyScore": 0,
         "risk": [
             "Assault",
@@ -1972,7 +1972,7 @@
     {
         "id": 162,
         "name": "910 W 25TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Possession"
@@ -1983,7 +1983,7 @@
     {
         "id": 163,
         "name": "415 W MARTIN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Aoa"
@@ -1994,7 +1994,7 @@
     {
         "id": 164,
         "name": "2244 GUADALUPE",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -2005,7 +2005,7 @@
     {
         "id": 165,
         "name": "400 W 25TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -2016,7 +2016,7 @@
     {
         "id": 166,
         "name": "900 W 5TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Execution"
@@ -2027,7 +2027,7 @@
     {
         "id": 167,
         "name": "2512 RIO GRANDE",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -2038,7 +2038,7 @@
     {
         "id": 168,
         "name": "104 W MARTIN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Burglary"
@@ -2049,7 +2049,7 @@
     {
         "id": 169,
         "name": "403 TWIN CREEK",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -2060,7 +2060,7 @@
     {
         "id": 170,
         "name": "204 E DEAN",
-        "crimeFrequency": 3,
+        "crimeRate": 3,
         "safetyScore": 12,
         "risk": [
             "Medical",
@@ -2073,7 +2073,7 @@
     {
         "id": 171,
         "name": "1620 W 6TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Disturbance"
@@ -2084,7 +2084,7 @@
     {
         "id": 172,
         "name": "2400 SPEEDWAY",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Trespass"
@@ -2095,7 +2095,7 @@
     {
         "id": 173,
         "name": "200 E 21ST ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Medical"
@@ -2106,7 +2106,7 @@
     {
         "id": 174,
         "name": "2305 SPEEDWAY",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Accident/collision"
@@ -2117,7 +2117,7 @@
     {
         "id": 175,
         "name": "300 E 23RD ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -2128,7 +2128,7 @@
     {
         "id": 176,
         "name": "400 SAN JACINTO",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Intoxication"
@@ -2139,7 +2139,7 @@
     {
         "id": 177,
         "name": "1200 E DEAN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Reckless"
@@ -2150,7 +2150,7 @@
     {
         "id": 178,
         "name": "800 TRINITY ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -2161,7 +2161,7 @@
     {
         "id": 179,
         "name": "600 W 29TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Obstruction"
@@ -2172,7 +2172,7 @@
     {
         "id": 180,
         "name": "2500 GUADALUPE ST",
-        "crimeFrequency": 3,
+        "crimeRate": 3,
         "safetyScore": 25,
         "risk": [
             "Collision"
@@ -2183,7 +2183,7 @@
     {
         "id": 181,
         "name": "1910 SAN JACINTO",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Ficticious"
@@ -2194,7 +2194,7 @@
     {
         "id": 182,
         "name": "2845 GUADALUPE",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -2205,7 +2205,7 @@
     {
         "id": 183,
         "name": "405 W 25TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Trespass"
@@ -2216,7 +2216,7 @@
     {
         "id": 184,
         "name": "310 INNER CAMPUS",
-        "crimeFrequency": 3,
+        "crimeRate": 3,
         "safetyScore": 0,
         "risk": [
             "Theft"
@@ -2227,7 +2227,7 @@
     {
         "id": 185,
         "name": "11131 CREATIVITY",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Suspicious"
@@ -2238,7 +2238,7 @@
     {
         "id": 186,
         "name": "2605 SPEEDWAY",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -2249,7 +2249,7 @@
     {
         "id": 187,
         "name": "1400 BARBARA",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Cruelty"
@@ -2260,7 +2260,7 @@
     {
         "id": 188,
         "name": "510 W MLK JR BLVD",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -2271,7 +2271,7 @@
     {
         "id": 189,
         "name": "600 DEAN KEETON",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Accident/collision"
@@ -2282,7 +2282,7 @@
     {
         "id": 190,
         "name": "507 W 23RD ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 12,
         "risk": [
             "Assault",
@@ -2294,7 +2294,7 @@
     {
         "id": 191,
         "name": "2354 GUADALUPE ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Theft"
@@ -2305,7 +2305,7 @@
     {
         "id": 192,
         "name": "2011 SAN ANTONIO",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -2316,7 +2316,7 @@
     {
         "id": 193,
         "name": "3400 GUADALUPE ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -2327,7 +2327,7 @@
     {
         "id": 194,
         "name": "2100 DELOSS",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -2338,7 +2338,7 @@
     {
         "id": 195,
         "name": "1601 TRINITY ST",
-        "crimeFrequency": 6,
+        "crimeRate": 6,
         "safetyScore": 0,
         "risk": [
             "Aoa",
@@ -2353,7 +2353,7 @@
     {
         "id": 196,
         "name": "3500 GREYSTONE",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Welfare"
@@ -2364,7 +2364,7 @@
     {
         "id": 197,
         "name": "408 W 23RD ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Aoa"
@@ -2375,7 +2375,7 @@
     {
         "id": 198,
         "name": "2100 COMAL ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Criminal"
@@ -2386,7 +2386,7 @@
     {
         "id": 199,
         "name": "2518 LEON ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Harassment"
@@ -2397,7 +2397,7 @@
     {
         "id": 200,
         "name": "2100 GUADALUPE ST",
-        "crimeFrequency": 3,
+        "crimeRate": 3,
         "safetyScore": 25,
         "risk": [
             "Assault",
@@ -2410,7 +2410,7 @@
     {
         "id": 201,
         "name": "701 W 24TH ST",
-        "crimeFrequency": 3,
+        "crimeRate": 3,
         "safetyScore": 12,
         "risk": [
             "Accident/collision",
@@ -2423,7 +2423,7 @@
     {
         "id": 202,
         "name": "2244 GUADALUPE ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Criminal"
@@ -2434,7 +2434,7 @@
     {
         "id": 203,
         "name": "128 INNER CAMPUS",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 38,
         "risk": [
             "Found",
@@ -2446,7 +2446,7 @@
     {
         "id": 204,
         "name": "2504 SAN GABRIEL",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Non"
@@ -2457,7 +2457,7 @@
     {
         "id": 205,
         "name": "1925 SAN JACINTO",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Burglary"
@@ -2468,7 +2468,7 @@
     {
         "id": 206,
         "name": "800 E DEAN",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Fail",
@@ -2480,7 +2480,7 @@
     {
         "id": 207,
         "name": "2600 LAKE AUSTIN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Welfare"
@@ -2491,7 +2491,7 @@
     {
         "id": 208,
         "name": "117 W DEAN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Dwli"
@@ -2502,7 +2502,7 @@
     {
         "id": 209,
         "name": "1009 W 25TH HALF",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -2513,7 +2513,7 @@
     {
         "id": 210,
         "name": "2515 SPEEDWAY",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 25,
         "risk": [
             "Theft"
@@ -2524,7 +2524,7 @@
     {
         "id": 211,
         "name": "2500 WHITIS AVE",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -2535,7 +2535,7 @@
     {
         "id": 212,
         "name": "2113 GUADALUPE ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Intoxication"
@@ -2546,7 +2546,7 @@
     {
         "id": 213,
         "name": "2500 TRINITY ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -2557,7 +2557,7 @@
     {
         "id": 214,
         "name": "2700 GUADALUPE ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Assault",
@@ -2569,7 +2569,7 @@
     {
         "id": 215,
         "name": "331 E MARTIN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -2580,7 +2580,7 @@
     {
         "id": 216,
         "name": "3202 GROOMS ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -2591,7 +2591,7 @@
     {
         "id": 217,
         "name": "2206 NUECES ST",
-        "crimeFrequency": 7,
+        "crimeRate": 7,
         "safetyScore": 0,
         "risk": [
             "Assault",
@@ -2607,7 +2607,7 @@
     {
         "id": 218,
         "name": "2401 SAN JACINTO",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Duty"
@@ -2618,7 +2618,7 @@
     {
         "id": 219,
         "name": "2420 SAN ANTONIO",
-        "crimeFrequency": 5,
+        "crimeRate": 5,
         "safetyScore": 0,
         "risk": [
             "Graffiti",
@@ -2631,7 +2631,7 @@
     {
         "id": 220,
         "name": "3105 BREEZE",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Lost/found"
@@ -2642,7 +2642,7 @@
     {
         "id": 221,
         "name": "121 E MARTIN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Disorderly Conduct"
@@ -2653,7 +2653,7 @@
     {
         "id": 222,
         "name": "1498 E MARTIN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Suspicious"
@@ -2664,7 +2664,7 @@
     {
         "id": 223,
         "name": "413 W 25TH ST/SAN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -2675,7 +2675,7 @@
     {
         "id": 224,
         "name": "2300 WHITIS AVE",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Graffiti"
@@ -2686,7 +2686,7 @@
     {
         "id": 225,
         "name": "3925 W BRAKER LN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Non"
@@ -2697,7 +2697,7 @@
     {
         "id": 226,
         "name": "208 W 21ST ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 38,
         "risk": [
             "Theft",
@@ -2709,7 +2709,7 @@
     {
         "id": 227,
         "name": "400 W 15TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -2720,7 +2720,7 @@
     {
         "id": 228,
         "name": "2313 RED RIVER ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Suspicious",
@@ -2732,7 +2732,7 @@
     {
         "id": 229,
         "name": "2600 N LAMAR BLVD",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Possess"
@@ -2743,7 +2743,7 @@
     {
         "id": 230,
         "name": "800 W 26TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Suspicious"
@@ -2754,7 +2754,7 @@
     {
         "id": 231,
         "name": "2400 BLK SAN JACINTO",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Disorderly Conduct"
@@ -2765,7 +2765,7 @@
     {
         "id": 232,
         "name": "2501 MANOR RD",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Suspicious"
@@ -2776,7 +2776,7 @@
     {
         "id": 233,
         "name": "305 MONTERREY",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -2787,7 +2787,7 @@
     {
         "id": 234,
         "name": "2105 SAN ANTONIO",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Suspicious"
@@ -2798,7 +2798,7 @@
     {
         "id": 235,
         "name": "400 BLK DELLOSS",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -2809,7 +2809,7 @@
     {
         "id": 236,
         "name": "2140 E 7TH",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -2820,7 +2820,7 @@
     {
         "id": 237,
         "name": "500 DELOSS",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -2831,7 +2831,7 @@
     {
         "id": 238,
         "name": "306 INNER CAMPUS",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -2842,7 +2842,7 @@
     {
         "id": 239,
         "name": "911 W 22ND ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -2853,7 +2853,7 @@
     {
         "id": 240,
         "name": "304 W 21ST ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -2864,7 +2864,7 @@
     {
         "id": 241,
         "name": "317 W 21ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 38,
         "risk": [
             "(fsra)",
@@ -2876,7 +2876,7 @@
     {
         "id": 242,
         "name": "111 E 27TH",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Fail"
@@ -2887,7 +2887,7 @@
     {
         "id": 243,
         "name": "2200 NUECES ST",
-        "crimeFrequency": 3,
+        "crimeRate": 3,
         "safetyScore": 0,
         "risk": [
             "Intoxication",
@@ -2900,7 +2900,7 @@
     {
         "id": 244,
         "name": "5621 N IH 35 SVRD",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -2911,7 +2911,7 @@
     {
         "id": 245,
         "name": "2300 BLK NORTH LAMAR",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Reckless"
@@ -2922,7 +2922,7 @@
     {
         "id": 246,
         "name": "5305 HARWOOD RD",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -2933,7 +2933,7 @@
     {
         "id": 247,
         "name": "301 E DEAN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -2944,7 +2944,7 @@
     {
         "id": 248,
         "name": "2604 GUADALUPE ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Found",
@@ -2956,7 +2956,7 @@
     {
         "id": 249,
         "name": "2010 UNIVERSITY",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -2967,7 +2967,7 @@
     {
         "id": 250,
         "name": "2900 GUADALUPE ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Assault",
@@ -2979,7 +2979,7 @@
     {
         "id": 251,
         "name": "502 W 35TH",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -2990,7 +2990,7 @@
     {
         "id": 252,
         "name": "4610 SPEEDWAY",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 38,
         "risk": [
             "Arson:"
@@ -3001,7 +3001,7 @@
     {
         "id": 253,
         "name": "1906 NUECES ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -3012,7 +3012,7 @@
     {
         "id": 254,
         "name": "1823 RED RIVER ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Impounded"
@@ -3023,7 +3023,7 @@
     {
         "id": 255,
         "name": "2300 GUADALUPE ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Collision",
@@ -3035,7 +3035,7 @@
     {
         "id": 256,
         "name": "620 W 24TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Non"
@@ -3046,7 +3046,7 @@
     {
         "id": 257,
         "name": "154 W 21ST ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -3057,7 +3057,7 @@
     {
         "id": 258,
         "name": "120 INNER CAMPUS",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 25,
         "risk": [
             "Theft"
@@ -3068,7 +3068,7 @@
     {
         "id": 259,
         "name": "911 W 21ST ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Aoa",
@@ -3080,7 +3080,7 @@
     {
         "id": 260,
         "name": "3001 LAKE AUSTIN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Found"
@@ -3091,7 +3091,7 @@
     {
         "id": 261,
         "name": "2212 SAN GABRIEL",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Tmu"
@@ -3102,7 +3102,7 @@
     {
         "id": 262,
         "name": "900 W 26TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Suspicious"
@@ -3113,7 +3113,7 @@
     {
         "id": 263,
         "name": "2714 NUECES ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -3124,7 +3124,7 @@
     {
         "id": 264,
         "name": "201 E MARTIN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Accidental"
@@ -3135,7 +3135,7 @@
     {
         "id": 265,
         "name": "2501 SPEEDWAY",
-        "crimeFrequency": 4,
+        "crimeRate": 4,
         "safetyScore": 0,
         "risk": [
             "Suspicious",
@@ -3147,7 +3147,7 @@
     {
         "id": 266,
         "name": "300 W DEAN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Trespass"
@@ -3158,7 +3158,7 @@
     {
         "id": 267,
         "name": "700 CLYDE",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 38,
         "risk": [
             "Accidental",
@@ -3170,7 +3170,7 @@
     {
         "id": 268,
         "name": "110 INCCER",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Possession"
@@ -3181,7 +3181,7 @@
     {
         "id": 269,
         "name": "2406 TRINITY ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -3192,7 +3192,7 @@
     {
         "id": 270,
         "name": "2205 COMAL ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Tmu"
@@ -3203,7 +3203,7 @@
     {
         "id": 271,
         "name": "317 W 21ST ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Suspicious"
@@ -3214,7 +3214,7 @@
     {
         "id": 272,
         "name": "1900 UNIVERSITY",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Intoxication",
@@ -3226,7 +3226,7 @@
     {
         "id": 273,
         "name": "102 W 24TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -3237,7 +3237,7 @@
     {
         "id": 274,
         "name": "2204 SAN ANTONIO",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -3248,7 +3248,7 @@
     {
         "id": 275,
         "name": "2400 RED RIVER ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Duty"
@@ -3259,7 +3259,7 @@
     {
         "id": 276,
         "name": "2051 RED RIVER ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Recovery"
@@ -3270,7 +3270,7 @@
     {
         "id": 277,
         "name": "214 E 21ST ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Aoa",
@@ -3282,7 +3282,7 @@
     {
         "id": 278,
         "name": "2701 SPEEDWAY",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -3293,7 +3293,7 @@
     {
         "id": 279,
         "name": "2600 RIO GRANDE",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Aoa",
@@ -3305,7 +3305,7 @@
     {
         "id": 280,
         "name": "109 W 27TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -3316,7 +3316,7 @@
     {
         "id": 281,
         "name": "2402 GUADALUPE ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Possess"
@@ -3327,7 +3327,7 @@
     {
         "id": 282,
         "name": "555 EVERGREEN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Assault"
@@ -3338,7 +3338,7 @@
     {
         "id": 283,
         "name": "301 E 24TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Damaged"
@@ -3349,7 +3349,7 @@
     {
         "id": 284,
         "name": "3350 LAKE AUSTIN",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Harassment",
@@ -3361,7 +3361,7 @@
     {
         "id": 285,
         "name": "100 WEST DEAN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Non"
@@ -3372,7 +3372,7 @@
     {
         "id": 286,
         "name": "905 W 29TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Criminal"
@@ -3383,7 +3383,7 @@
     {
         "id": 287,
         "name": "2196 SAN JACINTO",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Found"
@@ -3394,7 +3394,7 @@
     {
         "id": 288,
         "name": "222 JESTER CIR",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Intoxication"
@@ -3405,7 +3405,7 @@
     {
         "id": 289,
         "name": "615 W 25TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -3416,7 +3416,7 @@
     {
         "id": 290,
         "name": "300 W 21ST ST",
-        "crimeFrequency": 3,
+        "crimeRate": 3,
         "safetyScore": 25,
         "risk": [
             "Aoa",
@@ -3429,7 +3429,7 @@
     {
         "id": 291,
         "name": "300 W 25TH",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -3440,7 +3440,7 @@
     {
         "id": 292,
         "name": "2400 RIO GRANDE",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Possess"
@@ -3451,7 +3451,7 @@
     {
         "id": 293,
         "name": "1100 W 15TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Damaged"
@@ -3462,7 +3462,7 @@
     {
         "id": 294,
         "name": "210 W 24TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -3473,7 +3473,7 @@
     {
         "id": 295,
         "name": "1400 RED RIVER ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -3484,7 +3484,7 @@
     {
         "id": 296,
         "name": "2000 SAN JACINTO",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Criminal"
@@ -3495,7 +3495,7 @@
     {
         "id": 297,
         "name": "9900 NEILS",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Burglary"
@@ -3506,7 +3506,7 @@
     {
         "id": 298,
         "name": "500 W MARTIN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Accident"
@@ -3517,7 +3517,7 @@
     {
         "id": 299,
         "name": "129 INNER CAMPUS",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -3528,7 +3528,7 @@
     {
         "id": 300,
         "name": "706 E DEAN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Noise"
@@ -3539,7 +3539,7 @@
     {
         "id": 301,
         "name": "1900 NUECES ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -3550,7 +3550,7 @@
     {
         "id": 302,
         "name": "100 W 21ST ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Duty"
@@ -3561,7 +3561,7 @@
     {
         "id": 303,
         "name": "2550 LEON ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -3572,7 +3572,7 @@
     {
         "id": 304,
         "name": "1814 GUADALUPE ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Trespass"
@@ -3583,7 +3583,7 @@
     {
         "id": 305,
         "name": "2500 LEON ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -3594,7 +3594,7 @@
     {
         "id": 306,
         "name": "10000 BK BURNET RD",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Criminal"
@@ -3605,7 +3605,7 @@
     {
         "id": 307,
         "name": "2207 NUECES ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Trespass"
@@ -3616,7 +3616,7 @@
     {
         "id": 308,
         "name": "2501 LAKE AUSTIN",
-        "crimeFrequency": 3,
+        "crimeRate": 3,
         "safetyScore": 25,
         "risk": [
             "Aoa",
@@ -3629,7 +3629,7 @@
     {
         "id": 309,
         "name": "600 E KOENIG LN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -3640,7 +3640,7 @@
     {
         "id": 310,
         "name": "1800 E 20TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Recovered"
@@ -3651,7 +3651,7 @@
     {
         "id": 311,
         "name": "585 DELOSS",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 38,
         "risk": [
             "Terroristic"
@@ -3662,7 +3662,7 @@
     {
         "id": 312,
         "name": "1900 SAN JACINTO",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -3673,7 +3673,7 @@
     {
         "id": 313,
         "name": "304 E 30TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -3684,7 +3684,7 @@
     {
         "id": 314,
         "name": "300 HEARN ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Assault"
@@ -3695,7 +3695,7 @@
     {
         "id": 315,
         "name": "806 W 24TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Impersonating"
@@ -3706,7 +3706,7 @@
     {
         "id": 316,
         "name": "2900 N IH 35 SVRD",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Fire/smoke/water"
@@ -3717,7 +3717,7 @@
     {
         "id": 317,
         "name": "1800 WEST AVE",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -3728,7 +3728,7 @@
     {
         "id": 318,
         "name": "204 W 21ST ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Intoxication"
@@ -3739,7 +3739,7 @@
     {
         "id": 319,
         "name": "500 W 27TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Assault"
@@ -3750,7 +3750,7 @@
     {
         "id": 320,
         "name": "210 E 21ST ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -3761,7 +3761,7 @@
     {
         "id": 321,
         "name": "2105 NUECES ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Possession"
@@ -3772,7 +3772,7 @@
     {
         "id": 322,
         "name": "1000 W 24TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Possess"
@@ -3783,7 +3783,7 @@
     {
         "id": 323,
         "name": "1396 N IH 35 SVRD",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -3794,7 +3794,7 @@
     {
         "id": 324,
         "name": "305 E 21ST ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Welfare"
@@ -3805,7 +3805,7 @@
     {
         "id": 325,
         "name": "2420 NUECES ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Trespass"
@@ -3816,7 +3816,7 @@
     {
         "id": 326,
         "name": "1616 GUADALUPE ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Intoxication",
@@ -3828,7 +3828,7 @@
     {
         "id": 327,
         "name": "500 W 22ND ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Possession"
@@ -3839,7 +3839,7 @@
     {
         "id": 328,
         "name": "100 E 24TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Intoxication"
@@ -3850,7 +3850,7 @@
     {
         "id": 329,
         "name": "209 INNER CAMPUS",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Graffiti",
@@ -3862,7 +3862,7 @@
     {
         "id": 330,
         "name": "1220 E MARTIN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -3873,7 +3873,7 @@
     {
         "id": 331,
         "name": "2700 SAN PEDRO ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Suspicious"
@@ -3884,7 +3884,7 @@
     {
         "id": 332,
         "name": "2208 PEARL ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -3895,7 +3895,7 @@
     {
         "id": 333,
         "name": "2400 SAN JACINTO",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Burglary"
@@ -3906,7 +3906,7 @@
     {
         "id": 334,
         "name": "150 W 21ST ST",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 50,
         "risk": [
             "Graffiti",
@@ -3918,7 +3918,7 @@
     {
         "id": 335,
         "name": "660 E DEAN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Suspicious"
@@ -3929,7 +3929,7 @@
     {
         "id": 336,
         "name": "200 E DEAN",
-        "crimeFrequency": 3,
+        "crimeRate": 3,
         "safetyScore": 12,
         "risk": [
             "Information",
@@ -3942,7 +3942,7 @@
     {
         "id": 337,
         "name": "581 DELOSS",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Duty"
@@ -3953,7 +3953,7 @@
     {
         "id": 338,
         "name": "415 DELOSS",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Lost/found"
@@ -3964,7 +3964,7 @@
     {
         "id": 339,
         "name": "2600 W 26TH",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Disregard"
@@ -3975,7 +3975,7 @@
     {
         "id": 340,
         "name": "2103 RIO GRANDE",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -3986,7 +3986,7 @@
     {
         "id": 341,
         "name": "1615 E MARTIN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Found"
@@ -3997,7 +3997,7 @@
     {
         "id": 342,
         "name": "2700 BLK SAN GABRIEL",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Suspicious"
@@ -4008,7 +4008,7 @@
     {
         "id": 343,
         "name": "203 W 39TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Welfare"
@@ -4019,7 +4019,7 @@
     {
         "id": 344,
         "name": "709 W 22ND ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Disturbance"
@@ -4030,7 +4030,7 @@
     {
         "id": 345,
         "name": "1000 BLK W 24TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -4041,7 +4041,7 @@
     {
         "id": 346,
         "name": "2825 SAN GABRIEL",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Intoxication"
@@ -4052,7 +4052,7 @@
     {
         "id": 347,
         "name": "1618 W 6TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Burglary"
@@ -4063,7 +4063,7 @@
     {
         "id": 348,
         "name": "3200 GUADALUPE ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -4074,7 +4074,7 @@
     {
         "id": 349,
         "name": "2714 WHITIS AVE",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Noise"
@@ -4085,7 +4085,7 @@
     {
         "id": 350,
         "name": "2932 GUADALUPE",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Duty"
@@ -4096,7 +4096,7 @@
     {
         "id": 351,
         "name": "799 W 28TH HALF",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Minor"
@@ -4107,7 +4107,7 @@
     {
         "id": 352,
         "name": "3233 HARMON AVE",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Welfare"
@@ -4118,7 +4118,7 @@
     {
         "id": 353,
         "name": "2100 SPEEDWAY",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Intoxication"
@@ -4129,7 +4129,7 @@
     {
         "id": 354,
         "name": "506 W 22ND ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Assault"
@@ -4140,7 +4140,7 @@
     {
         "id": 355,
         "name": "510 W 23RD ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Noise"
@@ -4151,7 +4151,7 @@
     {
         "id": 356,
         "name": "2834 SALADO ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Disorderly Conduct"
@@ -4162,7 +4162,7 @@
     {
         "id": 357,
         "name": "210 W 7TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Accidental"
@@ -4173,7 +4173,7 @@
     {
         "id": 358,
         "name": "926 E DEAN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Welfare"
@@ -4184,7 +4184,7 @@
     {
         "id": 359,
         "name": "3220 READ",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -4195,7 +4195,7 @@
     {
         "id": 360,
         "name": "715 W 22ND ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Intoxication"
@@ -4206,7 +4206,7 @@
     {
         "id": 361,
         "name": "2300 LAFAYETTE",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Found"
@@ -4217,7 +4217,7 @@
     {
         "id": 362,
         "name": "2501 LEON ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -4228,7 +4228,7 @@
     {
         "id": 363,
         "name": "2100 BLK COMAL",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Duty"
@@ -4239,7 +4239,7 @@
     {
         "id": 364,
         "name": "1906 PEARL ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Welfare"
@@ -4250,7 +4250,7 @@
     {
         "id": 365,
         "name": "200 W MARTIN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Motor"
@@ -4261,7 +4261,7 @@
     {
         "id": 366,
         "name": "2200 BLK SAN ANTONIO",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -4272,7 +4272,7 @@
     {
         "id": 367,
         "name": "2700 SALADO ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Intoxication"
@@ -4283,7 +4283,7 @@
     {
         "id": 368,
         "name": "110 E 21ST ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -4294,7 +4294,7 @@
     {
         "id": 369,
         "name": "2222 RIO GRANDE",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Intoxication"
@@ -4305,7 +4305,7 @@
     {
         "id": 370,
         "name": "103 W 24TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -4316,7 +4316,7 @@
     {
         "id": 371,
         "name": "2200 COMAL STREET",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -4327,7 +4327,7 @@
     {
         "id": 372,
         "name": "1301 EAST DEAN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Accident/collision"
@@ -4338,7 +4338,7 @@
     {
         "id": 373,
         "name": "2500 ROBERT",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -4349,7 +4349,7 @@
     {
         "id": 374,
         "name": "400 E MARTIN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -4360,7 +4360,7 @@
     {
         "id": 375,
         "name": "200 W 24TH ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -4371,7 +4371,7 @@
     {
         "id": 376,
         "name": "10304 SPICEWOOD",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Suspicious"
@@ -4382,7 +4382,7 @@
     {
         "id": 377,
         "name": "2409 UNIVERSITY",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Suspicious"
@@ -4393,7 +4393,7 @@
     {
         "id": 378,
         "name": "2000 GUADALUPE ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -4404,7 +4404,7 @@
     {
         "id": 379,
         "name": "2515 LEON ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Noise"
@@ -4415,7 +4415,7 @@
     {
         "id": 380,
         "name": "5217 OLD",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Burglary"
@@ -4426,7 +4426,7 @@
     {
         "id": 381,
         "name": "200 W DEAN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -4437,7 +4437,7 @@
     {
         "id": 382,
         "name": "2304 GUADALUPE ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -4448,7 +4448,7 @@
     {
         "id": 383,
         "name": "400 W MARTIN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Duty"
@@ -4459,7 +4459,7 @@
     {
         "id": 384,
         "name": "1800 SAN ANTONIO",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -4470,7 +4470,7 @@
     {
         "id": 385,
         "name": "1900 N IH 35 SVRD",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Fail"
@@ -4481,7 +4481,7 @@
     {
         "id": 386,
         "name": "5251 WEST 98TH",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -4492,7 +4492,7 @@
     {
         "id": 387,
         "name": "2210 SPEEDWAY",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Narcotics"
@@ -4503,7 +4503,7 @@
     {
         "id": 388,
         "name": "10000 BURNET RD",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Duty"
@@ -4514,7 +4514,7 @@
     {
         "id": 389,
         "name": "2029 SPEEDWAY",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Aoa"
@@ -4525,7 +4525,7 @@
     {
         "id": 390,
         "name": "2508 WEST 12TH",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Assault"
@@ -4536,7 +4536,7 @@
     {
         "id": 391,
         "name": "2500 SAN JACINTO",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -4547,7 +4547,7 @@
     {
         "id": 392,
         "name": "300 INNER CAMPUS",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Found"
@@ -4558,7 +4558,7 @@
     {
         "id": 393,
         "name": "307 E DEAN",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Assault"
@@ -4569,7 +4569,7 @@
     {
         "id": 394,
         "name": "861 CLYDE",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Burglary"
@@ -4580,7 +4580,7 @@
     {
         "id": 395,
         "name": "2209 COMAL ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Collision"
@@ -4591,7 +4591,7 @@
     {
         "id": 396,
         "name": "2600 SAN JACINTO",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Accident/collision"
@@ -4602,7 +4602,7 @@
     {
         "id": 397,
         "name": "707 W 21ST ST",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 38,
         "risk": [
             "Aoa"
@@ -4613,7 +4613,7 @@
     {
         "id": 398,
         "name": "DRUG STORE / DOCTOR'S OFFICE / HOSPITAL",
-        "crimeFrequency": 52,
+        "crimeRate": 52,
         "safetyScore": 0,
         "risk": [
             "Assault",
@@ -4634,7 +4634,7 @@
     {
         "id": 399,
         "name": "HWY / ROAD / ALLEY/ STREET/ SIDEWALK",
-        "crimeFrequency": 968,
+        "crimeRate": 968,
         "safetyScore": 0,
         "risk": [
             "Agg",
@@ -4693,7 +4693,7 @@
     {
         "id": 400,
         "name": "RESIDENCE / HOME",
-        "crimeFrequency": 2108,
+        "crimeRate": 2108,
         "safetyScore": 0,
         "risk": [
             "Agg",
@@ -4761,7 +4761,7 @@
     {
         "id": 401,
         "name": "SPECIALTY  STORE",
-        "crimeFrequency": 33,
+        "crimeRate": 33,
         "safetyScore": 0,
         "risk": [
             "Agg",
@@ -4779,7 +4779,7 @@
     {
         "id": 402,
         "name": "HOTEL / MOTEL / ETC.",
-        "crimeFrequency": 109,
+        "crimeRate": 109,
         "safetyScore": 0,
         "risk": [
             "Agg",
@@ -4810,7 +4810,7 @@
     {
         "id": 403,
         "name": "PARKING /DROP LOT/ GARAGE",
-        "crimeFrequency": 581,
+        "crimeRate": 581,
         "safetyScore": 0,
         "risk": [
             "Agg",
@@ -4858,7 +4858,7 @@
     {
         "id": 404,
         "name": "BAR / NIGHTCLUB",
-        "crimeFrequency": 86,
+        "crimeRate": 86,
         "safetyScore": 0,
         "risk": [
             "Assault",
@@ -4882,7 +4882,7 @@
     {
         "id": 405,
         "name": "COMMERCIAL / OFFICE BUILDING",
-        "crimeFrequency": 279,
+        "crimeRate": 279,
         "safetyScore": 0,
         "risk": [
             "Arson",
@@ -4914,7 +4914,7 @@
     {
         "id": 406,
         "name": "DEPARTMENT / DISCOUNT STORE",
-        "crimeFrequency": 111,
+        "crimeRate": 111,
         "safetyScore": 0,
         "risk": [
             "Assault",
@@ -4935,7 +4935,7 @@
     {
         "id": 407,
         "name": "RESTAURANT",
-        "crimeFrequency": 71,
+        "crimeRate": 71,
         "safetyScore": 0,
         "risk": [
             "Agg",
@@ -4963,7 +4963,7 @@
     {
         "id": 408,
         "name": "LIQUOR STORE",
-        "crimeFrequency": 14,
+        "crimeRate": 14,
         "safetyScore": 0,
         "risk": [
             "Burglary",
@@ -4976,7 +4976,7 @@
     {
         "id": 409,
         "name": "SHOPPING MALL",
-        "crimeFrequency": 8,
+        "crimeRate": 8,
         "safetyScore": 0,
         "risk": [
             "Poss",
@@ -4989,7 +4989,7 @@
     {
         "id": 410,
         "name": "CONVENIENCE STORE",
-        "crimeFrequency": 72,
+        "crimeRate": 72,
         "safetyScore": 0,
         "risk": [
             "Agg",
@@ -5019,7 +5019,7 @@
     {
         "id": 411,
         "name": "AUTO DEALERSHIP NEW / USED",
-        "crimeFrequency": 8,
+        "crimeRate": 8,
         "safetyScore": 0,
         "risk": [
             "Burglary",
@@ -5033,7 +5033,7 @@
     {
         "id": 412,
         "name": "GROCERY / SUPERMARKET",
-        "crimeFrequency": 84,
+        "crimeRate": 84,
         "safetyScore": 0,
         "risk": [
             "Assault",
@@ -5055,7 +5055,7 @@
     {
         "id": 413,
         "name": "BANK / SAVINGS & LOAN",
-        "crimeFrequency": 24,
+        "crimeRate": 24,
         "safetyScore": 0,
         "risk": [
             "Assault",
@@ -5075,7 +5075,7 @@
     {
         "id": 414,
         "name": "PARK / PLAYGROUND",
-        "crimeFrequency": 21,
+        "crimeRate": 21,
         "safetyScore": 0,
         "risk": [
             "Assault",
@@ -5095,7 +5095,7 @@
     {
         "id": 415,
         "name": "AIR / BUS / TRAIN TERMINAL",
-        "crimeFrequency": 24,
+        "crimeRate": 24,
         "safetyScore": 0,
         "risk": [
             "Airport",
@@ -5117,7 +5117,7 @@
     {
         "id": 416,
         "name": "GOVERNMENT / PUBLIC BUILDING",
-        "crimeFrequency": 41,
+        "crimeRate": 41,
         "safetyScore": 0,
         "risk": [
             "Assault",
@@ -5147,7 +5147,7 @@
     {
         "id": 417,
         "name": "OTHER / UNKNOWN",
-        "crimeFrequency": 163,
+        "crimeRate": 163,
         "safetyScore": 0,
         "risk": [
             "Agg",
@@ -5188,7 +5188,7 @@
     {
         "id": 418,
         "name": "ABANDONED/CONDEMNED STRUCTURE",
-        "crimeFrequency": 4,
+        "crimeRate": 4,
         "safetyScore": 0,
         "risk": [
             "Assault",
@@ -5202,7 +5202,7 @@
     {
         "id": 419,
         "name": "RENTAL STORAGE FACILITY",
-        "crimeFrequency": 16,
+        "crimeRate": 16,
         "safetyScore": 0,
         "risk": [
             "Burglary",
@@ -5214,7 +5214,7 @@
     {
         "id": 420,
         "name": "FIELD / WOODS",
-        "crimeFrequency": 9,
+        "crimeRate": 9,
         "safetyScore": 0,
         "risk": [
             "Assault",
@@ -5230,7 +5230,7 @@
     {
         "id": 421,
         "name": "CONSTRUCTION SITE",
-        "crimeFrequency": 20,
+        "crimeRate": 20,
         "safetyScore": 0,
         "risk": [
             "Burglary",
@@ -5246,7 +5246,7 @@
     {
         "id": 422,
         "name": "ATM SEPARATE FROM BANK",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Criminal"
@@ -5257,7 +5257,7 @@
     {
         "id": 423,
         "name": "COMMUNITY CENTER",
-        "crimeFrequency": 3,
+        "crimeRate": 3,
         "safetyScore": 0,
         "risk": [
             "Criminal",
@@ -5270,7 +5270,7 @@
     {
         "id": 424,
         "name": "CHURCH / SYNAGOGUE / TEMPLE / MOSQUE",
-        "crimeFrequency": 20,
+        "crimeRate": 20,
         "safetyScore": 0,
         "risk": [
             "Burglary",
@@ -5289,7 +5289,7 @@
     {
         "id": 425,
         "name": "SERVICE/ GAS STATION",
-        "crimeFrequency": 47,
+        "crimeRate": 47,
         "safetyScore": 0,
         "risk": [
             "Agg",
@@ -5319,7 +5319,7 @@
     {
         "id": 426,
         "name": "CYBERSPACE",
-        "crimeFrequency": 3,
+        "crimeRate": 3,
         "safetyScore": 0,
         "risk": [
             "Debit",
@@ -5331,7 +5331,7 @@
     {
         "id": 427,
         "name": "LAKE / WATERWAY/BEACH",
-        "crimeFrequency": 2,
+        "crimeRate": 2,
         "safetyScore": 25,
         "risk": [
             "Burglary",
@@ -5343,7 +5343,7 @@
     {
         "id": 428,
         "name": "GAMBLING FACILITY / CASINO / RACE TRACK",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 38,
         "risk": [
             "Agg"
@@ -5354,7 +5354,7 @@
     {
         "id": 429,
         "name": "CAMP / CAMPGROUND",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Theft"
@@ -5365,7 +5365,7 @@
     {
         "id": 430,
         "name": "SHELTER-MISSION / HOMELESS",
-        "crimeFrequency": 4,
+        "crimeRate": 4,
         "safetyScore": 0,
         "risk": [
             "Assault",
@@ -5379,7 +5379,7 @@
     {
         "id": 431,
         "name": "DOCK / WHARF / FREIGHT / MODAL TERMINAL",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 50,
         "risk": [
             "Burglary"
@@ -5390,7 +5390,7 @@
     {
         "id": 432,
         "name": "DAYCARE FACILITY",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 62,
         "risk": [
             "Burglary"
@@ -5401,7 +5401,7 @@
     {
         "id": 433,
         "name": "SCHOOL/COLLEGE",
-        "crimeFrequency": 4,
+        "crimeRate": 4,
         "safetyScore": 0,
         "risk": [
             "Burglary",
@@ -5413,7 +5413,7 @@
     {
         "id": 434,
         "name": "JAIL / PRISON/PENITENTIARY/CORRECTIONS FACILITY",
-        "crimeFrequency": 1,
+        "crimeRate": 1,
         "safetyScore": 75,
         "risk": [
             "Disturbance"

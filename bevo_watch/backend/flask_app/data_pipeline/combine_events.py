@@ -2,7 +2,7 @@
 import json
 
 def combine():
-    with open("../data/eventsutpd.json") as f:
+    with open("../data/utpd.json") as f:
         utpd = json.load(f)
 
     # convert UTPD "street" → "location"

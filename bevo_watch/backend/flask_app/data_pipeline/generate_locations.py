@@ -100,7 +100,7 @@ def generate_locations():
         locations.append({
             "id": id_counter,
             "name": street,
-            "crimeFrequency": num_crimes,
+            "crimeRate": num_crimes,
             "safetyScore": safety,
             "risk": unique_short_labels,   # ← LIST NOW
             "isOnCampus": is_on_campus(street),

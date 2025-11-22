@@ -67,7 +67,7 @@ def normalize():
             "location": addr,
             "occur_date": occur_date,
             "occur_time": occur_time,
-            "disposition": e.get("clearance_status") or "UNK",
+            "status": e.get("clearance_status") or "UNK",
             "severity": severity
         })
 

@@ -38,6 +38,7 @@ function About() {
     "Daniel Nguyen": {
       username: "danieln.guyen",
       gitlabAuthor: "Daniel Nguyen",
+      gitlabAuthor: ["Daniel Nguyen", "hii123987"],
       commits: 0,
       issues: 0,
       tests: 24,
@@ -58,7 +59,7 @@ function About() {
     },
     "Gautham Saravanan": {
       username: "gautham.saravanan",
-      gitlabAuthor: "Gautham",
+      gitlabAuthor: ["Gautham Saravanan", "Gautham"],
       commits: 0,
       issues: 0,
       tests: 22,
@@ -68,7 +69,7 @@ function About() {
   useEffect(() => {
     async function fetchStats() {
       try {
-        const PROJECT_ID = process.env.REACT_APP_PROJECT_ID || "74742654";
+        const PROJECT_ID = process.env.REACT_APP_PROJECT_ID || "76036099";
         const TOKEN = process.env.REACT_APP_GITLAB_TOKEN;
   
         const headers = {
@@ -93,12 +94,18 @@ function About() {
           return results;
         }
   
-        const updated = { ...memberStats };
+        const updated = Object.fromEntries(
+          Object.entries(memberStats).map(([name, data]) => [
+            name,
+            { ...data, commits: 0, issues: 0 }
+          ])
+        );
   
         // 🔹 Fetch ALL commits across pages
         const commitsData = await fetchAllPages(
           `https://gitlab.com/api/v4/projects/${PROJECT_ID}/repository/commits?per_page=100`
         );
+
   
         // reset commit counts
         for (const name in updated) updated[name].commits = 0;
@@ -109,13 +116,15 @@ function About() {
           const authorEmail = (commit.author_email || "").toLowerCase().trim();
   
           for (const name in updated) {
-            const authorKey = updated[name].gitlabAuthor.toLowerCase().trim();
+            const authorKeys = Array.isArray(updated[name].gitlabAuthor)
+            ? updated[name].gitlabAuthor.map(k => k.toLowerCase().trim())
+            : [updated[name].gitlabAuthor.toLowerCase().trim()];
             const usernameKey = updated[name].username.toLowerCase().trim();
   
             if (
-              authorName === authorKey ||
-              authorEmail.includes(usernameKey) ||
-              authorName.includes(usernameKey)
+              authorKeys.includes(authorName) ||
+              authorKeys.some(k => authorName.includes(k)) ||
+              authorEmail.includes(usernameKey)
             ) {
               updated[name].commits++;
             }

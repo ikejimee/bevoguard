@@ -66,6 +66,12 @@ function About() {
     },
   });
 
+  const [projectStats, setProjectStats] = useState({
+    totalCommits: 0,
+    totalIssues: 0,
+    totalMRs: 0,
+  });
+
   useEffect(() => {
     async function fetchStats() {
       try {
@@ -148,7 +154,17 @@ function About() {
             }
           }
         }
-  
+        
+        const mergeRequests = await fetchAllPages(
+          `https://gitlab.com/api/v4/projects/${PROJECT_ID}/merge_requests?per_page=100`
+        );
+
+        setProjectStats({
+          totalCommits: commitsData.length,
+          totalIssues: issuesData.length,
+          totalMRs: mergeRequests.length,
+        });
+
         setMemberStats(updated);
   
         console.log("✅ Final member stats:", updated);
@@ -481,6 +497,30 @@ function About() {
             </Card>
           </Col>
         ))}
+      </Row>
+
+      <h3>Project Statistics</h3>
+      <Row>
+        <Col md={4}>
+          <Card className="p-4 shadow-sm">
+            <h4>Total Commits</h4>
+            <h2>{projectStats.totalCommits}</h2>
+          </Card>
+        </Col>
+
+        <Col md={4}>
+          <Card className="p-4 shadow-sm">
+            <h4>Total Issues</h4>
+            <h2>{projectStats.totalIssues}</h2>
+          </Card>
+        </Col>
+
+        <Col md={4}>
+          <Card className="p-4 shadow-sm">
+            <h4>Total Merge Requests</h4>
+            <h2>{projectStats.totalMRs}</h2>
+          </Card>
+        </Col>
       </Row>
     </div>
   );

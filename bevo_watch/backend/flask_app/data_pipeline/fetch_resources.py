@@ -21,23 +21,22 @@ def fetch_us_news(keyword):
     )
 
     r = requests.get(url).json()
-    print("RAW FOR", keyword, ":", r)
 
-    # Handle API error responses
+    # print small summary instead of full blob
+    print(f"{keyword}: {len(r.get('results', []))} results")
+
     if r.get("status") == "error":
         print("API error:", r.get("results"))
         return []
 
     results = r.get("results")
     if not results or not isinstance(results, list):
-        print(f"No valid results for keyword '{keyword}'")
         return []
 
     articles = []
 
     for a in results:
         if not isinstance(a, dict):
-            print("Skipping malformed entry:", a)
             continue
 
         title = a.get("title")
@@ -48,6 +47,8 @@ def fetch_us_news(keyword):
 
         article_id = hashlib.md5(link.encode()).hexdigest()[:12]
 
+        source_name = a.get("source_name") or a.get("source_id") or "Unknown"
+
         articles.append({
             "id": f"us_{article_id}",
             "title": title,
@@ -55,7 +56,8 @@ def fetch_us_news(keyword):
             "link": link,
             "published": a.get("pubDate"),
             "image": a.get("image_url"),
-            "keyword": keyword
+            "keyword": keyword,
+            "source": source_name    # ⭐ ONLY ADD THIS
         })
 
     return articles

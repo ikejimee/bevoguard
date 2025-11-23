@@ -256,7 +256,7 @@ def get_locations():
     
     # Search
     query, fields = apply_search(query, Location, q,
-        fields=["name", "city", "risk"]
+        fields=["name", "risk"]
     )
     
     # Filters
@@ -458,8 +458,7 @@ def get_resource_by_id(id):
 def get_event_locations(event_id):
     event = Event.query.get(event_id)
     if not event:
-        return {"error"
-        "r": "Event not found"}, 404
+        return {"error": "Event not found"}, 404
     return {"event_id": event.id, "locations": [l.to_dict() for l in event.locations]}, 200
 
 

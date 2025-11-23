@@ -1,5 +1,7 @@
 import re
 from sqlalchemy import or_, and_, func
+from sqlalchemy import case
+
 
 def _tokenize(q):
     q = (q or "").strip()
@@ -23,7 +25,7 @@ def apply_search(query, model, q, fields, weights=None):
     # PHRASE search
     phrase_conditions = [getattr(model, f).ilike(f"%{phrase}%") for f in fields]
     phrase_q = query.filter(or_(*phrase_conditions))
-    if phrase_q.count() > 0:
+    if phrase_q.first():
         ranked = phrase_q
     else:
         # AND search
@@ -44,11 +46,14 @@ def apply_search(query, model, q, fields, weights=None):
             ranked = query.filter(or_conditions)
 
     # Weighted score calculation
-    score_expr = 0
+    score_expr = None
     for f in fields:
         for t in terms:
-            score_expr += weights.get(f, 1) * func.lower(getattr(model, f)).like(f"%{t}%")
-
+            expr = case(
+                [(func.lower(getattr(model, f)).like(f"%{t}%"), weights.get(f, 1))],
+                else_=0
+            )
+            score_expr = expr if score_expr is None else score_expr + expr
     ranked = ranked.order_by(score_expr.desc())
     return ranked, fields
 

@@ -53,8 +53,8 @@ def fetch_austin_events(limit=1000):
 
         location_id = f"loc_{d.get('council_district', '000')}"
         status = d.get("clearance_status", "resolved").lower()
-        date_from = d.get("occ_date_time", datetime.now().isoformat())
-        date_to = d.get("rep_date_time", datetime.now().isoformat())
+        dt_from = datetime.fromisoformat(d.get("occ_date_time", datetime.now().isoformat()))
+        dt_to = datetime.fromisoformat(d.get("rep_date_time", datetime.now().isoformat()))
 
         events.append({
             "id": f"event_{i:03d}",
@@ -62,8 +62,10 @@ def fetch_austin_events(limit=1000):
             "severity": severity_score,
             "status": status,
             "location_id": location_id,
-            "date_from": date_from,
-            "date_to": date_to,
+            "date": dt_from.date().isoformat(),
+            "time": dt_from.time().isoformat(timespec="minutes"),
+            "report_date": dt_to.date().isoformat(),
+            "report_time": dt_to.time().isoformat(timespec="minutes"),
             "page": 1,
             "per_page": 20
         })
@@ -86,7 +88,8 @@ def fetch_locations():
         name = d.get("location_description", f"District {district}")
         crime_type = d.get("crime_type", "Unknown")
 
-        # ✅ Extract latitude and longitude correctly
+        """       
+         # Extract latitude and longitude correctly
         lat = None
         lng = None
 
@@ -106,6 +109,8 @@ def fetch_locations():
         except ValueError:
             lat, lng = 30.267, -97.743
 
+         """
+
         # Compute safety metrics
         severity = calc_crime_severity(crime_type)
         population = 1000
@@ -115,13 +120,9 @@ def fetch_locations():
             locations[district] = {
                 "id": f"loc_{district or '000'}",
                 "name": name,
-                "city": "Austin",
-                "limit": 20,
                 "safety_score": 0,
-                "type": "neighbourhood",
                 "risk": crime_type.lower(),
-                "latitude": lat,
-                "longitude": lng,
+                "limit": 20,
                 "page": 1,
                 "per_page": 20,
                 "_count": 0
@@ -159,8 +160,8 @@ def fetch_resources(limit=10, query="disaster OR safety OR flood OR fire OR viol
             "id": f"res_{i:03d}",
             "title": fields.get("title", "Untitled"),
             "source": ", ".join(src["name"] for src in fields.get("source", [])) if fields.get("source") else "ReliefWeb",
-            "url": fields.get("url", ""),
-            "type": "report",
+            "description": fields.get("description", ""),
+            "topic": fields.get("topic"),
             "published": fields.get("date", {}).get("created", datetime.now().isoformat()),
             "page": 1,
             "per_page": limit

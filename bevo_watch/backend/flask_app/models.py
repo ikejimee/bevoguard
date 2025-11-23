@@ -76,7 +76,7 @@ class Event(db.Model):
     locations = db.relationship('Location', secondary=event_location, back_populates='events')
 
     def __repr__(self):
-        return f"<Event {self.type} - {self.date_from}>"
+        return f"<Event {self.type} - {self.date}>"
 
     def to_dict(self):
         return {

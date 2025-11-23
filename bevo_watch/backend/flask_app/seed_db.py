@@ -27,19 +27,27 @@ def extract_keywords(text):
 
 def seed_resources():
     print("Inserting resources...")
-    resources = load_json("resources.json")
+    resources = load_json("resources1.json")
+
     for r in resources:
         res_num = int(r["id"].replace("res_", ""))
         published = r.get("published")
-        last_updated = r.get("last_updated")
+        if published:
+            # Accept "2025-11-21 01:49:42" or ISO
+            try:
+                published_dt = datetime.fromisoformat(published.replace("Z", ""))
+            except ValueError:
+                published_dt = datetime.strptime(published, "%Y-%m-%d %H:%M:%S")
+        else:
+            published_dt = None
+
         resource = Resource(
             id=res_num, 
             title=r["title"],
             topic=r.get("topic"),
             source=r.get("source"),
-            type=r.get("type"),
-            published=datetime.fromisoformat(published.replace("Z", "")) if published else None,
-            last_updated=datetime.fromisoformat(last_updated.replace("Z", "")) if last_updated else None,
+            description=r.get("description"),
+            published=published_dt,
             page=r.get("page"),
             per_page=r.get("per_page")
         )
@@ -47,9 +55,11 @@ def seed_resources():
         db.session.add(resource)
     db.session.commit()
     print(f"Inserted {len(resources)} resources")
+
 def seed_locations():
     print("Inserting locations...")
     locations = load_json("locations.json")
+
     for i, l in enumerate(locations, start=1):
         loc_id_str = l["id"]
         loc_num = None
@@ -61,55 +71,74 @@ def seed_locations():
         location = Location(
             id=loc_num,
             name=l["name"],
-            city=l.get("city"),
-            limit=l.get("limit"),
             safety_score=l.get("safety_score"),
-            type=l.get("type"),
+            on_campus=l.get("on_campus"),
             risk=l.get("risk"),
-            latitude=l.get("latitude"),
-            longitude=l.get("longitude"),
+            crime_rate=l.get("crime_rate"),
+            limit=l.get("limit"),
             page=l.get("page"),
             per_page=l.get("per_page")
         )
         db.session.add(location)
+        
     db.session.commit()
     print(f"Inserted {len(locations)} locations")
+
 def seed_events():
     print("Inserting events...")
-    events = load_json("events.json")
+    events = load_json("events1.json")
+
     def parse_date(d):
         if not d:
             return None
         try:
-            return datetime.fromisoformat(d.replace("Z", ""))
-        except ValueError:
+            return datetime.fromisoformat(d.replace("Z", "")).date()
+        except Exception:
             try:
-                return datetime.strptime(d, "%m/%d/%Y  %H:%M")
+                return datetime.strptime(d, "%m/%d/%Y").date()
             except Exception:
-                return datetime.now()
+                return None
+
+    def parse_time(t):
+        if not t:
+            return None
+        try:
+            return datetime.strptime(t, "%H:%M").time()
+        except Exception:
+            return None
+
     for e in events:
-        df = parse_date(e.get("date_from"))
-        dt = parse_date(e.get("date_to"))
-        event_num = int(e["id"].replace("event_", ""))
-        event = Event( 
-            id=event_num, 
+        event_num = None
+        if isinstance(e["id"], str) and e["id"].startswith("event_"):
+            event_num = int(e["id"].replace("event_", ""))
+        else:
+            event_num = int(e["id"])
+
+        event = Event(
+            id=event_num,
             type=e.get("type"),
             severity=map_severity(e.get("severity")),
             status=map_status(e.get("status")),
-            date_from=df,
-            date_to=dt,
+            date=parse_date(e.get("date")),
+            time=parse_time(e.get("time")),
+            report_date=parse_date(e.get("report_date")),
+            report_time=parse_time(e.get("report_time")),
+
             page=e.get("page"),
             per_page=e.get("per_page")
         )
 
+        # Link event → location
         loc_id = e.get("location_id")
         if isinstance(loc_id, str) and loc_id.startswith("loc_"):
             loc_id = int(loc_id.replace("loc_", ""))
         if loc_id:
             loc = Location.query.get(loc_id)
-            if loc: 
+            if loc:
                 link_event_to_location(event, loc)
+
         db.session.add(event)
+
     db.session.commit()
     print(f"Inserted {len(events)} events and linked them to locations")
      

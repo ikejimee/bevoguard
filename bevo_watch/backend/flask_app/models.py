@@ -36,6 +36,7 @@ class Resource(db.Model):
     published = db.Column(db.DateTime, default=datetime.utcnow)
     page = db.Column(db.Integer)
     per_page = db.Column(db.Integer)
+    keywords = db.Column(db.JSON, default=[])
 
     # Relationships
     events = db.relationship('Event', secondary=resource_event, back_populates='resources')

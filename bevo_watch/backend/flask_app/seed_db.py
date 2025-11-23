@@ -30,7 +30,6 @@ def seed_resources():
     resources = load_json("resources1.json")
 
     for r in resources:
-        res_num = int(r["id"].replace("res_", ""))
         published = r.get("published")
         if published:
             # Accept "2025-11-21 01:49:42" or ISO
@@ -42,7 +41,6 @@ def seed_resources():
             published_dt = None
 
         resource = Resource(
-            id=res_num, 
             title=r["title"],
             topic=r.get("topic"),
             source=r.get("source"),

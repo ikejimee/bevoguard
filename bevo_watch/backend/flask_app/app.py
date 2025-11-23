@@ -1,10 +1,12 @@
 import os
 import sys
 from flask import Flask, jsonify, request
+from flask_sqlalchemy import SQLAlchemy
 from flask_cors import CORS
 from dotenv import load_dotenv
 from flask_app.utils_search import apply_search, build_highlights
 from sqlalchemy import or_
+
 
 try:
     from .query_maps import EVENTS_FILTERS, EVENTS_SORTS, LOCATIONS_FILTERS, LOCATIONS_SORTS, RESOURCES_FILTERS, RESOURCES_SORTS  # when running as a package
@@ -69,7 +71,7 @@ api = Flask(__name__)
 CORS(api, resources={r"/*": {"origins": "*"}})
 
 
-api.config["SQLALCHEMY_DATABASE_URI"] = _compute_database_uri()
+api.config["SQLALCHEMY_DATABASE_URI"] = 'sqlite:///local.db'
 api.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 # bind db to the API

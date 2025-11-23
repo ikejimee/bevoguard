@@ -32,10 +32,8 @@ class Resource(db.Model):
     title = db.Column(db.String(255), nullable=False)
     topic = db.Column(db.String(100))
     source = db.Column(db.String(255))
-    type = db.Column(db.String(32), nullable=True)
+    description = db.Column(db.Text)
     published = db.Column(db.DateTime, default=datetime.utcnow)
-    last_updated = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
-    keywords = db.Column(db.JSON)
     page = db.Column(db.Integer)
     per_page = db.Column(db.Integer)
 
@@ -52,10 +50,8 @@ class Resource(db.Model):
             "title": self.title,
             "topic": self.topic,
             "source": self.source,
-            "type": self.type,
+            "description": self.description,
             "published": self.published.isoformat() if self.published else None,
-            "last_updated": self.last_updated.isoformat() if self.last_updated else None,
-            "keywords": self.keywords or [],
             "page": self.page,
             "per_page": self.per_page
         }
@@ -65,13 +61,15 @@ class Event(db.Model):
     __tablename__ = 'events'
 
     id = db.Column(db.Integer, primary_key=True)
-    type = db.Column(db.Enum('crime', 'traffic', 'weather', name='event_type'))
+    type = db.Column(db.String(100))
     severity = db.Column(db.Enum('very low', 'low', 'medium', 'high', 'severe', name='severity_level'))
     status = db.Column(db.Enum('active', 'resolved', name='current_status_of_event'))
-    date_from = db.Column(db.DateTime, default=datetime.utcnow)
-    date_to = db.Column(db.DateTime, default=datetime.utcnow)
+    date = db.Column(db.Date)
+    time = db.Column(db.Time)
     page = db.Column(db.Integer)
     per_page = db.Column(db.Integer)
+    report_date = db.Column(db.Date)
+    report_time = db.Column(db.Time)
 
     # Relationships
     resources = db.relationship('Resource', secondary=resource_event, back_populates='events')
@@ -86,10 +84,12 @@ class Event(db.Model):
             "type": self.type,
             "severity": self.severity,
             "status": self.status,
-            "date_from": self.date_from.isoformat() if self.date_from else None,
-            "date_to": self.date_to.isoformat() if self.date_to else None,
+            "date": self.date.isoformat() if self.date else None,
+            "time": self.time.isoformat() if self.time else None,
             "page": self.page,
-            "per_page": self.per_page
+            "per_page": self.per_page,
+            "report_date": self.report_date.isoformat() if self.report_date else None,
+            "report_time": self.report_time.isoformat() if self.report_time else None
         }
 
 
@@ -98,16 +98,15 @@ class Location(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(255), nullable=False)
-    city = db.Column(db.String(255))
-    limit = db.Column(db.Integer)
     safety_score = db.Column(db.Integer)
-    type = db.Column(db.Enum('facility','neighbourhood', 'street', 'district', name='location_type'))
+    on_campus = db.Column(db.Boolean)
     risk = db.Column(db.String(255))
-    latitude = db.Column(db.Float)
-    longitude = db.Column(db.Float)
+    crime_rate = db.Column(db.Integer)
+    limit = db.Column(db.Integer)
     page = db.Column(db.Integer)
     per_page = db.Column(db.Integer)
-
+    
+    
     # Relationships
     events = db.relationship('Event', secondary=event_location, back_populates='locations')
     resources = db.relationship('Resource', secondary=resource_location, back_populates='locations')
@@ -119,13 +118,11 @@ class Location(db.Model):
         return {
             "id": self.id,
             "name": self.name,
-            "city": self.city,
-            "limit": self.limit,
             "safety_score": self.safety_score,
-            "type": self.type,
+            "on_campus": self.on_campus,
             "risk": self.risk,
-            "latitude": self.latitude,
-            "longitude": self.longitude,
+            "crime_rate": self.crime_rate,
+            "limit": self.limit,
             "page": self.page,
             "per_page": self.per_page
         }

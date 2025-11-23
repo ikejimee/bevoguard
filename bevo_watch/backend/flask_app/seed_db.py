@@ -107,14 +107,7 @@ def seed_events():
             return None
 
     for e in events:
-        event_num = None
-        if isinstance(e["id"], str) and e["id"].startswith("event_"):
-            event_num = int(e["id"].replace("event_", ""))
-        else:
-            event_num = int(e["id"])
-
         event = Event(
-            id=event_num,
             type=e.get("type"),
             severity=map_severity(e.get("severity")),
             status=map_status(e.get("status")),

@@ -58,7 +58,7 @@ def seed_resources():
 
 def seed_locations():
     print("Inserting locations...")
-    locations = load_json("locations.json")
+    locations = load_json("locations1.json")
 
     for i, l in enumerate(locations, start=1):
         loc_id_str = l["id"]
@@ -80,7 +80,7 @@ def seed_locations():
             per_page=l.get("per_page")
         )
         db.session.add(location)
-        
+
     db.session.commit()
     print(f"Inserted {len(locations)} locations")
 

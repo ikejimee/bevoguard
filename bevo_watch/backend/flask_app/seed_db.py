@@ -66,12 +66,13 @@ def seed_locations():
                 loc_num = int(loc_id_str.replace("loc_", ""))
             except ValueError:
                 loc_num = 1000 + i 
+        risk_value = ", ".join(l["risk"]) if isinstance(l.get("risk"), list) else l.get("risk")
         location = Location(
             id=loc_num,
             name=l["name"],
             safety_score=l.get("safety_score"),
             on_campus=l.get("on_campus"),
-            risk=l.get("risk"),
+            risk=risk_value,
             crime_rate=l.get("crime_rate"),
             limit=l.get("limit"),
             page=l.get("page"),

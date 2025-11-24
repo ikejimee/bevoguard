@@ -129,13 +129,20 @@ export default function WeatherWidget({ location, date }) {
           timeStyle: "short",
         })}
       </h6>
+  
       <p style={{ fontSize: "0.9rem", color: "#555", marginTop: "-0.5rem" }}>
         Incident Date: {new Date(date).toLocaleDateString("en-US")}
       </p>
+  
       <div style={{ fontSize: "2rem" }}>{info.emoji}</div>
+  
+      {/* ✅ Celsius + Fahrenheit */}
       <p style={{ margin: 0 }}>
-        <strong>{weather.temp.toFixed(1)}°C</strong> — {info.text}
+        <strong>{weather.temp.toFixed(1)}°C</strong> /{" "}
+        <strong>{((weather.temp * 9) / 5 + 32).toFixed(1)}°F</strong>
+        {" — "}
+        {info.text}
       </p>
     </div>
-  );
+  );  
 }

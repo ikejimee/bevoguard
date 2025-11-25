@@ -20,7 +20,8 @@ except ImportError:
     from models import db, Location, Event, Resource   # when running as a module
     
 from sqlalchemy.orm import Query, joinedload 
-
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))  # .../backend/flask_app
+DB_PATH = os.path.join(BASE_DIR, "local.db")
 
 # DATABASE HELPER
 
@@ -71,7 +72,8 @@ api = Flask(__name__)
 CORS(api, resources={r"/*": {"origins": "*"}})
 
 
-api.config["SQLALCHEMY_DATABASE_URI"] = 'sqlite:///local.db'
+#api.config["SQLALCHEMY_DATABASE_URI"] = 'sqlite:///local.db'
+api.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{DB_PATH}"
 api.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 # bind db to the API

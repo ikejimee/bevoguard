@@ -11,7 +11,7 @@ Query maps for filtering and sorting
 """
 
 LOCATIONS_FILTERS = {
-    "onCampus": Location.on_campus,
+    "on_campus": Location.on_campus,
     "risk": Location.risk
 }
 

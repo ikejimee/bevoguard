@@ -9,10 +9,8 @@ from flask_app.models import (
 )
 
 import re
-
-
-
 import os
+
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 def load_json(filename):
     filepath = os.path.join(DATA_DIR, filename)
@@ -32,7 +30,6 @@ def seed_resources():
     for r in resources:
         published = r.get("published")
         if published:
-            # Accept "2025-11-21 01:49:42" or ISO
             try:
                 published_dt = datetime.fromisoformat(published.replace("Z", ""))
             except ValueError:
@@ -40,19 +37,31 @@ def seed_resources():
         else:
             published_dt = None
 
+        # DIRECTLY use JSON "keyword"
+        raw_topic = r.get("keyword", "")
+
         resource = Resource(
             title=r["title"],
-            topic=r.get("topic"),
+            topic=raw_topic,             # ← THIS is now your category (crime, burglary, etc.)
             source=r.get("source"),
             description=r.get("description"),
             published=published_dt,
             page=r.get("page"),
-            per_page=r.get("per_page")
+            per_page=r.get("per_page"),
+            # If you have these in your model add them too:
+            # link=r.get("link"),
+            # image=r.get("image"),
         )
-        resource.keywords = extract_keywords(resource.title)
+
+        # keywords = all words from title + the topic/keyword
+        combined_text = f"{resource.title} {raw_topic}"
+        resource.keywords = extract_keywords(combined_text)
+
         db.session.add(resource)
+
     db.session.commit()
     print(f"Inserted {len(resources)} resources")
+
 
 def seed_locations():
     print("Inserting locations...")

@@ -74,19 +74,24 @@ def seed_locations():
             try:
                 loc_num = int(loc_id_str.replace("loc_", ""))
             except ValueError:
-                loc_num = 1000 + i 
+                loc_num = 1000 + i
+        else:
+            loc_num = loc_id_str  # already an int
+
         risk_value = ", ".join(l["risk"]) if isinstance(l.get("risk"), list) else l.get("risk")
+
         location = Location(
             id=loc_num,
             name=l["name"],
-            safety_score=l.get("safety_score"),
-            on_campus=l.get("on_campus"),
-            risk=risk_value,
-            crime_rate=l.get("crime_rate"),
+            safety_score=l.get("safetyScore"),   # ✅ camelCase
+            on_campus=l.get("isOnCampus"),       # ✅ camelCase
+            crime_rate=l.get("crimeRate"),       # ✅ camelCase
             limit=l.get("limit"),
             page=l.get("page"),
-            per_page=l.get("per_page")
+            per_page=l.get("per_page"),
+            risk=risk_value,
         )
+
         db.session.add(location)
 
     db.session.commit()
@@ -110,24 +115,28 @@ def seed_events():
     def parse_time(t):
         if not t:
             return None
-        try:
-            return datetime.strptime(t, "%H:%M").time()
-        except Exception:
-            return None
+        for fmt in ("%H:%M", "%H%M"):
+            try:
+                return datetime.strptime(t, fmt).time()
+            except ValueError:
+                continue
+        return None
 
     for e in events:
         event = Event(
-            type=e.get("type"),
-            severity=map_severity(e.get("severity")),
-            status=map_status(e.get("status")),
-            date=parse_date(e.get("date")),
-            time=parse_time(e.get("time")),
-            report_date=parse_date(e.get("report_date")),
-            report_time=parse_time(e.get("report_time")),
+        type=e.get("crime_type"),                    # <-- FIXED
+        severity=map_severity(e.get("severity")),
+        status=map_status(e.get("status")),
 
-            page=e.get("page"),
-            per_page=e.get("per_page")
-        )
+        date=parse_date(e.get("occur_date")),        # <-- FIXED
+        time=parse_time(e.get("occur_time")),        # <-- FIXED
+
+        report_date=parse_date(e.get("report_date")),
+        report_time=parse_time(e.get("report_time")),
+
+        page=e.get("page"),
+        per_page=e.get("per_page")
+    )
 
         # Link event → location
         loc_id = e.get("location_id")

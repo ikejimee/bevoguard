@@ -4,14 +4,16 @@ applications:
       phases:
         preBuild:
           commands:
+            - cd bevo_watch/frontend
             - npm install
         build:
           commands:
+            - cd bevo_watch/frontend
             - npm run build
       artifacts:
-        baseDirectory: build
+        baseDirectory: bevo_watch/frontend/build
         files:
           - '**/*'
       cache:
         paths:
-          - node_modules/**/*    
+          - bevo_watch/frontend/node_modules/**/*    

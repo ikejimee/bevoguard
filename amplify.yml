@@ -1,19 +1,18 @@
 version: 1
 applications:
-  - frontend:
+  - appRoot: bevo_watch/frontend
+    frontend:
       phases:
         preBuild:
           commands:
-            - cd bevo_watch/frontend
             - npm install
         build:
           commands:
-            - cd bevo_watch/frontend
             - npm run build
       artifacts:
-        baseDirectory: bevo_watch/frontend/build
+        baseDirectory: build
         files:
           - '**/*'
       cache:
         paths:
-          - bevo_watch/frontend/node_modules/**/*    
+          - node_modules/**/* 

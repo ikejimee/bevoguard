@@ -21,63 +21,73 @@ def client():
         db.create_all()
 
         # Locations with risk + type so filtering/sorting has data to work with
+        # Locations with risk + safety_score so filtering/sorting has data to work with
         loc1 = Location(
             name="UT Austin",
-            city="Austin",
             safety_score=72,
-            latitude=30.2849,
-            longitude=-97.7341,
+            on_campus=True,
+            crime_rate=10,
             risk="theft assault",
-            type="facility",
+            limit=100,
+            page=1,
+            per_page=10,
         )
         loc2 = Location(
             name="Downtown",
-            city="Austin",
             safety_score=65,
-            latitude=30.2672,
-            longitude=-97.7431,
+            on_campus=False,
+            crime_rate=20,
             risk="flood",
-            type="neighbourhood",
+            limit=100,
+            page=1,
+            per_page=10,
         )
         loc3 = Location(
             name="Zilker",
-            city="Austin",
             safety_score=80,
-            latitude=30.2669,
-            longitude=-97.7726,
+            on_campus=False,
+            crime_rate=5,
             risk="assault",
-            type="district",
+            limit=100,
+            page=1,
+            per_page=10,
         )
+
 
         # Events with explicit dates
         ev1 = Event(
             type="crime",
             severity="low",
             status="active",
-            date_from=datetime(2025, 1, 1, 12, 0, 0),
+            date=datetime(2025, 1, 1).date(),
+            time=datetime(2025, 1, 1, 12, 0, 0).time(),
         )
         ev2 = Event(
             type="weather",
             severity="high",
             status="resolved",
-            date_from=datetime(2025, 1, 2, 12, 0, 0),
+            date=datetime(2025, 1, 2).date(),
+            time=datetime(2025, 1, 2, 12, 0, 0).time(),
         )
 
+
+        # Resources with explicit published dates
         # Resources with explicit published dates
         res1 = Resource(
             title="Campus Safety Guide",
             topic="safety",
             source="UTPD",
-            type="guide",
+            description="Safety tips for campus.",
             published=datetime(2025, 1, 5, 9, 0, 0),
         )
         res2 = Resource(
             title="Flood Hotline",
             topic="weather",
             source="City of Austin",
-            type="hotline",
+            description="Flood-related hotline information.",
             published=datetime(2025, 1, 3, 9, 0, 0),
         )
+
 
         # Relationships
         ev1.locations.append(loc1)
@@ -127,7 +137,8 @@ def test_get_locations_default_pagination(client):
     assert meta["has_prev"] is False
     assert meta["has_next"] is False
     assert len(items) == 3
-    assert {"id", "name", "city", "safety_score"} <= set(items[0].keys())
+    assert {"id", "name", "safety_score", "risk"} <= set(items[0].keys())
+
 
 
 def test_get_locations_custom_pagination(client):
@@ -217,7 +228,8 @@ def test_get_resources_list(client):
     payload = resp.get_json()
     assert payload["pagination"]["total_items"] == 2
     assert len(payload["items"]) == 2
-    assert {"title", "topic", "type"} <= set(payload["items"][0].keys())
+    assert {"title", "topic", "source"} <= set(payload["items"][0].keys())
+
 
 
 def test_get_resource_by_id_found(client):
@@ -367,7 +379,7 @@ def test_filter_events_by_status(client):
 
 def test_sort_events_by_date_asc(client):
     """
-    sort=date should order by Event.date_from ascending.
+    sort=date should order by Event.date ascending.
     ev1: 2025-01-01, ev2: 2025-01-02
     """
     resp = client.get("/events?sort=date")

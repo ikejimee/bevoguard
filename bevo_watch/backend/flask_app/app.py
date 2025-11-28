@@ -73,7 +73,8 @@ CORS(api, resources={r"/*": {"origins": "*"}})
 
 
 #api.config["SQLALCHEMY_DATABASE_URI"] = 'sqlite:///local.db'
-api.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{DB_PATH}"
+#api.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{DB_PATH}"
+api.config["SQLALCHEMY_DATABASE_URI"] = _compute_database_uri()
 api.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 # bind db to the API

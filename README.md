@@ -12,12 +12,15 @@
 - Gautham Saravanan / gs32497 / gautham.saravanan
 
 ## The Proposed Project
-BevoGuard is a web application designed to help new Texas residents like students who are new to a city, or elderly populations track and understand safety issues in their neighbourhoods. These groups often face barriers to accessing reliable safety information, and BevoGuard provides a centralized, accessible platform to meet that need.
-By combining official city incident data, alerts, and curated safety resources, BevoGuard provides a comprehensive view of local safety conditions. Residents can use BevoGuard to:
-- Stay informed about incident events (crime reports, accidents, weather-related incidents) happening around them.
-- Access resources such as safety guides, checklists, and hotlines tailored to specific risks.
-- Explore locations (neighbourhoods, streets) with safety scores that reflect the frequency and type of crime incidents in that area.
-This platform promotes civic engagement by making city data accessible, actionable, and transparent, helping underserved groups feel safer and better prepared in unfamiliar environments.
+BevoGuard is a web application designed to help Austin residents—especially students new to the city and older adults—better understand safety conditions in their surrounding areas. These groups often face barriers accessing reliable local safety information, and BevoGuard provides a centralized and accessible platform focused specifically on Austin.
+
+By aggregating official City of Austin incident data and relevant local news articles, BevoGuard gives users a clear and current view of safety activity in nearby neighbourhoods and streets.
+Residents can use BevoGuard to:
+- Stay informed about real-time incident events (crime reports, traffic collisions, weather-related alerts) occurring across Austin.
+- Access news articles related to ongoing or recent safety concerns.
+- Explore locations—such as neighbourhoods and streets—with safety scores that reflect the frequency and type of crime-related activity.
+
+BevoGuard promotes civic awareness by making Austin city data transparent, interpretable, and useful, helping underserved groups feel safer, informed, and more confident navigating unfamiliar environments.
 
 ## Data sources 
 - Austin City Data
@@ -50,49 +53,49 @@ This platform promotes civic engagement by making city data accessible, actionab
     - Store URLs or PDFs instead of raw scraping to preserve accuracy and accessibility.
 
 ## Model Pages
-- Location (Neighbourhood or street, with safety data calculated into a score.)
-- Events (weather, sidewalk hazards, transit issues)
-- Resources (guides, checklists or safety materials linked to certain events or incidents)
+- Locations (Austin neighbourhoods and streets)
+- Events (city-reported incidents such as crime, traffic, or weather-related alerts)
+- Resources (news articles associated with specific events or locations)
 
 ## Number of instances of each model
-- Location: ~500 instances
-- Events: ~100 instances a week
-- Resources: 50-70 instances
+- Location: ~400 instances
+- Events: ~6000 instances
+- Resources: ~100 instances
 
 ## Five Attributes per Model
 **Locations:** 
 - Name
-- Type (street, neighbourhood)
-- Latitude/Longitude
+- Whether the location is on campus or not
+- Crime rate (how many crimes have happened in this location)
 - Safety score (calculated based on crime-related incidents)
 - Common area risks
 
 **Events:** 
-- Type of event (crime, weather, traffic incident)
-- Date and time of the event
-- Location (linked to the location model)
+- Report date and time
+- Crime type 
+- Occurence date and time 
 - Severity level
 - Status (active/resolved)
 
 **Resources:** 
 - Title
-- Type (checklist, guide, etc.)
+- Description
 - Source
-- Topics
-- Last updated
+- Topic
+- Publish date
 
 ## Instances of each model must connect to instances of at least two other models
 **Locations:**
-- Each event occurs at a certain location
-- Each location suggests resources based on the most common risks/incidents in that area
+- Each location has many events associated with it (eg: burglary)
+- Locations may surface news articles linked through those ievents
 
 **Events:**
-- Each event links to relevant safety resources (e.g: flood event -> flood preparedness guide)
-- Each event occurs in a specific location.
+- Each event occurs at one specific location
+- Events may link to news articles covering or referencing that event incident type or area
 
 **Resources:**
-- Each location suggests resources based on the most common risks/incidents in that area
-- Each event links to relevant safety resources (e.g: flood event -> flood preparedness guide)
+- News resources may link to multiple events through the incident type 
+- Resources are associated with locations where the most common types of those event incidents occured 
 
 
 ## Describe two types of media for each model
@@ -115,8 +118,9 @@ This platform promotes civic engagement by making city data accessible, actionab
 
 ## Describe three questions that your site will answer
 - How safe is this neighbourhood compared to others?
-- What incidents have recently occurred near me?
-- What resources can help me prepare for or respond to these risks?
+- What safety-related incidents have recently occurred near me in Austin?
+- What news coverage exists about ongoing incidents or risks in my area?
+
 
 # Phase 1 
 

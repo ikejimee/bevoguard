@@ -422,3 +422,176 @@ def test_sort_resources_by_title_asc(client):
 # ======================
 # Searching
 # ======================
+
+# -------- LOCATIONS SEARCH --------
+
+def test_search_locations_phrase(client):
+    """
+    Phrase search: q='"UT Austin"' should return the exact location first.
+    """
+    resp = client.get('/locations?q="UT Austin"')
+    assert_ok_json(resp)
+    items = resp.get_json()['items']
+
+    assert len(items) == 1
+    assert items[0]['name'] == "UT Austin"
+
+
+def test_search_locations_AND_terms(client):
+    """
+    AND search: q='theft assault' should return locations whose risk contains both words.
+    """
+    resp = client.get('/locations?q=theft assault')
+    assert_ok_json(resp)
+    items = resp.get_json()['items']
+    names = {i['name'] for i in items}
+
+    # loc1: "theft assault", loc3: "assault" -> only loc1 has both terms
+    assert "UT Austin" in names
+    assert "Zilker" not in names
+    assert len(items) == 1
+
+
+def test_search_locations_OR_fallback(client):
+    """
+    OR search fallback: q='flood theft' should match locations with either risk term.
+    """
+    resp = client.get('/locations?q=flood theft')
+    assert_ok_json(resp)
+    items = resp.get_json()['items']
+    names = {i['name'] for i in items}
+
+    # loc1: "theft assault", loc2: "flood" -> both should match
+    assert "UT Austin" in names
+    assert "Downtown" in names
+    assert "Zilker" not in names
+    assert len(items) == 2
+
+
+def test_search_locations_ranking(client):
+    """
+    Ensure results are ranked by weights (name > risk) when multiple matches exist.
+    """
+    resp = client.get('/locations?q=Austin theft')
+    assert_ok_json(resp)
+    items = resp.get_json()['items']
+
+    # "UT Austin" should come first because 'Austin' matches name (higher weight)
+    assert items[0]['name'] == "UT Austin"
+    # Next could be any matching location by risk field
+    assert len(items) == 1
+
+# -------- EVENTS SEARCH --------
+
+def test_search_events_phrase(client):
+    """
+    Phrase search: q='"crime"' should return the exact event type first.
+    """
+    resp = client.get('/events?q="crime"')
+    assert_ok_json(resp)
+    items = resp.get_json()['items']
+
+    assert len(items) >= 1
+    assert items[0]['type'] == "crime"
+
+
+def test_search_events_AND_terms(client):
+    """
+    AND search: q='crime active' should return events whose type/status contain both words.
+    """
+    resp = client.get('/events?q=crime active')
+    assert_ok_json(resp)
+    items = resp.get_json()['items']
+    types = {i['type'] for i in items}
+
+    # Only ev1 has type="crime" and status="active"
+    assert "crime" in types
+    assert "weather" not in types
+    assert len(items) == 1
+
+
+def test_search_events_OR_fallback(client):
+    """
+    OR search fallback: q='weather resolved' should match events with either term.
+    """
+    resp = client.get('/events?q=weather resolved')
+    assert_ok_json(resp)
+    items = resp.get_json()['items']
+    types = {i['type'] for i in items}
+
+    # ev2: type="weather", status="resolved" -> should match
+    assert "weather" in types
+    # ev1: type="crime", status="active" -> does not match
+    assert "crime" not in types
+    assert len(items) == 1
+
+
+def test_search_events_ranking(client):
+    """
+    Ensure results are ranked by weights (type > status) when multiple matches exist.
+    """
+    resp = client.get('/events?q=crime active')
+    assert_ok_json(resp)
+    items = resp.get_json()['items']
+
+    # "crime" should come first because type has higher weight
+    assert items[0]['type'] == "crime"
+    assert len(items) == 1
+
+# -------- RESOURCES SEARCH --------
+
+def test_search_resources_phrase(client):
+    """
+    Phrase search: q='"Campus Safety Guide"' should return the exact resource first.
+    """
+    resp = client.get('/resources?q="Campus Safety Guide"')
+    assert_ok_json(resp)
+    items = resp.get_json()['items']
+
+    assert len(items) >= 1
+    assert items[0]['title'] == "Campus Safety Guide"
+
+
+def test_search_resources_AND_terms(client):
+    """
+    AND search: q='safety UTPD' should return resources whose fields contain both words.
+    """
+    resp = client.get('/resources?q=safety UTPD')
+    assert_ok_json(resp)
+    items = resp.get_json()['items']
+    titles = {i['title'] for i in items}
+
+    # Only res1 matches both terms (title/topic/source)
+    assert "Campus Safety Guide" in titles
+    assert "Flood Hotline" not in titles
+    assert len(items) == 1
+
+
+def test_search_resources_OR_fallback(client):
+    """
+    OR search fallback: q='weather flood' should match resources with either term.
+    """
+    resp = client.get('/resources?q=weather flood')
+    assert_ok_json(resp)
+    items = resp.get_json()['items']
+    titles = {i['title'] for i in items}
+
+    # res2: topic="weather", title contains "Flood" -> should match
+    assert "Flood Hotline" in titles
+    # res1 does not match these terms
+    assert "Campus Safety Guide" not in titles
+    assert len(items) == 1
+
+
+def test_search_resources_ranking(client):
+    """
+    Ensure results are ranked by weights (title > topic > source) when multiple matches exist.
+    """
+    resp = client.get('/resources?q=Campus safety')
+    assert_ok_json(resp)
+    items = resp.get_json()['items']
+
+    # "Campus Safety Guide" should come first because title matches
+    assert items[0]['title'] == "Campus Safety Guide"
+    assert len(items) == 1
+

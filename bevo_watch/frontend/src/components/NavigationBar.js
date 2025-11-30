@@ -14,6 +14,7 @@ function NavigationBar() {
             <Nav.Link as={Link} to="/locations">Locations</Nav.Link>
             <Nav.Link as={Link} to="/events">Events</Nav.Link>
             <Nav.Link as={Link} to="/resources">Resources</Nav.Link>
+            <Nav.Link href="/dashboard">Incident-Dashboard</Nav.Link>
             <Nav.Link as={Link} to="/about">About</Nav.Link>
           </Nav>
         </Navbar.Collapse>

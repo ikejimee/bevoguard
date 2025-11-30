@@ -76,7 +76,10 @@ function EventDetail() {
         Event #{event.id} — {event.type}
       </h2>
       <p>
-        <strong>Description:</strong> {event.description || "N/A"}
+        <strong>Time:</strong> {event.time || "N/A"}
+      </p>
+      <p>
+        <strong>Date:</strong> {event.date || "N/A"}
       </p>
       <p>
         <strong>Severity:</strong> {event.severity || "N/A"}
@@ -85,7 +88,10 @@ function EventDetail() {
         <strong>Status:</strong> {event.status || "N/A"}
       </p>
       <p>
-        <strong>Date:</strong> {event.date_to || "N/A"}
+        <strong>Reported Date:</strong> {event.report_date || "N/A"}
+      </p>
+      <p>
+        <strong>Reported Time:</strong> {event.report_time || "N/A"}
       </p>
 
       <h4 style={{ marginTop: "2rem" }}>Event Media</h4>

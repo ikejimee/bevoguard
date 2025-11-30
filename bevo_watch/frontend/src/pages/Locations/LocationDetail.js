@@ -58,11 +58,14 @@ function LocationDetail() {
 
   return (
     <Container className="mt-4">
-      <h2>{location.name}</h2>
-      <p><strong>City:</strong> {location.city}</p>
+      <h2>
+        Location #{location.id} — {location.name}
+      </h2>
+      <p><strong>Name:</strong> {location.name}</p>
+      <p><strong>Crime Rate:</strong> {location.crime_rate}</p>
       <p><strong>Safety Score:</strong> {location.safety_score}</p>
-      <p><strong>Type:</strong> {location.type}</p>
       <p><strong>Risk:</strong> {location.risk}</p>
+      <p><strong>On Campus:</strong> {location.on_campus ? "Yes" : "No"}</p>
 
       <h4 style={{ marginTop: "2rem" }}>Location Media</h4>
       <p>

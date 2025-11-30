@@ -179,7 +179,7 @@ function About() {
   }, []);  
 
   return (
-    <div className="container mt-4">
+    <div className="container mt-4" style={{ paddingBottom: "50px" }}>
       <h2>About BevoGuard</h2>
       <p>
         BevoGuard is a web application designed to help new Texas residents like
@@ -499,7 +499,7 @@ function About() {
         ))}
       </Row>
 
-      <h3>Project Statistics</h3>
+      <h3 >Project Statistics</h3>
       <Row>
         <Col md={4}>
           <Card className="p-4 shadow-sm">

@@ -193,7 +193,7 @@ def apply_filters(query: Query, args, filter_map: dict) -> tuple[Query, dict]:
                 continue
             query = query.filter(column == bool_value)
         else:
-            query = query.filter(column == value) # exact match filter
+            query = query.filter(column.ilike(f"%{value}%"))
              
         applied[name] = value # record applied filter
         

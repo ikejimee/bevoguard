@@ -218,8 +218,7 @@ if __name__ == "__main__":
         db.session.execute(text("DROP TABLE IF EXISTS resource_location CASCADE;"))
         print("Tables dropped")
 
-        db.drop_all()
-
+        
         print("Creating tables...")
         db.create_all()
         print("Tables created")

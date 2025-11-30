@@ -214,16 +214,22 @@ if __name__ == "__main__":
     with api.app_context():
         print("\n Seeding database from scraped JSON data...\n")
         
-        # 1. Drop association tables manually because they cause FK issues
-        print("Dropping association tables...")
-        db.session.execute(text("DROP TABLE IF EXISTS resource_event CASCADE;"))
-        db.session.execute(text("DROP TABLE IF EXISTS resource_location CASCADE;"))
-        print("Association tables dropped.")
+        print("Dropping ALL tables with CASCADE...")
 
-        # 2. Drop all remaining tables (resources, locations, events)
-        print("Dropping main tables...")
-        db.drop_all()
-        print("Main tables dropped.")
+        db.session.execute(text("""
+            DO $$ DECLARE
+                r RECORD;
+            BEGIN
+                -- loop all tables
+                FOR r IN (SELECT tablename FROM pg_tables WHERE schemaname = 'public')
+                LOOP
+                    EXECUTE 'DROP TABLE IF EXISTS ' || quote_ident(r.tablename) || ' CASCADE';
+                END LOOP;
+            END $$;
+        """))
+
+        db.session.commit()
+        print("All tables dropped.")
         
         print("Creating tables...")
         db.create_all()

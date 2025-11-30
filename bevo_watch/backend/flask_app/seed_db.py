@@ -198,8 +198,6 @@ def link_resources_to_events_and_locations():
             if event_words & topic_words:
                 link_resource_to_event(resource, event)
         
-        db.session.flush()
-
         # 2) Link resource to locations THROUGH events
         for event in resource.events:
             if event.location:

@@ -214,12 +214,16 @@ if __name__ == "__main__":
     with api.app_context():
         print("\n Seeding database from scraped JSON data...\n")
         
-        print("Clearing existing data...")
-        db.session.execute(text("""
-            TRUNCATE resource_event, resource_location, events, locations, resources RESTART IDENTITY CASCADE;
-        """))
-        db.session.commit()
-        print("Existing data cleared")
+        # 1. Drop association tables manually because they cause FK issues
+        print("Dropping association tables...")
+        db.session.execute(text("DROP TABLE IF EXISTS resource_event CASCADE;"))
+        db.session.execute(text("DROP TABLE IF EXISTS resource_location CASCADE;"))
+        print("Association tables dropped.")
+
+        # 2. Drop all remaining tables (resources, locations, events)
+        print("Dropping main tables...")
+        db.drop_all()
+        print("Main tables dropped.")
         
         print("Creating tables...")
         db.create_all()

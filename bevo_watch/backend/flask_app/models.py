@@ -101,7 +101,7 @@ class Location(db.Model):
     name = db.Column(db.String(255), nullable=False)
     safety_score = db.Column(db.Integer)
     on_campus = db.Column(db.Boolean)
-    risk = db.Column(db.String(255))
+    risk = db.Column(db.String(2000))
     crime_rate = db.Column(db.Integer)
     limit = db.Column(db.Integer)
     page = db.Column(db.Integer)

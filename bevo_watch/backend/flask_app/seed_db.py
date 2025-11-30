@@ -214,6 +214,8 @@ def link_resources_to_events_and_locations():
 if __name__ == "__main__":
     with api.app_context():
         print("\n Seeding database from scraped JSON data...\n")
+        db.session.execute("DROP TABLE IF EXISTS resource_event CASCADE;")
+        db.session.execute("DROP TABLE IF EXISTS resource_location CASCADE;")
         db.drop_all()
         db.create_all()
         seed_resources()

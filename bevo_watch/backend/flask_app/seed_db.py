@@ -9,6 +9,7 @@ from flask_app.models import (
 
 import re
 import os
+from sqlalchemy import text
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 def load_json(filename):

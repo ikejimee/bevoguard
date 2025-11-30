@@ -177,7 +177,7 @@ def link_resources_to_events_and_locations():
         # 2) Link resource to locations by risk keyword overlap
         keywords = set((resource.keywords or []) + ([topic] if topic else []))
         for loc in locations:
-            loc_words = set(extract_keywords(loc.risk or ""))
+            loc_words = set(loc.risk or [])
             if keywords & loc_words:
                 link_resource_to_location(resource, loc)
         """

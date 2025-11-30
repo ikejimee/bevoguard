@@ -376,8 +376,9 @@ def get_event_by_id(event_id):
 
     data = event_item.to_dict()
 
-    if "location" in includes and event_item.location:
-        data["location"] = event_item.location.to_dict()
+    data["location"] = (
+    event_item.location.to_dict() if event_item.location else None
+    )
     if "resources" in includes:
         data["resources"] = [res.to_dict() for res in event_item.resources]
 

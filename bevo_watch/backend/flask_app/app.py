@@ -365,8 +365,8 @@ def get_event_by_id(event_id):
     includes = _parse_include()
 
     query = Event.query
-    if "locations" in includes:
-        query = query.options(joinedload(Event.locations))
+    if "location" in includes:
+        query = query.options(joinedload(Event.location))
     if "resources" in includes:
         query = query.options(joinedload(Event.resources))
 
@@ -376,8 +376,8 @@ def get_event_by_id(event_id):
 
     data = event_item.to_dict()
 
-    if "locations" in includes:
-        data["locations"] = [loc.to_dict() for loc in event_item.locations]
+    if "location" in includes and event_item.location:
+        data["location"] = event_item.location.to_dict()
     if "resources" in includes:
         data["resources"] = [res.to_dict() for res in event_item.resources]
 
@@ -528,7 +528,7 @@ def get_event_locations(event_id):
     event = Event.query.get(event_id)
     if not event:
         return {"error": "Event not found"}, 404
-    return {"event_id": event.id, "locations": [l.to_dict() for l in event.locations]}, 200
+    return {"event_id": event.id, "location": event.location.to_dict() if event.location else None}, 200
 
 
 @api.route("/events/<int:event_id>/resources", methods=["GET"])

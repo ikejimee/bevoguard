@@ -3,7 +3,6 @@ from datetime import datetime
 from flask_app.app import api, db
 from flask_app.models import (
     Resource, Event, Location,
-    link_event_to_location,
     link_resource_to_event,
     link_resource_to_location,
 )
@@ -97,6 +96,34 @@ def seed_locations():
     db.session.commit()
     print(f"Inserted {len(locations)} locations")
 
+def map_severity(value):
+    if isinstance(value, (int, float, str)) and str(value).isdigit():
+        level = int(value)
+        if level <= 1:
+            return "very low"
+        elif level == 2:
+            return "low"
+        elif level == 3:
+            return "medium"
+        elif level == 4:
+            return "high"
+        else:
+            return "severe"
+    return value or "low"        
+
+def map_status(value):
+    if not value:
+        return "active"
+    v = str(value).lower().strip()
+    if v in ["o", "open"]:
+        return "active"
+    elif v in ["c", "closed", "complete", "resolved"]:
+        return "resolved"
+    elif v in ["n", "null", "none", ""]:
+        return "resolved"  # treat 'n' as resolved/inactive
+    else:
+        return "active"
+
 def seed_events():
     print("Inserting events...")
     events = load_json("events1.json")
@@ -139,13 +166,11 @@ def seed_events():
     )
 
         # Link event → location
-        loc_id = e.get("location_id")
-        if isinstance(loc_id, str) and loc_id.startswith("loc_"):
-            loc_id = int(loc_id.replace("loc_", ""))
-        if loc_id:
-            loc = Location.query.get(loc_id)
+        loc_name = e.get("location")
+        if loc_name:
+            loc = Location.query.filter_by(name=loc_name).first()
             if loc:
-                link_event_to_location(event, loc)
+                event.location = loc
 
         db.session.add(event)
 
@@ -157,66 +182,33 @@ def link_resources_to_events_and_locations():
 
     resources = Resource.query.all()
     events = Event.query.all()
-    locations = Location.query.all()
-
-    def norm(s):
-        return (s or "").lower().strip()
 
     for resource in resources:
-        topic = norm(resource.topic)
+        topic = (resource.topic or "").lower()
+        topic_words = set(topic.split())
 
-        # 1) Link resources to events if event.type appears IN the topic text
+        # 1) Link resource to events (topic must contain event type)
         for event in events:
-            if norm(event.type) in topic:
+            if not event.type:
+                continue
+
+            event_words = set(event.type.lower().split())
+
+            if event_words & topic_words:
                 link_resource_to_event(resource, event)
+        
+        db.session.flush()
 
-                # also inherit all event→location links
-                for loc in event.locations:
-                    link_resource_to_location(resource, loc)
+        # 2) Link resource to locations THROUGH events
+        for event in resource.events:
+            if event.location:
+                link_resource_to_location(resource, event.location)
 
-        # 2) Link resource to locations by risk keyword overlap
-        keywords = set((resource.keywords or []) + ([topic] if topic else []))
-        for loc in locations:
-            loc_words = set(loc.risk or [])
-            if keywords & loc_words:
-                link_resource_to_location(resource, loc)
-        """
-        for event in events: 
-            for loc in event.locations:
-                if event not in loc.events:
-                    link_event_to_location(event, loc)
-        """
     db.session.commit()
     print("Completed: Resource ↔ Event ↔ Location links built successfully.")
 
 
-def map_severity(value):
-    if isinstance(value, (int, float, str)) and str(value).isdigit():
-        level = int(value)
-        if level <= 1:
-            return "very low"
-        elif level == 2:
-            return "low"
-        elif level == 3:
-            return "medium"
-        elif level == 4:
-            return "high"
-        else:
-            return "severe"
-    return value or "low"        
 
-def map_status(value):
-    if not value:
-        return "active"
-    v = str(value).lower().strip()
-    if v in ["o", "open"]:
-        return "active"
-    elif v in ["c", "closed", "complete", "resolved"]:
-        return "resolved"
-    elif v in ["n", "null", "none", ""]:
-        return "resolved"  # treat 'n' as resolved/inactive
-    else:
-        return "active"
 
 
 if __name__ == "__main__":

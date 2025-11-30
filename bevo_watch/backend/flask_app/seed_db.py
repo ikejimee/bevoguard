@@ -180,11 +180,12 @@ def link_resources_to_events_and_locations():
             loc_words = set(extract_keywords(loc.risk or ""))
             if keywords & loc_words:
                 link_resource_to_location(resource, loc)
-
+        """
         for event in events: 
             for loc in event.locations:
                 if event not in loc.events:
                     link_event_to_location(event, loc)
+        """
     db.session.commit()
     print("Completed: Resource ↔ Event ↔ Location links built successfully.")
 

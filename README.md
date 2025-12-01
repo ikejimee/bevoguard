@@ -101,18 +101,17 @@ BevoGuard promotes civic awareness by making Austin city data transparent, inter
 ## Describe two types of media for each model
 **Location:** 
 - Heat map
-- Map
+- Interactive Map
 
 **Events:** 
-- URL to official warnings/alerts
-- Interactive maps of the location
-- Text descriptions/reports
-- Images 
+- Weather display of event
+- Satellite view of event 
 
 
 **Resources:** 
+- Article snapshot
 - QR code
-- 
+- Image
 
 ## Describe three questions that your site will answer
 - How safe is this neighbourhood compared to others?
@@ -215,6 +214,44 @@ BevoGuard promotes civic awareness by making Austin city data transparent, inter
 - Daniel: 12 hours
 - Seher: 12 hours
 - Bethany: 12 hours 
+
+### Actual completion time for each member (hours: int)
+- Gautham:
+- Daniel: 
+- Seher: 
+- Bethany: 15
+
+### Comments
+- N/A
+
+
+# Phase 4
+
+### Git SHA
+- 
+
+### Project leaders (one per phase, pick and describe responsibilities)
+- Daniel
+- 
+
+### Link to GitLab pipelines
+- https://gitlab.com/gautham.saravanan-cs373/cs373-bevoguard/-/pipelines
+
+### Link to website
+- https://bevoguard.me/
+
+### Link to backend API
+- https://api.bevoguard.me/
+
+### Link to API docs
+- https://documenter.getpostman.com/view/48831577/2sB3QFRCmp
+
+
+### Estimated completion time for each member (hours: int)
+- Gautham: 5 hours
+- Daniel: 5 hours
+- Seher:5 hours
+- Bethany: 5 hours 
 
 ### Actual completion time for each member (hours: int)
 - Gautham:

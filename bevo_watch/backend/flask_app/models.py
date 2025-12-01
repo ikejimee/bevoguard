@@ -65,6 +65,7 @@ class Event(db.Model):
     per_page = db.Column(db.Integer)
     report_date = db.Column(db.Date)
     report_time = db.Column(db.Time)
+    location_raw = db.Column(db.String)
 
     # Relationships
     resources = db.relationship('Resource', secondary=resource_event, back_populates='events')
@@ -86,7 +87,8 @@ class Event(db.Model):
             "page": self.page,
             "per_page": self.per_page,
             "report_date": self.report_date.isoformat() if self.report_date else None,
-            "report_time": self.report_time.isoformat() if self.report_time else None
+            "report_time": self.report_time.isoformat() if self.report_time else None,
+            "location_raw": self.location_raw
         }
 
 

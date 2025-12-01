@@ -150,7 +150,9 @@ def seed_events():
                 continue
         return None
 
+
     for e in events:
+        raw = e.get("location")
         event = Event(
         type=e.get("crime_type"),                    # <-- FIXED
         severity=map_severity(e.get("severity")),
@@ -163,13 +165,14 @@ def seed_events():
         report_time=parse_time(e.get("report_time")),
 
         page=e.get("page"),
-        per_page=e.get("per_page")
+        per_page=e.get("per_page"),
+        location_raw = raw
     )
 
         # Link event → location
-        loc_name = e.get("location")
-        if loc_name:
-            loc = Location.query.filter_by(name=loc_name).first()
+       #loc_name = e.get("location")
+        if raw:
+            loc = Location.query.filter_by(name=raw).first()
             if loc:
                 event.location = loc
                 

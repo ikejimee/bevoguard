@@ -70,6 +70,14 @@ function EventDetail() {
       </Container>
     );
 
+  const resolvedLocation =
+    event.location_name ||
+    event.location ||
+    event.address ||
+    event.street ||
+    (locations.length > 0 ? locations[0].name : null) ||
+    "University of Texas at Austin";
+
   return (
     <Container className="mt-4">
       <h2>
@@ -115,8 +123,9 @@ function EventDetail() {
             <Card.Body>
               <Card.Title>☁️ Weather Conditions</Card.Title>
               <WeatherWidget
-                location={event.location_name || "Austin"}
-                date={event.date_to || event.date_from}
+                location={resolvedLocation}
+                date={event.occur_date || event.date || event.report_date}
+                time={event.occur_time || event.time || event.report_time}
               />
             </Card.Body>
           </Card>

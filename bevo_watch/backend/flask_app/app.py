@@ -597,7 +597,7 @@ def global_search():
 # ---- Event Relationships ----
 @api.route("/events/<int:event_id>/locations", methods=["GET"])
 def get_event_locations(event_id):
-    event = Event.query.get(event_id)
+    event = Event.query.options(joinedload(Event.location)).get(event_id)
     if not event:
         return {"error": "Event not found"}, 404
     return {"event_id": event.id, "location": event.location.to_dict() if event.location else None}, 200
@@ -605,7 +605,7 @@ def get_event_locations(event_id):
 
 @api.route("/events/<int:event_id>/resources", methods=["GET"])
 def get_event_resources(event_id):
-    event = Event.query.get(event_id)
+    event = Event.query.options(joinedload(Event.resources)).get(event_id)
     if not event:
         return {"error": "Event not found"}, 404
     return {"event_id": event.id, "resources": [r.to_dict() for r in event.resources]}, 200
@@ -614,7 +614,7 @@ def get_event_resources(event_id):
 # ---- Location Relationships ----
 @api.route("/locations/<int:loc_id>/events", methods=["GET"])
 def get_location_events(loc_id):
-    loc = Location.query.get(loc_id)
+    loc = Location.query.options(joinedload(Location.events)).get(loc_id)
     if not loc:
         return {"error": "Location not found"}, 404
     return {"location_id": loc.id, "events": [e.to_dict() for e in loc.events]}, 200
@@ -622,7 +622,7 @@ def get_location_events(loc_id):
 
 @api.route("/locations/<int:loc_id>/resources", methods=["GET"])
 def get_location_resources(loc_id):
-    loc = Location.query.get(loc_id)
+    loc = Location.query.options(joinedload(Location.resources)).get(loc_id)
     if not loc:
         return {"error": "Location not found"}, 404
     return {"location_id": loc.id, "resources": [r.to_dict() for r in loc.resources]}, 200
@@ -631,18 +631,17 @@ def get_location_resources(loc_id):
 # ---- Resource Relationships ----
 @api.route("/resources/<int:res_id>/events", methods=["GET"])
 def get_resource_events(res_id):
-    res = Resource.query.get(res_id)
+    res = Resource.query.options(joinedload(Resource.events)).get(res_id)
     if not res:
         return {"error": "Resource not found"}, 404
     return {"resource_id": res.id, "events": [e.to_dict() for e in res.events]}, 200
 
 @api.route("/resources/<int:res_id>/locations", methods=["GET"])
 def get_resource_locations(res_id):
-    res = Resource.query.get(res_id)
+    res = Resource.query.options(joinedload(Resource.locations)).get(res_id)
     if not res:
         return {"error": "Resource not found"}, 404
     return {"resource_id": res.id, "locations": [l.to_dict() for l in res.locations]}, 200
-
 
 if __name__ == "__main__":
     with api.app_context():

@@ -524,72 +524,41 @@ def get_resource_filter_options():
 
 
 # ---- Search ----
-
 @api.get("/api/search")
 def global_search():
     q = request.args.get("q", "").strip()
     page, per_page = get_pagination_params()
 
-    # ---- Search EVENTS ----
-    ev_query = Event.query
-    ev_query, ev_fields = apply_search(
-        ev_query, Event, q,
-        fields=["type", "severity", "status"]
-    )
-    ev_total = ev_query.count()
-    ev_items_page = apply_pagination(ev_query, page, per_page)
-    ev_items = [e.to_dict() for e in ev_items_page]
-    ev_high = build_highlights(ev_items_page, q, ev_fields)
+    response = {"sections": {}, "applied": {"q": q, "page": page, "per_page": per_page}}
 
-    # ---- Search LOCATIONS ----
-    loc_query = Location.query
-    loc_query, loc_fields = apply_search(
-        loc_query, Location, q,
-        fields=["name", "risk"]  
-    )
-    loc_total = loc_query.count()
-    loc_items_page = apply_pagination(loc_query, page, per_page)
-    loc_items = [l.to_dict() for l in loc_items_page]
-    loc_high = build_highlights(loc_items_page, q, loc_fields)
-
-    # ---- Search RESOURCES ----
-    res_query = Resource.query
-    res_query, res_fields = apply_search(
-        res_query, Resource, q,
-        fields=["title", "topic", "source"]
-    )
-    res_total = res_query.count()
-    res_items_page = apply_pagination(res_query, page, per_page)
-    res_items = [r.to_dict() for r in res_items_page]
-    res_high = build_highlights(res_items_page, q, res_fields)
-
-    return {
-        "sections": {
-            "events": {
-                "items": ev_items,
-                "total_items": ev_total,
-                "total_pages": (ev_total + per_page - 1) // per_page,
-                "highlights": ev_high
-            },
-            "locations": {
-                "items": loc_items,
-                "total_items": loc_total,
-                "total_pages": (loc_total + per_page - 1) // per_page,
-                "highlights": loc_high
-            },
-            "resources": {
-                "items": res_items,
-                "total_items": res_total,
-                "total_pages": (res_total + per_page - 1) // per_page,
-                "highlights": res_high
+    # Helper function to run a search safely
+    def safe_search(model, fields):
+        try:
+            query = model.query
+            query, applied_fields = apply_search(query, model, q, fields=fields)
+            total = query.count()
+            items_page = apply_pagination(query, page, per_page)
+            items = [item.to_dict() for item in items_page]
+            highlights = build_highlights(items_page, q, applied_fields)
+            return {
+                "items": items,
+                "total_items": total,
+                "total_pages": (total + per_page - 1) // per_page,
+                "highlights": highlights
             }
-        },
-        "applied": {
-            "q": q,
-            "page": page,
-            "per_page": per_page
-        }
-    }, 200
+        except Exception as e:
+            # Log the full traceback to Flask console
+            app.logger.error(f"Search failed for {model.__name__}: {e}")
+            app.logger.error(traceback.format_exc())
+            # Return empty section with error note
+            return {"items": [], "total_items": 0, "total_pages": 0, "highlights": [], "error": str(e)}
+
+    # Run searches
+    response["sections"]["events"] = safe_search(Event, ["type", "severity", "status"])
+    response["sections"]["locations"] = safe_search(Location, ["name", "risk"])
+    response["sections"]["resources"] = safe_search(Resource, ["title", "topic", "source"])
+
+    return response, 200
 
 
 # ---------- RELATIONSHIP ENDPOINTS ----------

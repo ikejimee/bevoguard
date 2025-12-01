@@ -1,0 +1,65 @@
+.viz-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  font-family: sans-serif;
+  color: #222;
+}
+
+.viz-page h1 {
+  text-align: center;
+  margin-bottom: 40px;
+  font-weight: 600;
+  font-size: 32px;
+}
+
+section {
+  margin-bottom: 60px;
+  padding: 25px;
+  border-radius: 10px;
+  background: #f9f9f9;
+  border: 1px solid #ececec;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+section h2 {
+  font-size: 22px;
+  margin-bottom: 20px;
+  font-weight: 500;
+  text-align: center;
+}
+
+svg {
+  display: block;
+  margin: 0 auto;
+  background: white;
+  border-radius: 6px;
+  border: 1px solid #e1e1e1;
+}
+
+.error {
+  color: #c0392b;
+  text-align: center;
+  font-weight: 500;
+  margin-top: 20px;
+}
+
+p {
+  text-align: center;
+  font-size: 15px;
+}
+
+@media (max-width: 600px) {
+  .viz-page {
+    padding: 20px 10px;
+  }
+
+  section {
+    padding: 15px;
+  }
+
+  svg {
+    width: 100% !important;
+    height: auto;
+  }
+}

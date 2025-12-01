@@ -8,6 +8,7 @@
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^13.5.0",
     "bootstrap": "^5.3.8",
+    "d3": "^7.9.0",
     "dotenv": "^17.2.2",
     "leaflet": "^1.9.4",
     "leaflet.heat": "^0.2.0",

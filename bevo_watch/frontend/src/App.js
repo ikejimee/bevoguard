@@ -15,6 +15,9 @@ import ResourcesList from "./pages/Resources/ResourcesList";
 import ResourceDetail from "./pages/Resources/ResourceDetail";
 import About from "./pages/About";
 
+import SearchPage from './pages/SearchPage';
+import Visualizations from './pages/Visualizations/Visualizations';
+import ProviderVisualizations from './pages/Visualizations/ProviderVisualizations';
 
 function App() {
   return (
@@ -94,6 +97,36 @@ function App() {
           element={
             <div className="container mt-4">
               <About />
+            </div>
+          }
+        />
+
+        {/* Search */}
+        <Route
+          path="/search"
+          element={
+            <div className="container mt-4">
+              <SearchPage />
+            </div>
+          }
+        />
+
+        {/* Visualizations */}
+        <Route
+          path="/visualizations"
+          element={
+            <div className="container mt-4">
+              <Visualizations />
+            </div>
+          }
+        />
+
+        {/* Provider Visualizations */}
+        <Route
+          path="/provider-visualizations"
+          element={
+            <div className="container mt-4">
+              <ProviderVisualizations />
             </div>
           }
         />

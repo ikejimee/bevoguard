@@ -203,20 +203,14 @@ def link_resources_to_events_and_locations():
             if event_words & topic_words:
                 link_resource_to_event(resource, event)
 
-         # ---------------------------------------------------------
-        # 2) LINK RESOURCES ↔ LOCATIONS based on topic ↔ location.risk
-        # ---------------------------------------------------------
-        for resource in resources:
-            topic = (resource.topic or "").lower()
-            topic_words = set(topic.split())
 
-            for location in locations:
-                risk_text = (location.risk or "").lower()
-                risk_words = set(risk_text.split())
+        for location in locations:
+            risk_text = (location.risk or "").lower()
+            risk_words = set(risk_text.split())
 
-                # Check if ANY resource topic word appears in ANY location risk word
-                if risk_words & topic_words:
-                    link_resource_to_location(resource, location)
+            # Check if ANY resource topic word appears in ANY location risk word
+            if risk_words & topic_words:
+                link_resource_to_location(resource, location)
             
         """
         # 2) Link resource to locations THROUGH events

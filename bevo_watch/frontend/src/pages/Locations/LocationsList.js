@@ -48,10 +48,26 @@ function LocationsList() {
 
         const res = await fetch(`${baseURL}?${params}`, { signal: abortRef.current.signal });
         if (!res.ok) throw new Error(`Fetch failed ${res.status}`);
-        const data = await res.json();
+        const json = await res.json();
+        const list = json.data || json.items || [];
 
-        setLocations(data.items || []);
-        setPagination(data.pagination || {});
+        const enhanced = await Promise.all(
+          list.map(async (loc) => {
+            try {
+              const eventsRes = await fetch(
+                `https://api.bevoguard.me/locations/${loc.id}/events`
+              );
+              const eventsJson = await eventsRes.json();
+              const events = eventsJson.data || eventsJson.events || [];
+              return { ...loc, _events_count: events.length };
+            } catch (err) {
+              return { ...loc, _events_count: 0 };
+            }
+          })
+        );
+
+        setLocations(enhanced);
+        setPagination(json.pagination || json.meta || {});
       } catch (err) {
         if (err.name === "AbortError") {
         } else {
@@ -135,6 +151,8 @@ function LocationsList() {
                   {loc.city}
                 </Card.Subtitle>
                 <Card.Text>
+                  <strong>Total Incidents:</strong>{" "}{loc._events_count ?? 0}
+                  <br />
                   <strong>Crime Rate:</strong> {loc.crime_rate}
                   <br />
                   <strong>Risk:</strong> {loc.risk}

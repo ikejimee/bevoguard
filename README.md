@@ -65,7 +65,7 @@ BevoGuard promotes civic awareness by making Austin city data transparent, inter
 ## Five Attributes per Model
 **Locations:** 
 - Name
-- Whether the location is on campus or not
+- On-campus indicator
 - Crime rate (how many crimes have happened in this location)
 - Safety score (calculated based on crime-related incidents)
 - Common area risks
@@ -82,7 +82,7 @@ BevoGuard promotes civic awareness by making Austin city data transparent, inter
 - Description
 - Source
 - Topic
-- Publish date
+- Published date
 
 ## Instances of each model must connect to instances of at least two other models
 **Locations:**
@@ -100,10 +100,8 @@ BevoGuard promotes civic awareness by making Austin city data transparent, inter
 
 ## Describe two types of media for each model
 **Location:** 
-- Interactive maps
-- Images
-- Heat Zone maps
-- Tables/Charts/graphs of incidents
+- Heat map
+- Map
 
 **Events:** 
 - URL to official warnings/alerts
@@ -113,8 +111,8 @@ BevoGuard promotes civic awareness by making Austin city data transparent, inter
 
 
 **Resources:** 
-- Linked PDFs/articles
-- Images and videos
+- QR code
+- 
 
 ## Describe three questions that your site will answer
 - How safe is this neighbourhood compared to others?

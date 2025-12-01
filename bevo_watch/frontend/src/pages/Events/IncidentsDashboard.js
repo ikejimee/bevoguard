@@ -1,17 +1,23 @@
 import { useEffect, useState } from "react";
 import { Card, Container, Row, Col, Form, Spinner, Badge } from "react-bootstrap";
 
-const LOCAL_EVENTS = process.env.PUBLIC_URL + "/data/events1.json";
+const API = "https://api.bevoguard.me/events";
 
 // Status mapping
 const STATUS_MAP = {
-  "ACTI": { label: "Active", color: "success" },
-  "INA": { label: "Inactive", color: "secondary" },
-  "INC": { label: "Incident Reported", color: "danger" },
-  "CBA": { label: "Case Being Addressed", color: "warning" },
-  "EXMH": { label: "Emergency Mental Health", color: "warning" },
-  "UNK": { label: "Unknown", color: "secondary" },
-  "DEFAULT": { label: "Unknown", color: "dark" }
+  active: { label: "Active", color: "success" },
+  resolved: { label: "Resolved", color: "secondary" },
+  incident: { label: "Incident", color: "danger" },
+  unknown: { label: "Unknown", color: "dark" }
+};
+
+// Severity mapping (NEW)
+const SEVERITY_MAP = {
+  low: { label: "Low", color: "success" },
+  medium: { label: "Medium", color: "warning" },
+  high: { label: "High", color: "danger" },
+  severe: { label: "Severe", color: "danger" },
+  unknown: { label: "Unknown", color: "secondary" }
 };
 
 export default function IncidentsDashboard() {
@@ -21,273 +27,228 @@ export default function IncidentsDashboard() {
   const [typeFilter, setTypeFilter] = useState("");
   const [severityFilter, setSeverityFilter] = useState("");
   const [neighborhoodFilter, setNeighborhoodFilter] = useState("");
-  const [showSuggestions, setShowSuggestions] = useState(true);
 
-  // ----------------------- LOAD DATA -----------------------
+  // -------------------- FETCH EVENTS --------------------
   useEffect(() => {
     async function load() {
       setLoading(true);
+  
       try {
-        const res = await fetch(LOCAL_EVENTS);
-        const json = await res.json();
-        const list = json || [];
-
-        // Only use the last 30 days
+        let page = 1;
+        let allEvents = [];
+        let done = false;
+  
+        while (!done) {
+          const res = await fetch(`${API}?page=${page}&per_page=50`);
+          const json = await res.json();
+  
+          const items = json.data || json.items || [];
+          if (items.length === 0) break;
+  
+          allEvents = [...allEvents, ...items];
+  
+          if (!json.pagination?.has_next) {
+            done = true;
+          } else {
+            page++;
+          }
+        }
+  
+        // Last 30 days only
         const cutoff = new Date();
         cutoff.setDate(cutoff.getDate() - 30);
-
-        const filtered = list.filter(ev => {
-          if (!ev.report_date) return false;
-          return new Date(ev.report_date) >= cutoff;
+  
+        const recent = allEvents.filter((ev) => {
+          if (!ev.date) return false;
+          return new Date(ev.date) >= cutoff;
         });
-
-        setEvents(filtered);
+  
+        // Fetch locations for each
+        const withLocations = await Promise.all(
+          recent.map(async (ev) => {
+            try {
+              const locRes = await fetch(`${API}/${ev.id}/locations`);
+              const locJson = await locRes.json();
+              const locName = locJson?.locations?.[0]?.name || "Unknown";
+              return { ...ev, location: locName };
+            } catch {
+              return { ...ev, location: "Unknown" };
+            }
+          })
+        );
+  
+        setEvents(withLocations);
       } catch (err) {
-        console.error("Failed loading events", err);
+        console.error("Failed to load events", err);
       } finally {
         setLoading(false);
       }
     }
-
+  
     load();
   }, []);
+  
 
-  // ----------------------- NORMALIZE LOCATIONS -----------------------
-  function normalizeLocation(str) {
-    return str
-      .toLowerCase()
-      .replace(/^\d+\s*/g, "") // remove street number
-      .replace(/street|st|avenue|ave|road|rd|boulevard|blvd|drive|dr|lane|ln|court|ct/gi, "")
-      .replace(/[^a-z0-9 ]/g, "")
-      .trim();
-  }
+  // -------------------- FILTERED LIST --------------------
+  const displayed = events.filter((ev) => {
+    if (typeFilter && ev.type !== typeFilter) return false;
+    if (severityFilter && ev.severity !== severityFilter) return false;
 
-  // Build general area names list
-  const allAreas = [...new Set(
-    events.map(ev => normalizeLocation(ev.location || "")).filter(x => x.length > 0)
-  )];
-
-  // ----------------------- FILTERED EVENTS -----------------------
-  const displayed = events.filter(ev => {
-    if (typeFilter && ev.crime_type !== typeFilter) return false;
-    if (severityFilter && ev.severity !== Number(severityFilter)) return false;
-
-    if (neighborhoodFilter) {
-      const locNorm = normalizeLocation(ev.location || "");
-      const queryNorm = normalizeLocation(neighborhoodFilter);
-      if (!locNorm.includes(queryNorm)) return false;
-    }
+    if (
+      neighborhoodFilter &&
+      !ev.location.toLowerCase().includes(neighborhoodFilter.toLowerCase())
+    )
+      return false;
 
     return true;
   });
 
-  // ----------------------- TOP CRIME TYPES -----------------------
-  function countByType(list) {
-    const map = {};
-    list.forEach(e => {
-      if (!e.crime_type) return;
-      map[e.crime_type] = (map[e.crime_type] || 0) + 1;
-    });
-    return map;
-  }
-
-  const crimeFreqAll = countByType(displayed);
-  const crimeFreqSorted = Object.entries(crimeFreqAll)
+  // -------------------- TOP TYPES --------------------
+  const typeCount = {};
+  displayed.forEach((ev) => {
+    typeCount[ev.type] = (typeCount[ev.type] || 0) + 1;
+  });
+  const topTypes = Object.entries(typeCount)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 3);
 
-  // ----------------------- TIME OF DAY TREND -----------------------
-  function getHour(timeStr) {
-    if (!timeStr || isNaN(Number(timeStr))) return null;
-    return Math.floor(Number(timeStr) / 100);
-  }
-
+  // -------------------- TIME OF DAY --------------------
   const hourCount = {};
-
-  displayed.forEach(ev => {
-    const hr = getHour(ev.report_time);
-    if (hr !== null) {
-      hourCount[hr] = (hourCount[hr] || 0) + 1;
-    }
+  displayed.forEach((ev) => {
+    if (!ev.time) return;
+    const hour = parseInt(ev.time.split(":")[0]);
+    if (!isNaN(hour)) hourCount[hour] = (hourCount[hour] || 0) + 1;
   });
 
-  let peakHour = null;
-  let safeHour = null;
+  const peakHour =
+    Object.keys(hourCount).sort((a, b) => hourCount[b] - hourCount[a])[0] || null;
 
-  let maxCount = -1;
-  let minCount = Infinity;
+  const safeHour =
+    Object.keys(hourCount).sort((a, b) => hourCount[a] - hourCount[b])[0] || null;
 
-  Object.entries(hourCount).forEach(([hour, count]) => {
-    hour = Number(hour);
-    if (count > maxCount) {
-      maxCount = count;
-      peakHour = hour;
-    }
-    if (count < minCount) {
-      minCount = count;
-      safeHour = hour;
-    }
-  });
-
-  function formatHour(h) {
+  const formatHour = (h) => {
     if (h === null) return "N/A";
-    const ampm = h >= 12 ? "PM" : "AM";
     const hr = h % 12 || 12;
-    return `${hr} ${ampm}`;
-  }
-
-  const formattedPeakHour = formatHour(peakHour);
-  const formattedSafeHour = formatHour(safeHour);
-
-  // ----------------------- SUMMARY STATS -----------------------
-  const total = displayed.length;
-
-  const severityCounts = {
-    low: displayed.filter(e => e.severity === 1).length,
-    medium: displayed.filter(e => e.severity === 2).length,
-    high: displayed.filter(e => e.severity === 3).length,
+    return `${hr} ${h >= 12 ? "PM" : "AM"}`;
   };
 
-  const active = displayed.filter(e => e.status === "ACTI").length;
-  const resolved = displayed.filter(e => e.status === "INA").length;
+  // -------------------- SEVERITY COUNTS --------------------
+  const severityCounts = {
+    low: displayed.filter((e) => e.severity === "low").length,
+    medium: displayed.filter((e) => e.severity === "medium").length,
+    high: displayed.filter((e) => e.severity === "high").length
+  };
 
-  // ----------------------- RENDER -----------------------
+  // -------------------- STATUS COUNTS --------------------
+  const active = displayed.filter((e) => e.status === "active").length;
+  const resolved = displayed.filter((e) => e.status === "resolved").length;
+
+  // -------------------- RENDER --------------------
   return (
     <Container className="mt-4">
       <h2 className="mb-3">Incidents Dashboard</h2>
-      <p className="text-muted">See recent incidents and safety trends in your neighborhood.</p>
+      <p className="text-muted">Live data from BevoGuard API</p>
 
       {loading ? (
-        <div className="text-center"><Spinner animation="border" /></div>
+        <div className="text-center">
+          <Spinner animation="border" />
+        </div>
       ) : (
         <>
-          {/* SUMMARY CARDS */}
+          {/* SUMMARY ROW */}
           <Row className="mb-4">
-            <CardSummary title="Total (Last 30 Days)" value={total} />
-
-            <CardSummary
-              title="Most Common Type"
-              value={crimeFreqSorted[0] ? crimeFreqSorted[0][0] : "N/A"}
-            />
-
+            <CardSummary title="Total (Last 30 Days)" value={displayed.length} />
+            <CardSummary title="Most Common Type" value={topTypes[0]?.[0] || "N/A"} />
             <CardSeverity severityCounts={severityCounts} />
             <CardStatus active={active} resolved={resolved} />
           </Row>
 
-          {/* SAFETY TRENDS */}
+          {/* TRENDS */}
           <Row className="mb-4">
             <Col md={4}>
               <Card className="p-3 text-center shadow-sm">
                 <h5>Peak Crime Hour</h5>
-                <h6 className="text-danger">{formattedPeakHour}</h6>
+                <h6 className="text-danger">{formatHour(peakHour)}</h6>
 
                 <h5 className="mt-3">Safest Hour</h5>
-                <h6 className="text-success">{formattedSafeHour}</h6>
+                <h6 className="text-success">{formatHour(safeHour)}</h6>
               </Card>
             </Col>
 
             <Col md={4}>
               <Card className="p-3 text-center shadow-sm">
                 <h5>Top Crime Types</h5>
-                {crimeFreqSorted.length === 0 ? (
-                  <div>No data</div>
-                ) : (
-                  crimeFreqSorted.map(([type, count], idx) => (
-                    <div key={idx}>
-                      <strong>{idx + 1}.</strong> {type} ({count})
-                    </div>
-                  ))
-                )}
+                {topTypes.map(([t, c], i) => (
+                  <div key={i}>
+                    <strong>{i + 1}.</strong> {t} ({c})
+                  </div>
+                ))}
               </Card>
             </Col>
           </Row>
 
           {/* FILTERS */}
-          <Row className="mb-3 position-relative">
-            {/* Neighborhood Search */}
-            <Col md={4} className="position-relative">
+          <Row className="mb-3">
+            <Col md={4}>
               <Form.Control
-                type="text"
-                placeholder="Search by area (e.g., Guadalupe, Red River)"
+                placeholder="Search by neighborhood"
                 value={neighborhoodFilter}
-                onChange={(e) => {
-                  setNeighborhoodFilter(e.target.value);
-                  setShowSuggestions(true);
-                }}
-                autoComplete="off"
+                onChange={(e) => setNeighborhoodFilter(e.target.value)}
               />
-
-              {neighborhoodFilter && showSuggestions && (
-                <div
-                  className="border rounded bg-white position-absolute mt-1 w-100 shadow-sm"
-                  style={{ zIndex: 9999, maxHeight: "200px", overflowY: "auto" }}
-                >
-                  {allAreas
-                    .filter(area =>
-                      area.includes(normalizeLocation(neighborhoodFilter))
-                    )
-                    .slice(0, 10)
-                    .map((area, idx) => (
-                      <div
-                        key={idx}
-                        className="p-2"
-                        style={{ cursor: "pointer" }}
-                        onClick={() => {
-                          setNeighborhoodFilter(area);
-                          setShowSuggestions(false);
-                        }}
-                      >
-                        {area.toUpperCase()}
-                      </div>
-                    ))}
-                </div>
-              )}
             </Col>
 
-            {/* Crime Type Filter */}
             <Col md={4}>
-              <Form.Select
-                value={typeFilter}
-                onChange={(e) => setTypeFilter(e.target.value)}
-              >
-                <option value="">Filter by Crime Type</option>
-                {[...new Set(events.map(e => e.crime_type))].map(t => (
-                  <option key={t} value={t}>{t}</option>
+              <Form.Select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)}>
+                <option value="">All Types</option>
+                {[...new Set(events.map((e) => e.type))].map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
                 ))}
               </Form.Select>
             </Col>
 
-            {/* Severity Filter */}
             <Col md={4}>
               <Form.Select
                 value={severityFilter}
                 onChange={(e) => setSeverityFilter(e.target.value)}
               >
-                <option value="">Filter by Severity</option>
-                <option value="1">Low (1)</option>
-                <option value="2">Medium (2)</option>
-                <option value="3">High (3)</option>
+                <option value="">Severity</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
               </Form.Select>
             </Col>
           </Row>
 
           {/* EVENT CARDS */}
           <Row xs={1} sm={2} md={3} lg={3} className="g-4">
-            {displayed.map(ev => {
-              const statusInfo = STATUS_MAP[ev.status] || STATUS_MAP["DEFAULT"];
+            {displayed.map((ev) => {
+              const statusInfo = STATUS_MAP[ev.status] || STATUS_MAP["unknown"];
+              const severityInfo = SEVERITY_MAP[ev.severity] || SEVERITY_MAP["unknown"];
+
               return (
-                <Col key={ev.incident_number}>
+                <Col key={ev.id}>
                   <Card className="p-3 shadow-sm">
-                    <h5>{ev.crime_type}</h5>
+                    <h5>{ev.type}</h5>
+
+                    <div>
+                      <strong>Date:</strong> {ev.date}
+                    </div>
+
+                    <div>
+                      <strong>Location:</strong> {ev.location}
+                    </div>
+
+                    <div>
+                      <strong>Severity:</strong>{" "}
+                      <Badge bg={severityInfo.color}>{severityInfo.label}</Badge>
+                    </div>
 
                     <div>
                       <strong>Status:</strong>{" "}
                       <Badge bg={statusInfo.color}>{statusInfo.label}</Badge>
                     </div>
-
-                    <div><strong>Severity:</strong> {ev.severity}</div>
-                    <div><strong>Date:</strong> {ev.report_date}</div>
-                    <div><strong>Location:</strong> {ev.location || "Unknown"}</div>
                   </Card>
                 </Col>
               );
@@ -299,7 +260,7 @@ export default function IncidentsDashboard() {
   );
 }
 
-/* -------------------- REUSABLE COMPONENTS -------------------- */
+/* -------------------- SMALL COMPONENTS -------------------- */
 
 function CardSummary({ title, value }) {
   return (

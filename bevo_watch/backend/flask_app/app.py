@@ -5,7 +5,7 @@ from flask_sqlalchemy import SQLAlchemy
 from flask_cors import CORS
 from dotenv import load_dotenv
 from flask_app.utils_search import apply_search, build_highlights
-from sqlalchemy import or_
+from sqlalchemy import or_, func
 
 
 try:
@@ -243,8 +243,32 @@ def apply_sort(query: Query, params_to_sort: str|None, sort_map: dict) -> tuple[
         
     return query, params_to_sort
                 
-        
-        
+# Helper method to retrieve all distinct values for a given column
+def distinct_values(column):
+    """
+    Returns a list of distinct values for the specified column
+    Used to populate dropdown filters
+    """
+    rows = (db.session.query(column).filter(column.isnot(None)).distinct().order_by(column).all())
+    
+    return [val for (val,) in rows if str(val).strip() != ""]
+
+def distinct_risk_values():
+    """
+    Special handling for Location.risk to split comma-separated risks
+    and return distinct individual risk strings.
+    """
+    rows = (db.session.query(Location.risk).filter(Location.risk.isnot(None)).distinct().all())
+    
+    risk_set = set()
+    for (risk_str,) in rows:
+        if not risk_str:
+            continue 
+        parts = [part.strip() for part in risk_str.split(",") if part.strip()]
+        for p in parts:
+            risk_set.add(p.lower())
+    
+    return sorted(risk_set)
         
         
 
@@ -453,6 +477,53 @@ def get_resource_by_id(id):
         data["locations"] = [loc.to_dict() for loc in resource_item.locations]
 
     return {"data": data}, 200
+
+
+# ---- Filter ----
+
+@api.get("/filters/locations")
+def get_location_filter_options():
+    """
+    Returns distinct values for dropdowns on the Locations page.
+    - risk: distinct Location.risk strings (e.g., 'theft', 'assault')
+    - on_campus: fixed boolean choices (string form) for the dropdown
+    """
+    risks = distinct_risk_values()
+    
+    return {
+        "risk": risks,
+        "on_campus": ["true", "false"]
+    }, 200
+
+@api.get("/filters/events")
+def get_event_filter_options():
+    """
+    Returns distinct values for dropdowns on the Events page.
+    - type: distinct Event.type values
+    - status: distinct Event.status values
+    """
+    types = distinct_values(Event.type)
+    statuses = distinct_values(Event.status)
+    
+    return {
+        "type": types,
+        "status": statuses
+    }, 200
+    
+
+@api.get("/filters/resources")
+def get_resource_filter_options():
+    sources = distinct_values(Resource.source)
+    topics = distinct_values(Resource.topic)
+    
+    return {
+        "source": sources,
+        "topic": topics
+    }, 200
+    
+
+
+# ---- Search ----
 
 @api.get("/api/search")
 def global_search():

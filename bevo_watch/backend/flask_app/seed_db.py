@@ -169,28 +169,15 @@ def seed_events():
         # Link event → location
         loc_name = e.get("location")
         if loc_name:
-            clean_name = loc_name.strip()
-            loc = Location.query.filter(Location.name.ilike(clean_name)).first()
-            
-            if loc:
-                event.location = loc
-                count_linked += 1
-            else:
-                # Optional: Print what failed to match for debugging
-                print(f"Warning: Could not find location '{clean_name}' for event {event.type}")
-                pass
-            
-            
-            """
             loc = Location.query.filter_by(name=loc_name).first()
             if loc:
                 event.location = loc
-            """
+                
 
         db.session.add(event)
 
     db.session.commit()
-    print(f"Inserted {len(events)} events and linked {count_linked} to locations")
+    print(f"Inserted {len(events)} events and linked them to locations")
      
 def link_resources_to_events_and_locations():
     print("Linking resources to events & locations...")
@@ -198,32 +185,12 @@ def link_resources_to_events_and_locations():
     resources = Resource.query.all()
     events = Event.query.all()
 
-    # Only fetch events that actually have a type
-    valid_events = [e for e in events if e.type]
-    links_created = 0
-
     for resource in resources:
-        res_text = f"{resource.title} {resource.topic or ''}".lower()
-        res_keywords = set(re.findall(r"\w+", res_text))
-        #topic = (resource.topic or "").lower()
-        #topic_words = set(topic.split())
+        topic = (resource.topic or "").lower()
+        topic_words = set(topic.split())
 
         # 1) Link resource to events (topic must contain event type)
-        for event in valid_events:
-            event_type_str = event.type.lower()
-            event_words = set(re.findall(r"\w+", event_type_str))
-            match_found = False
-            if event_words & res_keywords:
-                match_found = True
-            if (resource.topic and resource.topic.lower() in event_type_str):
-                match_found = True
-            if match_found:
-                link_resource_to_event(resource, event)
-                links_created += 1
-            if event.location:
-                link_resource_to_location(resource, event.location)
-
-            """
+        for event in events:
             if not event.type:
                 continue
 
@@ -231,14 +198,14 @@ def link_resources_to_events_and_locations():
 
             if event_words & topic_words:
                 link_resource_to_event(resource, event)
-            
+        
         # 2) Link resource to locations THROUGH events
         for event in resource.events:
             if event.location:
                 link_resource_to_location(resource, event.location)
-            """
+
     db.session.commit()
-    print("Completed: Created {links_created} Resource-Event links (and associated Location links).")
+    print("Completed: Resource ↔ Event ↔ Location links built successfully.")
 
 
 

@@ -17,12 +17,6 @@ resource_location = db.Table(
     db.Column('location_id', db.Integer, db.ForeignKey('locations.id'), primary_key=True)
 )
 
-# Many-to-many: Events <-> Locations
-event_location = db.Table(
-    'event_location',
-    db.Column('event_id', db.Integer, db.ForeignKey('events.id'), primary_key=True),
-    db.Column('location_id', db.Integer, db.ForeignKey('locations.id'), primary_key=True)
-)
 
 
 class Resource(db.Model):
@@ -74,7 +68,9 @@ class Event(db.Model):
 
     # Relationships
     resources = db.relationship('Resource', secondary=resource_event, back_populates='events')
-    locations = db.relationship('Location', secondary=event_location, back_populates='events')
+    location_id = db.Column(db.Integer, db.ForeignKey('locations.id'))
+    location = db.relationship("Location", back_populates="events")
+
 
     def __repr__(self):
         return f"<Event {self.type} - {self.date}>"
@@ -101,7 +97,7 @@ class Location(db.Model):
     name = db.Column(db.String(255), nullable=False)
     safety_score = db.Column(db.Integer)
     on_campus = db.Column(db.Boolean)
-    risk = db.Column(db.String(255))
+    risk = db.Column(db.String(2000))
     crime_rate = db.Column(db.Integer)
     limit = db.Column(db.Integer)
     page = db.Column(db.Integer)
@@ -109,7 +105,7 @@ class Location(db.Model):
     
     
     # Relationships
-    events = db.relationship('Event', secondary=event_location, back_populates='locations')
+    events = db.relationship("Event", back_populates="location")
     resources = db.relationship('Resource', secondary=resource_location, back_populates='locations')
 
     def __repr__(self):
@@ -129,10 +125,6 @@ class Location(db.Model):
         }
 
 # ---------- LINKING HELPERS ----------
-def link_event_to_location(event, location):
-    if location not in event.locations:
-        event.locations.append(location)
-
 def link_resource_to_event(resource, event):
     if event not in resource.events:
         resource.events.append(event)

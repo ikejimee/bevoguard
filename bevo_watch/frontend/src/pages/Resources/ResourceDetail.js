@@ -69,16 +69,24 @@ function ResourceDetail() {
 
   return (
     <Container className="mt-4">
-      <h2>Resource: {resource.title}</h2>
+      <h2>
+        Resource #{resource.id} — {resource.title}
+      </h2>
       <p><strong>Topic:</strong> {resource.topic || "N/A"}</p>
-      <p><strong>Type:</strong> {resource.type || "N/A"}</p>
       <p><strong>Source:</strong> {resource.source || "N/A"}</p>
       <p>
-        <strong>Published:</strong>{" "}
+        <strong>Published Date:</strong>{" "}
         {resource.published
           ? new Date(resource.published).toLocaleDateString()
           : "N/A"}
       </p>
+      <p>
+        <strong>Published time:</strong>{" "}
+        {resource.published
+          ? new Date(resource.published).toLocaleTimeString()
+          : "N/A"}
+      </p>
+      <p><strong>Description:</strong> {resource.description || "N/A"}</p>
 
       {/* RESOURCE MEDIA SECTION */}
       <h4 style={{ marginTop: "2rem" }}>Resource Media</h4>

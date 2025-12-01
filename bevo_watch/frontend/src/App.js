@@ -9,7 +9,7 @@ import LocationDetail from "./pages/Locations/LocationDetail";
 // Event pages
 import EventsList from "./pages/Events/EventsList";
 import EventDetail from "./pages/Events/EventDetail";
-
+import IncidentsDashboard from "./pages/Events/IncidentsDashboard";
 // Resource pages
 import ResourcesList from "./pages/Resources/ResourcesList";
 import ResourceDetail from "./pages/Resources/ResourceDetail";
@@ -74,6 +74,16 @@ function App() {
           element={
             <div className="container mt-4">
               <ResourceDetail />
+            </div>
+          }
+        />
+
+        {/* Incident Dashboard*/}
+        <Route
+          path="/dashboard"
+          element={
+            <div className="container mt-4">
+              <IncidentsDashboard />
             </div>
           }
         />

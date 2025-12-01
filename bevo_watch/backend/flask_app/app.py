@@ -73,7 +73,8 @@ CORS(api, resources={r"/*": {"origins": "*"}})
 
 
 #api.config["SQLALCHEMY_DATABASE_URI"] = 'sqlite:///local.db'
-api.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{DB_PATH}"
+#api.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{DB_PATH}"
+api.config["SQLALCHEMY_DATABASE_URI"] = _compute_database_uri()
 api.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 # bind db to the API
@@ -192,7 +193,7 @@ def apply_filters(query: Query, args, filter_map: dict) -> tuple[Query, dict]:
                 continue
             query = query.filter(column == bool_value)
         else:
-            query = query.filter(column == value) # exact match filter
+            query = query.filter(column.ilike(f"%{value}%"))
              
         applied[name] = value # record applied filter
         
@@ -364,8 +365,8 @@ def get_event_by_id(event_id):
     includes = _parse_include()
 
     query = Event.query
-    if "locations" in includes:
-        query = query.options(joinedload(Event.locations))
+    if "location" in includes:
+        query = query.options(joinedload(Event.location))
     if "resources" in includes:
         query = query.options(joinedload(Event.resources))
 
@@ -375,8 +376,9 @@ def get_event_by_id(event_id):
 
     data = event_item.to_dict()
 
-    if "locations" in includes:
-        data["locations"] = [loc.to_dict() for loc in event_item.locations]
+    data["location"] = (
+    event_item.location.to_dict() if event_item.location else None
+    )
     if "resources" in includes:
         data["resources"] = [res.to_dict() for res in event_item.resources]
 
@@ -527,7 +529,7 @@ def get_event_locations(event_id):
     event = Event.query.get(event_id)
     if not event:
         return {"error": "Event not found"}, 404
-    return {"event_id": event.id, "locations": [l.to_dict() for l in event.locations]}, 200
+    return {"event_id": event.id, "location": event.location.to_dict() if event.location else None}, 200
 
 
 @api.route("/events/<int:event_id>/resources", methods=["GET"])

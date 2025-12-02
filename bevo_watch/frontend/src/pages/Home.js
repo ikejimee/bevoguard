@@ -1,6 +1,6 @@
 import React from "react";
 import { Row, Col, Button, Card } from "react-bootstrap";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import "../styles/Home.css";
 
 function Home() {

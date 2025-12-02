@@ -1,6 +1,6 @@
 import React from "react";
 import { Row, Col, Button, Card } from "react-bootstrap";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import "../styles/Home.css";
 
 function Home() {
@@ -10,9 +10,8 @@ function Home() {
         <div className="title">
           <h1 className="display-4 fw-bold mb-4">Welcome to BevoGuard</h1>
           <p className="lead mb-5">
-            BevoGuard helps new Texas residents — from students to seniors —
-            understand safety in their neighborhoods. Explore real-time events,
-            safety resources, and local area insights all in one place.
+            BevoGuard helps new Austin residents — from students to seniors — understand safety in their nearby locations. Explore real-time events, safety resources, and local area insights all in one place.
+
           </p>
         </div>
 

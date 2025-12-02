@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useParams, Link } from "react-router";
+import { useParams, Link } from "react-router-dom";
 import { Container, Spinner, Alert } from "react-bootstrap";
 import ResourcesMedia from "../../components/ResourcesMedia";
 
@@ -72,8 +72,12 @@ function ResourceDetail() {
       <h2>
         Resource #{resource.id} — {resource.title}
       </h2>
-      <p><strong>Topic:</strong> {resource.topic || "N/A"}</p>
-      <p><strong>Source:</strong> {resource.source || "N/A"}</p>
+      <p>
+        <strong>Topic:</strong> {resource.topic || "N/A"}
+      </p>
+      <p>
+        <strong>Source:</strong> {resource.source || "N/A"}
+      </p>
       <p>
         <strong>Published Date:</strong>{" "}
         {resource.published
@@ -86,7 +90,9 @@ function ResourceDetail() {
           ? new Date(resource.published).toLocaleTimeString()
           : "N/A"}
       </p>
-      <p><strong>Description:</strong> {resource.description || "N/A"}</p>
+      <p>
+        <strong>Description:</strong> {resource.description || "N/A"}
+      </p>
 
       {/* RESOURCE MEDIA SECTION */}
       <h4 style={{ marginTop: "2rem" }}>Resource Media</h4>
@@ -96,33 +102,77 @@ function ResourceDetail() {
       </p>
       <ResourcesMedia />
 
-      <h4 style={{ marginTop: "2rem" }}>Connections</h4>
+      {/* CONNECTIONS */}
+      <h3 className="mt-5">Connections</h3>
 
-      <h5>Related Events</h5>
-      {events.length ? (
-        <ul>
-          {events.map((event) => (
-            <li key={event.id}>
-              <Link to={`/events/${event.id}`}>{event.type} — #{event.id}</Link>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p>No related events found.</p>
+      {/* Related Events */}
+      <h4 className="mt-4">Related Events</h4>
+      {events.length === 0 && (
+        <p className="text-muted">No related events found for this resource.</p>
       )}
 
-      <h5>Related Locations</h5>
-      {locations.length ? (
-        <ul>
-          {locations.map((loc) => (
-            <li key={loc.id}>
-              <Link to={`/locations/${loc.id}`}>{loc.name}</Link>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p>No related locations found.</p>
+      {events.length > 0 &&
+        events.slice(0, 10).map((ev) => (
+          <div key={ev.id} className="card mb-3 shadow-sm">
+            <div className="card-body">
+              <div className="d-flex justify-content-between">
+                <div>
+                  <h5 className="mb-1">{ev.type}</h5>
+                  <small className="text-muted">
+                    Reported {ev.report_date} at {ev.report_time}
+                  </small>
+                </div>
+
+                <span
+                  className={`badge bg-${
+                    ev.severity === "high"
+                      ? "danger"
+                      : ev.severity === "medium"
+                      ? "warning"
+                      : "success"
+                  }`}
+                  style={{ height: "fit-content" }}
+                >
+                  {ev.severity}
+                </span>
+              </div>
+
+              <Link
+                to={`/events/${ev.id}`}
+                className="btn btn-primary btn-sm mt-3"
+              >
+                View Event
+              </Link>
+            </div>
+          </div>
+        ))}
+
+      {/* Related Locations */}
+      <h4 className="mt-5">Related Locations</h4>
+      {locations.length === 0 && (
+        <p className="text-muted">
+          No related locations found for this resource.
+        </p>
       )}
+
+      {locations.length > 0 &&
+        locations.slice(0, 10).map((loc) => (
+          <div key={loc.id} className="card mb-3 shadow-sm">
+            <div className="card-body">
+              <h5 className="mb-1">{loc.name}</h5>
+              <p className="text-muted mb-2">
+                {loc.address || "No address available"}
+              </p>
+
+              <Link
+                to={`/locations/${loc.id}`}
+                className="btn btn-secondary btn-sm"
+              >
+                View Location
+              </Link>
+            </div>
+          </div>
+        ))}
 
       <Link to="/resources" className="btn btn-secondary mt-4">
         ← Back to all resources

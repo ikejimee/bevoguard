@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router";
+import { useParams, Link } from "react-router-dom";
 import { Container, Spinner, Alert, Row, Col, Card } from "react-bootstrap";
 import SatelliteImageView from "../../components/SatelliteImageView";
 import WeatherWidget from "../../components/WeatherWidget";
@@ -34,7 +34,8 @@ function EventDetail() {
         const locRes = await fetch(`${eventURL}/${id}/locations`);
         if (locRes.ok) {
           const locData = await locRes.json();
-          setLocations(locData.locations || []);
+          // Set the single location object
+          setLocations(locData.location ? [locData.location] : []);
         }
       } catch (err) {
         setError(err.message);
@@ -81,13 +82,16 @@ function EventDetail() {
   return (
     <Container className="mt-4">
       <h2>
-        Event #{event.id} — {event.type}
+        Event #{event.id} — {event.type} at {event.location_raw}, {event.date}
       </h2>
       <p>
         <strong>Time:</strong> {event.time || "N/A"}
       </p>
       <p>
         <strong>Date:</strong> {event.date || "N/A"}
+      </p>
+      <p>
+        <strong>Location:</strong> {event.location_raw || "N/A"}
       </p>
       <p>
         <strong>Severity:</strong> {event.severity || "N/A"}
@@ -134,31 +138,77 @@ function EventDetail() {
 
       <h4 style={{ marginTop: "2rem" }}>Connections</h4>
 
-      <h5>Related Resources</h5>
-      {resources.length ? (
-        <ul>
-          {resources.map((res) => (
-            <li key={res.id}>
-              <Link to={`/resources/${res.id}`}>{res.name}</Link>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p>No related resources found.</p>
+      {/* Related Resources */}
+      <h5 className="mt-3">Related Resources</h5>
+
+      {resources.length === 0 && (
+        <p className="text-muted">No related resources found for this event.</p>
       )}
 
-      <h5>Related Locations</h5>
-      {locations.length ? (
-        <ul>
-          {locations.map((loc) => (
-            <li key={loc.id}>
-              <Link to={`/locations/${loc.id}`}>{loc.name}</Link>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p>No related locations found.</p>
+      <Row className="mt-2">
+        {resources.slice(0, 8).map((r) => (
+          <Col md={6} key={r.id} className="mb-3">
+            <Card className="shadow-sm h-100">
+              <Card.Body>
+                <Card.Title style={{ fontSize: "1.05rem" }}>
+                  {r.title || "Untitled Resource"}
+                </Card.Title>
+
+                <Card.Subtitle className="text-muted mb-2">
+                  {r.source || "Unknown source"}
+                </Card.Subtitle>
+
+                <Card.Text style={{ fontSize: "0.9rem" }}>
+                  {(r.description || "").slice(0, 140)}...
+                </Card.Text>
+
+                <Link
+                  to={`/resources/${r.id}`}
+                  className="btn btn-primary btn-sm"
+                >
+                  View Resource
+                </Link>
+              </Card.Body>
+            </Card>
+          </Col>
+        ))}
+      </Row>
+
+      <h5 className="mt-3">Related Locations</h5>
+
+      {locations.length === 0 && (
+        <p className="text-muted">No related locations found for this event.</p>
       )}
+
+      <Row className="mt-2">
+        {locations.map((loc) => (
+          <Col md={6} key={loc.id} className="mb-3">
+            <Card className="shadow-sm h-100">
+              <Card.Body>
+                <Card.Title style={{ fontSize: "1.05rem" }}>
+                  {loc.name || "Unnamed Location"}
+                </Card.Title>
+
+                <Card.Subtitle className="text-muted mb-2">
+                  {loc.risk || "No risk info"}
+                </Card.Subtitle>
+
+                <Card.Text style={{ fontSize: "0.9rem" }}>
+                  Crime Rate: {loc.crime_rate ?? "N/A"}, Safety Score:{" "}
+                  {loc.safety_score ?? "N/A"}
+                </Card.Text>
+
+                <Link
+                  to={`/locations/${loc.id}`}
+                  className="btn btn-primary btn-sm"
+                >
+                  View Location
+                </Link>
+              </Card.Body>
+            </Card>
+          </Col>
+        ))}
+      </Row>
 
       <Link to="/events" className="btn btn-secondary mb-4">
         ← Back to all events

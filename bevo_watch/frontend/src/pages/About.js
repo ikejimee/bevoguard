@@ -77,84 +77,85 @@ function About() {
       try {
         const PROJECT_ID = process.env.REACT_APP_PROJECT_ID || "76036099";
         const TOKEN = process.env.REACT_APP_GITLAB_TOKEN;
-  
+
         const headers = {
           Accept: "application/json",
           ...(TOKEN && { "PRIVATE-TOKEN": TOKEN }),
         };
-  
+
         // helper to fetch all pages from GitLab
         async function fetchAllPages(url) {
           let page = 1;
           const results = [];
-  
+
           while (true) {
             const response = await fetch(`${url}&page=${page}`, { headers });
             const data = await response.json();
-  
+
             if (!data.length) break; // stop when no more data
             results.push(...data);
             page++;
           }
-  
+
           return results;
         }
-  
+
         const updated = Object.fromEntries(
           Object.entries(memberStats).map(([name, data]) => [
             name,
-            { ...data, commits: 0, issues: 0 }
+            { ...data, commits: 0, issues: 0 },
           ])
         );
-  
+
         // 🔹 Fetch ALL commits across pages
         const commitsData = await fetchAllPages(
           `https://gitlab.com/api/v4/projects/${PROJECT_ID}/repository/commits?per_page=100`
         );
 
-  
         // reset commit counts
         for (const name in updated) updated[name].commits = 0;
-  
+
         // count commits per member (better name matching)
         for (const commit of commitsData) {
           const authorName = (commit.author_name || "").toLowerCase().trim();
           const authorEmail = (commit.author_email || "").toLowerCase().trim();
-  
+
           for (const name in updated) {
             const authorKeys = Array.isArray(updated[name].gitlabAuthor)
-            ? updated[name].gitlabAuthor.map(k => k.toLowerCase().trim())
-            : [updated[name].gitlabAuthor.toLowerCase().trim()];
+              ? updated[name].gitlabAuthor.map((k) => k.toLowerCase().trim())
+              : [updated[name].gitlabAuthor.toLowerCase().trim()];
             const usernameKey = updated[name].username.toLowerCase().trim();
-  
+
             if (
               authorKeys.includes(authorName) ||
-              authorKeys.some(k => authorName.includes(k)) ||
+              authorKeys.some((k) => authorName.includes(k)) ||
               authorEmail.includes(usernameKey)
             ) {
               updated[name].commits++;
             }
           }
         }
-  
+
         // 🔹 Fetch ALL issues across pages
         const issuesData = await fetchAllPages(
           `https://gitlab.com/api/v4/projects/${PROJECT_ID}/issues?per_page=100`
         );
-  
+
         // reset issue counts
         for (const name in updated) updated[name].issues = 0;
-  
+
         // count issues by author username
         for (const issue of issuesData) {
-          const issueAuthor = (issue.author?.username || "").toLowerCase().trim();
+          const issueAuthor = (issue.author?.username || "")
+            .toLowerCase()
+            .trim();
           for (const name in updated) {
             if (issueAuthor === updated[name].username.toLowerCase().trim()) {
               updated[name].issues++;
             }
           }
         }
-        
+
         const mergeRequests = await fetchAllPages(
           `https://gitlab.com/api/v4/projects/${PROJECT_ID}/merge_requests?per_page=100`
         );
@@ -166,7 +167,7 @@ function About() {
         });
 
         setMemberStats(updated);
-  
+
         console.log("✅ Final member stats:", updated);
         console.log(`Total commits fetched: ${commitsData.length}`);
         console.log(`Total issues fetched: ${issuesData.length}`);
@@ -174,21 +175,24 @@ function About() {
         console.error("❌ Error fetching GitLab stats:", error);
       }
     }
-  
+
     fetchStats();
-  }, []);  
+  }, []);
 
   return (
     <div className="container mt-4" style={{ paddingBottom: "50px" }}>
       <h2>About BevoGuard</h2>
       <p>
-        BevoGuard is a web application designed to help new Texas residents like
-        students new to a city or elderly populations to track and understand
-        safety issues in their neighborhoods. By combining official city
-        incident data, alerts, and curated safety resources, BevoGuard provides
-        a centralized, accessible platform. Users can stay informed about
-        events, access safety guides, and explore locations with safety scores
-        to make informed decisions.
+        BevoGuard is a web application designed to help new Austin residents -
+        such as UT students unfamiliar with the city or elderly community
+        members - better understand safety conditions in their neighborhoods. By
+        combining official Austin incident data, real-time alerts, and curated
+        news articles related to local safety, BevoGuard provides a centralized
+        and accessible platform for staying informed. Users can track recent
+        events across the city, view neighbourhood-level safety scores, and
+        explore news resources that provide context and updates, helping them
+        make more confident and informed decisions about where they live, study,
+        and travel.
       </p>
       <a
         href="https://gitlab.com/DanielNguyen5/cs373-fall-2025-55090_04"
@@ -255,15 +259,13 @@ function About() {
       <h4>Models & Attributes</h4>
       <ul>
         <li>
-          <strong>Location:</strong> Name, Type (street/neighborhood),
-          Latitude/Longitude, Safety score, Common area risks
+          <strong>Location:</strong> Name, Safety score, On-campus indicator, Crime rate, Common area risks
         </li>
         <li>
-          <strong>Event:</strong> Type of event, Date/Time, Location, Severity
-          level, Status
+          <strong>Event:</strong> Severity level, Status, Occurrence date/time, Reported date/time, Crime type
         </li>
         <li>
-          <strong>Resource:</strong> Title, Type, Source, Topics, Last updated
+          <strong>Resource:</strong> Title, Topic, Source, Description, Published date
         </li>
       </ul>
 
@@ -274,32 +276,30 @@ function About() {
           visible when datasets are analyzed separately. For example, linking
           resources, events, and locations can reveal patterns of activity or
           risk hotspots that inform better decision-making. This approach
-          transforms raw information into actionable insights,
-          highlighting relationships and trends that might otherwise go
-          unnoticed.
+          transforms raw information into actionable insights, highlighting
+          relationships and trends that might otherwise go unnoticed.
         </li>
       </ul>
       <h4>Connections Between Models</h4>
       <ul>
-        <li>Locations suggest resources based on common risks</li>
+        <li>Locations suggest news resources based on the most common risks</li>
         <li>
-          Events occur at specific locations and link to relevant resources
+          Events occur at specific locations and link to relevant news resources about the same incident type
         </li>
         <li>
-          Resources are linked to events and locations to guide preparedness
+          Resources are linked to events and locations to view ongoing or recent similar events in the news
         </li>
       </ul>
 
       <h4>Media Types per Model</h4>
       <ul>
         <li>
-          Location: Interactive maps, heat zone maps, charts/tables of incidents
+          Location: Interactive map, Heat map
         </li>
         <li>
-          Event: Interactive maps, text descriptions/reports, URLs to official
-          alerts
+          Event: Weather display of event, Satellite view of event
         </li>
-        <li>Resource: Linked PDFs/articles, images, videos</li>
+        <li>Resource: Article snapshot, QR code, images</li>
       </ul>
 
       <h4>Data Sources</h4>
@@ -474,10 +474,10 @@ function About() {
 
       <h4>Key Questions BevoGuard Answers</h4>
       <ul>
-        <li>How safe is this neighborhood compared to others?</li>
-        <li>What incidents have recently occurred near me?</li>
+        <li>How safe is this neighbourhood compared to others?</li>
+        <li>What safety-related incidents have recently occurred near me in Austin?</li>
         <li>
-          What resources can help me prepare for or respond to these risks?
+          What news coverage exists about ongoing incidents or risks in my area?
         </li>
       </ul>
 
@@ -499,7 +499,7 @@ function About() {
         ))}
       </Row>
 
-      <h3 >Project Statistics</h3>
+      <h3>Project Statistics</h3>
       <Row>
         <Col md={4}>
           <Card className="p-4 shadow-sm">

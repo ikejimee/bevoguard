@@ -192,6 +192,8 @@ def apply_filters(query: Query, args, filter_map: dict) -> tuple[Query, dict]:
             else: # invalid boolean value, skip
                 continue
             query = query.filter(column == bool_value)
+        elif name == "status":
+            query = query.filter(func.lower(column) == value.lower())
         else:
             query = query.filter(column.ilike(f"%{value}%"))
              

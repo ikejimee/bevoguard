@@ -150,9 +150,12 @@ export default function IncidentsDashboard() {
       <p className="text-muted">Live data from BevoGuard API</p>
 
       {loading ? (
-        <div className="text-center">
-          <Spinner animation="border" />
-        </div>
+        <div className="text-center py-5" style={{ paddingTop: "120px" }}>
+          <Spinner animation="border" variant="primary" />
+          <div style={{ marginTop: "15px", fontSize: "1.2rem", color: "#555" }}>
+            Fetching live incident data…
+          </div>
+      </div>
       ) : (
         <>
           {/* SUMMARY ROW */}

@@ -7,7 +7,7 @@ const API_FOODBANKS =
 const API_ROUTES =
   "https://api.caresforher.com/api/v1/transport/bus_routes?page=1&limit=20";
 const API_HOUSING =
-  "https://api.caresforher.com/api/v1/housing?page=1&limit=10";
+  "https://api.caresforher.com/api/v1/housing?page=1&limit=20";
 
 export default function ProviderVisualizations() {
   const [foodbanks, setFoodbanks] = useState([]);
@@ -63,7 +63,7 @@ export default function ProviderVisualizations() {
 
     const margin = { top: 24, right: 16, bottom: 60, left: 60 };
     const width = 720 - margin.left - margin.right;
-    const height = 320 - margin.top - margin.bottom;
+    const height = 500 - margin.top - margin.bottom;
 
     // aggregate by zip and take top 8
     const counts = d3.rollup(
@@ -185,7 +185,7 @@ export default function ProviderVisualizations() {
 
     const margin = { top: 8, right: 8, bottom: 8, left: 8 };
     const width = 720 - margin.left - margin.right;
-    const height = 420 - margin.top - margin.bottom;
+    const height = 500 - margin.top - margin.bottom;
 
     const svg = d3
       .select(mapRef.current)
@@ -292,7 +292,7 @@ export default function ProviderVisualizations() {
     };
 
     const width = 720;
-    const height = 320;
+    const height = 500;
     const margin = { top: 20, right: 20, bottom: 20, left: 20 };
 
     const svg = d3
@@ -341,13 +341,13 @@ export default function ProviderVisualizations() {
       })
       .on("mouseleave", () => d3.select(tooltipRef.current).style("opacity", 0));
 
-    node
-      .append("text")
-      .attr("dy", "-0.6em")
-      .attr("x", 0)
-      .style("text-anchor", "middle")
-      .style("font-size", d => (d.depth === 1 ? "11px" : "10px"))
+      node.append("text")
+      .attr("dy", "-0.5em")
+      .attr("text-anchor", "middle")
+      .attr("transform", "rotate(-90)")
+      .style("font-size", "8px")   // smaller text
       .text(d => d.data.name);
+  
   }, [housing]);
 
   return (

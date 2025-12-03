@@ -23,10 +23,11 @@ backend-tests:
   variables:
     BACKEND_PARENT: "$CI_PROJECT_DIR/bevo_watch/backend"
     PYTHONPATH: "$CI_PROJECT_DIR/bevo_watch/backend"
-    FLASK_ENV: "testing"
+    FLASK_ENV: "testing"              # force SQLite in your _compute_database_uri()
   before_script:
     - python --version
     - pip install --no-cache-dir -r "$BACKEND_PARENT/requirements.txt"
+    # if pytest isn't in requirements.txt, keep this next line:
     - pip install --no-cache-dir pytest
   script:
     - cd "$BACKEND_PARENT"
@@ -45,7 +46,7 @@ backend-tests:
     - if: $CI_PIPELINE_SOURCE == "push"
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
-# --------------- FRONTEND UNIT TESTS ---------------
+
 frontend-unit-tests:
   stage: test
   image: node:20-bullseye
@@ -62,7 +63,7 @@ frontend-unit-tests:
     paths:
       - $FRONTEND_DIR/node_modules
 
-# --------------- FRONTEND SELENIUM TESTS ---------------
+# --------------- FRONTEND TESTS ---------------
 frontend-selenium-tests:
   stage: test
   image: node:20-bullseye
@@ -74,9 +75,9 @@ frontend-selenium-tests:
     CI: "true"
   before_script:
     - apt-get update && apt-get install -y wget unzip
-    - wget -q -O google-chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_142.0.7444.175-1_amd64.deb
+    - wget -q -O google-chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
     - apt-get install -y ./google-chrome.deb
-    - LATEST_CHROMEDRIVER=114.0.5735.90  # stable driver for Chrome 142
+    - LATEST_CHROMEDRIVER=$(wget -qO- https://chromedriver.storage.googleapis.com/LATEST_RELEASE)
     - wget -q -O chromedriver.zip "https://chromedriver.storage.googleapis.com/${LATEST_CHROMEDRIVER}/chromedriver_linux64.zip"
     - unzip -o chromedriver.zip -d /usr/local/bin/
     - chmod +x /usr/local/bin/chromedriver
@@ -84,9 +85,8 @@ frontend-selenium-tests:
     - chromedriver --version
     - cd $FRONTEND_DIR
     - npm ci
-    - npm start &
-    - npx wait-on http://localhost:3000
-    - mkdir -p coverage
+    - npm start &          # run in background
+    - npx wait-on http://localhost:3000   # wait for frontend to be ready
   script:
     - npm test -- --watchAll=false --testPathPattern="Acceptance.test.js"
   cache:
@@ -96,7 +96,7 @@ frontend-selenium-tests:
   artifacts:
     when: always
     paths:
-      - coverage
+      - bevo_watch/frontend/coverage
   rules:
     - if: $CI_PIPELINE_SOURCE == "push"
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"

@@ -21,19 +21,21 @@ export default function HeatMapView() {
 
     async function loadHeatData() {
       try {
-        console.log("📡 Loading locations1.json...");
-        const res = await fetch(process.env.PUBLIC_URL + "/data/locations1.json");
-        const locations = await res.json();
+        console.log("📡 Fetching locations API...");
+        const res = await fetch("https://api.bevoguard.me/locations?per_page=300");
+        const json = await res.json();
+
+        const items = json.items || json.data || [];
+        console.log("📌 Locations loaded:", items.length);
 
         const cache = {};
         const points = [];
 
-        for (const loc of locations) {
+        for (const loc of items) {
           if (!loc.name) continue;
 
           const query = `${loc.name}, Austin, TX`;
 
-          // Only geocode each address once
           if (!cache[query]) {
             const geoUrl = `https://api.maptiler.com/geocoding/${encodeURIComponent(
               query
@@ -44,7 +46,7 @@ export default function HeatMapView() {
             const geoRes = await fetch(geoUrl);
             const geo = await geoRes.json();
 
-            if (!geo.features || geo.features.length === 0) {
+            if (!geo.features?.length) {
               console.warn("⚠️ No geocode result for:", query);
               continue;
             }
@@ -55,16 +57,18 @@ export default function HeatMapView() {
 
           const { lat, lng } = cache[query];
 
-          // Heat intensity: more crime = hotter point
-          const intensity = loc.crimeRate ? Math.min(loc.crimeRate / 20, 1) : 0.3;
+          // backend uses safety_score 0-100
+          const intensity = loc.safety_score
+            ? 1 - loc.safety_score / 100
+            : 0.5;
 
           points.push([lat, lng, intensity]);
         }
 
-        console.log("🔥 Heat points loaded:", points.length);
+        console.log("🔥 Final heat points:", points.length);
 
         if (points.length === 0) {
-          console.warn("⚠️ No geocoded points — nothing to show on heatmap.");
+          console.warn("⚠️ No heatmap points to plot.");
           return;
         }
 

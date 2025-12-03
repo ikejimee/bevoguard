@@ -62,7 +62,7 @@ frontend-unit-tests:
     paths:
       - $FRONTEND_DIR/node_modules
 
-# --------------- FRONTEND SELENIUM E2E TESTS ---------------
+# --------------- FRONTEND SELENIUM TESTS ---------------
 frontend-selenium-tests:
   stage: test
   image: node:20-bullseye
@@ -74,23 +74,19 @@ frontend-selenium-tests:
     CI: "true"
   before_script:
     - apt-get update && apt-get install -y wget unzip
-    # Install Chrome
     - wget -q -O google-chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
     - apt-get install -y ./google-chrome.deb
-    # Get Chrome version and download matching ChromeDriver
-    - >
-      CHROME_VERSION=$(google-chrome --version | awk '{print $3}') &&
-      CHROME_MAJOR=$(echo $CHROME_VERSION | cut -d. -f1) &&
-      LATEST_CHROMEDRIVER=$(wget -qO- "https://chromedriver.storage.googleapis.com/LATEST_RELEASE_$CHROME_MAJOR") &&
-      wget -q -O chromedriver.zip "https://chromedriver.storage.googleapis.com/${LATEST_CHROMEDRIVER}/chromedriver_linux64.zip" &&
-      unzip -o chromedriver.zip -d /usr/local/bin/ &&
-      chmod +x /usr/local/bin/chromedriver
+    - LATEST_CHROMEDRIVER=$(wget -qO- https://chromedriver.storage.googleapis.com/LATEST_RELEASE)
+    - wget -q -O chromedriver.zip "https://chromedriver.storage.googleapis.com/${LATEST_CHROMEDRIVER}/chromedriver_linux64.zip"
+    - unzip -o chromedriver.zip -d /usr/local/bin/
+    - chmod +x /usr/local/bin/chromedriver
     - google-chrome --version
     - chromedriver --version
-    - cd "$FRONTEND_DIR"
+    - cd $FRONTEND_DIR
     - npm ci
     - npm start &
     - npx wait-on http://localhost:3000
+    # ensure coverage folder exists to prevent upload warning
     - mkdir -p coverage
   script:
     - npm test -- --watchAll=false --testPathPattern="Acceptance.test.js"
@@ -101,7 +97,7 @@ frontend-selenium-tests:
   artifacts:
     when: always
     paths:
-      - $FRONTEND_DIR/coverage/
+      - coverage
   rules:
     - if: $CI_PIPELINE_SOURCE == "push"
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"

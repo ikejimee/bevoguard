@@ -76,7 +76,7 @@ frontend-selenium-tests:
   before_script:
     - cd $FRONTEND_DIR
     - npm ci
-    - npm start &
+    - npm start -- --host 0.0.0.0 &
     - npx wait-on http://localhost:3000
   script:
     - npm test -- --watchAll=false --testPathPattern="Acceptance.test.js"

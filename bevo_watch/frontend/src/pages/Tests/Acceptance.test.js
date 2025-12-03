@@ -11,11 +11,14 @@ describe("Bevo Watch Selenium E2E Tests", () => {
     options.addArguments("--headless=new");
     options.addArguments("--no-sandbox");
     options.addArguments("--disable-dev-shm-usage");
+    const FRONTEND_HOST = process.env.CI
+      ? "http://host.docker.internal:3000"
+      : "http://localhost:3000";
 
     driver = await new Builder()
-    .usingServer('http://selenium:4444/wd/hub')
-    .forBrowser('chrome')
-    .build();  
+      .usingServer("http://selenium:4444/wd/hub")
+      .forBrowser("chrome")
+      .build();
   });
 
   afterAll(async () => {
@@ -32,7 +35,7 @@ describe("Bevo Watch Selenium E2E Tests", () => {
   });
 
   test("Locations page displays header", async () => {
-    await driver.get("http://localhost:3000/locations");
+    await driver.get(`${FRONTEND_HOST}/locations`);
     const el = await driver.wait(
       until.elementLocated(By.xpath("//*[contains(text(),'Locations')]")),
       5000
@@ -41,7 +44,7 @@ describe("Bevo Watch Selenium E2E Tests", () => {
   });
 
   test("Events page displays header", async () => {
-    await driver.get("http://localhost:3000/events");
+    await driver.get(`${FRONTEND_HOST}/events`);
     const el = await driver.wait(
       until.elementLocated(By.xpath("//*[contains(text(),'Events')]")),
       5000
@@ -50,7 +53,7 @@ describe("Bevo Watch Selenium E2E Tests", () => {
   });
 
   test("Resources page displays header", async () => {
-    await driver.get("http://localhost:3000/resources");
+    await driver.get(`${FRONTEND_HOST}/resources`);
     const el = await driver.wait(
       until.elementLocated(By.xpath("//*[contains(text(),'Resources')]")),
       5000
@@ -59,7 +62,7 @@ describe("Bevo Watch Selenium E2E Tests", () => {
   });
 
   test("Home link exists in the navigation bar", async () => {
-    await driver.get("http://localhost:3000");
+    await driver.get(`${FRONTEND_HOST}`);
     const el = await driver.wait(
       until.elementLocated(By.xpath("//a[contains(text(),'BevoGuard')]")),
       5000
@@ -68,26 +71,26 @@ describe("Bevo Watch Selenium E2E Tests", () => {
   });
 
   test("Navigation bar is present", async () => {
-    await driver.get("http://localhost:3000");
+    await driver.get(`${FRONTEND_HOST}`);
     const nav = await driver.wait(until.elementLocated(By.css("nav")), 5000);
     expect(nav).toBeDefined();
   });
 
   test("Home page has a background image", async () => {
-    await driver.get("http://localhost:3000");
+    await driver.get(`${FRONTEND_HOST}`);
     const container = await driver.findElement(By.css(".home-background"));
     const bgImage = await container.getCssValue("background-image");
     expect(bgImage).toMatch(/url\(/);
   });
 
   test("Locations page has at least one location card", async () => {
-    await driver.get("http://localhost:3000/locations");
+    await driver.get(`${FRONTEND_HOST}/locations`);
     const el = await driver.wait(until.elementLocated(By.css(".card")), 5000);
     expect(el).toBeDefined();
   });
 
   test("Events page has at least one event card", async () => {
-    await driver.get("http://localhost:3000/events");
+    await driver.get(`${FRONTEND_HOST}/events`);
     const el = await driver.wait(until.elementLocated(By.css(".card")), 5000);
     expect(el).toBeDefined();
   });

@@ -101,10 +101,6 @@ frontend-selenium-tests:
     key: "npm-$CI_COMMIT_REF_SLUG"
     paths:
       - $FRONTEND_DIR/node_modules
-  artifacts:
-    when: always
-    paths:
-      - bevo_watch/frontend/coverage
   rules:
     - if: $CI_PIPELINE_SOURCE == "push"
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"

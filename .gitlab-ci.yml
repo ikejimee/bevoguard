@@ -76,9 +76,7 @@ frontend-selenium-tests:
     - apt-get update && apt-get install -y wget unzip
     - wget -q -O google-chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
     - apt-get install -y ./google-chrome.deb
-    - CHROME_VERSION=$(google-chrome --version | awk '{print $3}')
-    - CHROME_MAJOR=$(echo $CHROME_VERSION | cut -d. -f1)
-    - LATEST_CHROMEDRIVER=$(wget -qO- "https://chromedriver.storage.googleapis.com/LATEST_RELEASE_$CHROME_MAJOR")
+    - LATEST_CHROMEDRIVER=$(wget -qO- https://chromedriver.storage.googleapis.com/LATEST_RELEASE)
     - wget -q -O chromedriver.zip "https://chromedriver.storage.googleapis.com/${LATEST_CHROMEDRIVER}/chromedriver_linux64.zip"
     - unzip -o chromedriver.zip -d /usr/local/bin/
     - chmod +x /usr/local/bin/chromedriver
@@ -88,7 +86,6 @@ frontend-selenium-tests:
     - npm ci
     - npm start &
     - npx wait-on http://localhost:3000
-    # ensure coverage folder exists to prevent upload warning
     - mkdir -p coverage
   script:
     - npm test -- --watchAll=false --testPathPattern="Acceptance.test.js"

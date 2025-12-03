@@ -118,8 +118,11 @@ function ResourcesList() {
   //
   if (loading) {
     return (
-      <div className="text-center mt-5">
-        <Spinner animation="border" />
+      <div className="text-center py-5" style={{ paddingTop: "120px" }}>
+        <Spinner animation="border" variant="primary" />
+        <div style={{ marginTop: "15px", fontSize: "1.2rem", color: "#555" }}>
+          Fetching live location data…
+        </div>
       </div>
     );
   }

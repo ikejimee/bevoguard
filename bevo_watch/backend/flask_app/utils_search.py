@@ -1,5 +1,5 @@
 import re
-from sqlalchemy import or_, and_, func, case
+from sqlalchemy import cast, String, or_, and_, func, case
 
 def _tokenize(q):
     q = (q or "").strip().lower()
@@ -10,11 +10,6 @@ def _tokenize(q):
     return phrase, terms
 
 def apply_search(query, model, q, fields, weights=None):
-    """
-    Performs a weighted search on a SQLAlchemy query.
-    - Supports phrase search (quotes), AND search, OR fallback.
-    - Returns the filtered query and fields.
-    """
     q = (q or "").strip()
     if not q:
         return query, fields
@@ -31,21 +26,28 @@ def apply_search(query, model, q, fields, weights=None):
 
     ranked = None
 
+    # Helper: safely cast any field
+    def col(field):
+        return func.lower(cast(getattr(model, field), String))
+
     # ================================================================
-    # 1. PHRASE SEARCH (ONLY if quotes were used)
+    # 1. PHRASE SEARCH (quoted phrase)
     # ================================================================
     if phrase:
-        phrase_conditions = [getattr(model, f).ilike(f"%{phrase}%") for f in fields]
+        phrase_lower = phrase.lower()
+        phrase_conditions = [
+            col(f).like(f"%{phrase_lower}%") for f in fields
+        ]
         phrase_q = query.filter(or_(*phrase_conditions))
         if phrase_q.count() > 0:
             ranked = phrase_q
 
     # ================================================================
-    # 2. AND SEARCH (each term must appear in at least one field)
+    # 2. AND SEARCH (all terms must appear somewhere)
     # ================================================================
     if ranked is None and terms:
         and_conditions = and_(*[
-            or_(*[getattr(model, f).ilike(f"%{t}%") for f in fields])
+            or_(*[col(f).like(f"%{t.lower()}%") for f in fields])
             for t in terms
         ])
         and_q = query.filter(and_conditions)
@@ -57,7 +59,8 @@ def apply_search(query, model, q, fields, weights=None):
     # ================================================================
     if ranked is None and terms:
         or_conditions = or_(*[
-            getattr(model, f).ilike(f"%{t}%") for t in terms for f in fields
+            col(f).like(f"%{t.lower()}%")
+            for t in terms for f in fields
         ])
         ranked = query.filter(or_conditions)
 
@@ -69,7 +72,7 @@ def apply_search(query, model, q, fields, weights=None):
         for f in fields:
             for t in terms:
                 expr = case(
-                    (func.lower(getattr(model, f)).like(f"%{t.lower()}%"), weights.get(f, 1)),
+                    (col(f).like(f"%{t.lower()}%"), weights.get(f, 1)),
                     else_=0
                 )
                 score_expr = expr if score_expr is None else score_expr + expr

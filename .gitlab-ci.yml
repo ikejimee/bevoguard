@@ -108,8 +108,3 @@ frontend-selenium-tests:
   rules:
     - if: $CI_PIPELINE_SOURCE == "push"
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-
-
-
-
-it passes when i do npm start and run localhost but fails in the pipeline on gitlab

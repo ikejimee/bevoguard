@@ -73,28 +73,28 @@ frontend-selenium-tests:
   variables:
     FRONTEND_DIR: "$CI_PROJECT_DIR/bevo_watch/frontend"
     CI: "true"
-before_script:
-  - apt-get update && apt-get install -y wget unzip
-  - wget -q -O google-chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
-  - apt-get install -y ./google-chrome.deb
+  before_script:
+    - apt-get update && apt-get install -y wget unzip
+    - wget -q -O google-chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+    - apt-get install -y ./google-chrome.deb
 
-  # Get installed Chrome version
-  - CHROME_VERSION=$(google-chrome --version | grep -oP '\d+\.\d+\.\d+')
-  - CHROME_MAJOR=$(echo $CHROME_VERSION | cut -d. -f1)
+    # Get installed Chrome version
+    - CHROME_VERSION=$(google-chrome --version | grep -oP '\d+\.\d+\.\d+')
+    - CHROME_MAJOR=$(echo $CHROME_VERSION | cut -d. -f1)
 
-  # Download matching ChromeDriver
-  - LATEST_CHROMEDRIVER=$(wget -qO- https://chromedriver.storage.googleapis.com/LATEST_RELEASE_$CHROME_MAJOR)
-  - wget -q -O chromedriver.zip "https://chromedriver.storage.googleapis.com/${LATEST_CHROMEDRIVER}/chromedriver_linux64.zip"
-  - unzip -o chromedriver.zip -d /usr/local/bin/
-  - chmod +x /usr/local/bin/chromedriver
+    # Download matching ChromeDriver
+    - LATEST_CHROMEDRIVER=$(wget -qO- https://chromedriver.storage.googleapis.com/LATEST_RELEASE_$CHROME_MAJOR)
+    - wget -q -O chromedriver.zip "https://chromedriver.storage.googleapis.com/${LATEST_CHROMEDRIVER}/chromedriver_linux64.zip"
+    - unzip -o chromedriver.zip -d /usr/local/bin/
+    - chmod +x /usr/local/bin/chromedriver
 
-  - google-chrome --version
-  - chromedriver --version
+    - google-chrome --version
+    - chromedriver --version
 
-  - cd $FRONTEND_DIR
-  - npm ci
-  - npm start &
-  - npx wait-on http://localhost:3000
+    - cd $FRONTEND_DIR
+    - npm ci
+    - npm start &
+    - npx wait-on http://localhost:3000
   script:
     - npm test -- --watchAll=false --testPathPattern="Acceptance.test.js"
   cache:

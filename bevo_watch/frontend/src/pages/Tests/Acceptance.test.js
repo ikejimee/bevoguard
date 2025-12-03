@@ -13,11 +13,9 @@ describe("Bevo Watch Selenium E2E Tests", () => {
     options.addArguments("--disable-dev-shm-usage");
 
     driver = await new Builder()
-      .forBrowser("chrome")
-      .setChromeOptions(options)
-      .build();
-
-    await driver.get("http://localhost:3000");
+    .usingServer('http://selenium:4444/wd/hub')
+    .forBrowser('chrome')
+    .build();  
   });
 
   afterAll(async () => {

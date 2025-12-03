@@ -46,7 +46,7 @@ backend-tests:
     - if: $CI_PIPELINE_SOURCE == "push"
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
-
+# --------------- FRONTEND TESTS ---------------
 frontend-unit-tests:
   stage: test
   image: node:20-bullseye
@@ -74,19 +74,10 @@ frontend-selenium-tests:
     FRONTEND_DIR: "$CI_PROJECT_DIR/bevo_watch/frontend"
     CI: "true"
   before_script:
-    - apt-get update && apt-get install -y wget unzip
-    - wget -q -O google-chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
-    - apt-get install -y ./google-chrome.deb
-    - LATEST_CHROMEDRIVER=$(wget -qO- https://chromedriver.storage.googleapis.com/LATEST_RELEASE)
-    - wget -q -O chromedriver.zip "https://chromedriver.storage.googleapis.com/${LATEST_CHROMEDRIVER}/chromedriver_linux64.zip"
-    - unzip -o chromedriver.zip -d /usr/local/bin/
-    - chmod +x /usr/local/bin/chromedriver
-    - google-chrome --version
-    - chromedriver --version
     - cd $FRONTEND_DIR
     - npm ci
-    - npm start &          # run in background
-    - npx wait-on http://localhost:3000   # wait for frontend to be ready
+    - npm start &
+    - npx wait-on http://localhost:3000
   script:
     - npm test -- --watchAll=false --testPathPattern="Acceptance.test.js"
   cache:

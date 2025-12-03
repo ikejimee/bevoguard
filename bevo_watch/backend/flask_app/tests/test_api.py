@@ -90,8 +90,8 @@ def client():
 
 
         # Relationships
-        ev1.locations.append(loc1)
-        ev2.locations.append(loc2)
+        ev1.location = loc1
+        ev2.location = loc2
         res1.locations.append(loc1)
         res2.locations.append(loc2)
         res1.events.append(ev1)
@@ -260,7 +260,7 @@ def test_get_event_locations(client):
     assert_ok_json(resp)
     body = resp.get_json()
     assert body["event_id"] == evt_id
-    assert isinstance(body["locations"], list)
+    assert isinstance(body["location"], dict)
 
 
 def test_get_event_resources(client):

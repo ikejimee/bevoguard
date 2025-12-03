@@ -1,6 +1,9 @@
 const { Builder, By, until } = require("selenium-webdriver");
 const chrome = require("selenium-webdriver/chrome");
 
+const FRONTEND_HOST = process.env.CI
+  ? "http://host.docker.internal:3000"
+  : "http://localhost:3000";
 let driver;
 
 jest.setTimeout(30000);
@@ -11,9 +14,6 @@ describe("Bevo Watch Selenium E2E Tests", () => {
     options.addArguments("--headless=new");
     options.addArguments("--no-sandbox");
     options.addArguments("--disable-dev-shm-usage");
-    const FRONTEND_HOST = process.env.CI
-      ? "http://host.docker.internal:3000"
-      : "http://localhost:3000";
 
     driver = await new Builder()
       .usingServer("http://selenium:4444/wd/hub")
@@ -96,7 +96,7 @@ describe("Bevo Watch Selenium E2E Tests", () => {
   });
 
   test("Resources page has at least one resource card", async () => {
-    await driver.get("http://localhost:3000/resources");
+    await driver.get(`${FRONTEND_HOST}/resources`);
     const el = await driver.wait(until.elementLocated(By.css(".card")), 5000);
     expect(el).toBeDefined();
   });

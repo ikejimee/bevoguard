@@ -1,7 +1,8 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import "../styles/SearchPage.css";
 
-const baseURL = "https://api.bevoguard.me/api/search";
+const baseURL = "https://api.bevoguard.me/search";
 
 const SearchPage = () => {
   const [searchInput, setSearchInput] = useState("");
@@ -22,10 +23,10 @@ const SearchPage = () => {
     setError("");
 
     try {
-      const response = await fetch(`${baseURL}?q=${encodeURIComponent(query)}&page=1&per_page=10`);
-      if (!response.ok) {
-        throw new Error(`API returned status ${response.status}`);
-      }
+      const response = await fetch(
+        `${baseURL}?q=${encodeURIComponent(query)}&page=1&per_page=10`
+      );
+      if (!response.ok) throw new Error(`API returned status ${response.status}`);
       const data = await response.json();
       setResults({
         events: data.sections.events || { items: [], total_items: 0 },
@@ -45,10 +46,59 @@ const SearchPage = () => {
     }
   };
 
+  const renderSection = (title, data, type) => (
+    <div className="section">
+      <h2>{title} ({data.total_items})</h2>
+
+      {data.total_items > 10 && (
+        <Link
+          to={`/${type}?q=${encodeURIComponent(searchInput)}`}
+          className="btn btn-link"
+        >
+          View all results
+        </Link>
+      )}
+
+      {data.items.length === 0 && <p>No {title.toLowerCase()} found.</p>}
+
+      <div className="card-grid">
+        {data.items.map((item) => (
+          <div key={item.id} className="card">
+            {type === "events" && (
+              <>
+                <p><strong>Type:</strong> {item.type}</p>
+                <p><strong>Date:</strong> {item.date}</p>
+                <p><strong>Severity:</strong> {item.severity}</p>
+                <p><strong>Status:</strong> {item.status}</p>
+              </>
+            )}
+            {type === "locations" && (
+              <>
+                <p><strong>Name:</strong> {item.name}</p>
+                <p><strong>Risk:</strong> {item.risk}</p>
+                <p><strong>Crime Rate:</strong> {item.crime_rate}</p>
+              </>
+            )}
+            {type === "resources" && (
+              <>
+                <p><strong>Title:</strong> {item.title}</p>
+                <p><strong>Source:</strong> {item.source}</p>
+                <p><strong>Topic:</strong> {item.topic}</p>
+              </>
+            )}
+            <Link to={`/${type}/${item.id}`} className="btn btn-primary">
+              View Details
+            </Link>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
   return (
     <div className="search-page">
       <h1>Search</h1>
-      <form onSubmit={handleSearch}>
+      <form onSubmit={handleSearch} className="search-form">
         <input
           type="text"
           placeholder="Search..."
@@ -63,33 +113,9 @@ const SearchPage = () => {
 
       {!loading && !error && (
         <div className="results">
-          <h2>Events ({results.events.total_items})</h2>
-          {results.events.items.map((item) => (
-            <div key={item.id} className="card">
-              <p><strong>Type:</strong> {item.type}</p>
-              <p><strong>Date:</strong> {item.date}</p>
-              <p><strong>Severity:</strong> {item.severity}</p>
-              <p><strong>Status:</strong> {item.status}</p>
-            </div>
-          ))}
-
-          <h2>Locations ({results.locations.total_items})</h2>
-          {results.locations.items.map((item) => (
-            <div key={item.id} className="card">
-              <p><strong>Name:</strong> {item.name}</p>
-              <p><strong>Risk:</strong> {item.risk}</p>
-              <p><strong>Crime Rate:</strong> {item.crime_rate}</p>
-            </div>
-          ))}
-
-          <h2>Resources ({results.resources.total_items})</h2>
-          {results.resources.items.map((item) => (
-            <div key={item.id} className="card">
-              <p><strong>Title:</strong> {item.title}</p>
-              <p><strong>Source:</strong> {item.source}</p>
-              <p><strong>Topic:</strong> {item.topic}</p>
-            </div>
-          ))}
+          {renderSection("Events", results.events, "events")}
+          {renderSection("Locations", results.locations, "locations")}
+          {renderSection("Resources", results.resources, "resources")}
         </div>
       )}
     </div>

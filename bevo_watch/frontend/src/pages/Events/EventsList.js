@@ -9,16 +9,20 @@ import {
   Form,
   Badge,
 } from "react-bootstrap";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom"; // added useLocation
 
 function EventsList() {
+  const location = useLocation(); // get location from react-router
+  const searchParams = new URLSearchParams(location.search);
+  const initialQuery = searchParams.get("q") || ""; // get "q" from URL if present
+
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [pagination, setPagination] = useState({});
-  const [filters, setFilters] = useState({ type: "", status: "", q: "" });
+  const [filters, setFilters] = useState({ type: "", status: "", q: initialQuery }); // initialize q
   const [sortBy, setSortBy] = useState("report_date");
-  const [searchText, setSearchText] = useState("");
+  const [searchText, setSearchText] = useState(initialQuery); // initialize search input
 
   const [filterOptions, setFilterOptions] = useState({ type: [], status: [] });
 
@@ -116,10 +120,8 @@ function EventsList() {
       abortRef.current = new AbortController();
 
       try {
-        // in fetchEvents
-        const params = new URLSearchParams({ page, per_page: 8, sort: sortBy });
+        const params = new URLSearchParams({ page, per_page: 9, sort: sortBy });
 
-        // Append filters only if they have a value
         if (filters.type) params.append("type", filters.type);
         if (filters.status) params.append("status", filters.status);
         if (filters.q) params.append("q", filters.q);
@@ -152,7 +154,6 @@ function EventsList() {
     setFilters({ ...filters, status: e.target.value });
     setPage(1);
   };
-
   const handleSortChange = (e) => {
     setSortBy(e.target.value);
     setPage(1);
@@ -178,7 +179,13 @@ function EventsList() {
 
       {/* Filter bar */}
       <div className="d-flex mb-3 gap-2 flex-wrap align-items-center">
-        {/* Type Dropdown */}
+        <Form.Control
+          placeholder="Search events..."
+          value={searchText}
+          onChange={(e) => setSearchText(e.target.value)}
+          style={{ minWidth: 220 }}
+        />
+
         <Form.Select
           value={filters.type}
           onChange={handleTypeChange}
@@ -192,7 +199,6 @@ function EventsList() {
           ))}
         </Form.Select>
 
-        {/* Status Dropdown */}
         <Form.Select
           value={filters.status}
           onChange={handleStatusChange}
@@ -201,21 +207,11 @@ function EventsList() {
           <option value="">All Statuses</option>
           {filterOptions.status.map((s) => (
             <option key={s} value={s}>
-              {STATUS_LABELS[s] || s}{" "}
-              {/* show friendly label, fallback to raw value */}
+              {STATUS_LABELS[s] || s}
             </option>
           ))}
         </Form.Select>
 
-        {/* Global Search */}
-        <Form.Control
-          placeholder="Search events..."
-          value={searchText}
-          onChange={(e) => setSearchText(e.target.value)}
-          style={{ minWidth: 220 }}
-        />
-
-        {/* Sort */}
         <Form.Select
           onChange={handleSortChange}
           value={sortBy}

@@ -1,36 +1,26 @@
 import { useEffect, useState, useRef } from "react";
 import { Container, Spinner, Button, Card, Row, Col, Form } from "react-bootstrap";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom"; // added useLocation
 
 function ResourcesList() {
+  const location = useLocation();
+  const searchParams = new URLSearchParams(location.search);
+  const initialQuery = searchParams.get("q") || ""; // get query from URL
+
   const [resources, setResources] = useState([]);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [pagination, setPagination] = useState({});
 
-  // dropdown filter choices from API
-  const [filterOptions, setFilterOptions] = useState({
-    source: [],
-    topic: []
-  });
-
-  // active filters sent to API
-  const [filters, setFilters] = useState({
-    source: "",
-    topic: "",
-    q: ""
-  });
-
-  const [searchText, setSearchText] = useState("");
+  const [filterOptions, setFilterOptions] = useState({ source: [], topic: [] });
+  const [filters, setFilters] = useState({ source: "", topic: "", q: initialQuery }); // prefill q
+  const [searchText, setSearchText] = useState(initialQuery); // prefill search input
   const [sortBy, setSortBy] = useState("title");
 
   const baseURL = "https://api.bevoguard.me/resources";
   const debounceRef = useRef(null);
   const abortRef = useRef(null);
 
-  //
-  // Load dropdown options
-  //
   useEffect(() => {
     async function fetchFilterOptions() {
       try {
@@ -44,78 +34,41 @@ function ResourcesList() {
     fetchFilterOptions();
   }, []);
 
-  //
-  // Debounce q search
-  //
   useEffect(() => {
     if (debounceRef.current) clearTimeout(debounceRef.current);
-
     debounceRef.current = setTimeout(() => {
       setFilters(prev => ({ ...prev, q: searchText }));
       setPage(1);
     }, 400);
-
-    return () => {
-      if (debounceRef.current) clearTimeout(debounceRef.current);
-    };
+    return () => debounceRef.current && clearTimeout(debounceRef.current);
   }, [searchText]);
 
-  //
-  // Fetch resources
-  //
   useEffect(() => {
     async function fetchResources() {
       setLoading(true);
-
       if (abortRef.current) abortRef.current.abort();
       abortRef.current = new AbortController();
 
       try {
-        const params = new URLSearchParams({
-          page,
-          per_page: 12,
-          sort: sortBy,
-          ...filters
-        });
-
-        const res = await fetch(`${baseURL}?${params}`, {
-          signal: abortRef.current.signal
-        });
-
+        const params = new URLSearchParams({ page, per_page: 12, sort: sortBy, ...filters });
+        const res = await fetch(`${baseURL}?${params}`, { signal: abortRef.current.signal });
         if (!res.ok) throw new Error(`Fetch failed ${res.status}`);
-
         const data = await res.json();
         setResources(data.items || []);
         setPagination(data.pagination || {});
       } catch (err) {
-        if (err.name !== "AbortError") {
-          console.error("Error fetching resources:", err);
-        }
+        if (err.name !== "AbortError") console.error("Error fetching resources:", err);
       } finally {
         setLoading(false);
       }
     }
-
     fetchResources();
-
-    return () => {
-      if (abortRef.current) abortRef.current.abort();
-    };
+    return () => abortRef.current?.abort();
   }, [page, filters, sortBy]);
 
-  const handleSelectFilter = (key, value) => {
-    setFilters(prev => ({ ...prev, [key]: value }));
-    setPage(1);
-  };
+  const handleSelectFilter = (key, value) => { setFilters(prev => ({ ...prev, [key]: value })); setPage(1); };
+  const handleSortChange = e => { setSortBy(e.target.value); setPage(1); };
 
-  const handleSortChange = e => {
-    setSortBy(e.target.value);
-    setPage(1);
-  };
-
-  //
-  // Loading
-  //
   if (loading) {
     return (
       <div className="text-center py-5" style={{ paddingTop: "120px" }}>
@@ -127,62 +80,27 @@ function ResourcesList() {
     );
   }
 
-  //
-  // Render
-  //
   return (
     <Container className="mt-4" style={{ paddingBottom: "50px" }}>
       <h2>Resources</h2>
+      <p><strong>Total Resources:</strong> {pagination.total_items || 0}</p>
 
-      <p>
-        <strong>Total Resources:</strong> {pagination.total_items || 0}
-      </p>
-
-      {/* FILTER BAR */}
       <div className="d-flex mb-3 gap-2 flex-wrap align-items-center">
-
-        {/* Search */}
         <Form.Control
           placeholder="Search resources..."
           value={searchText}
           onChange={e => setSearchText(e.target.value)}
           style={{ minWidth: 200 }}
         />
-
-        {/* Source Dropdown */}
-        <Form.Select
-          value={filters.source}
-          onChange={e => handleSelectFilter("source", e.target.value)}
-          style={{ minWidth: 180 }}
-        >
+        <Form.Select value={filters.source} onChange={e => handleSelectFilter("source", e.target.value)} style={{ minWidth: 180 }}>
           <option value="">All Sources</option>
-          {filterOptions.source.map(src => (
-            <option key={src} value={src}>
-              {src}
-            </option>
-          ))}
+          {filterOptions.source.map(src => <option key={src} value={src}>{src}</option>)}
         </Form.Select>
-
-        {/* Topic Dropdown */}
-        <Form.Select
-          value={filters.topic}
-          onChange={e => handleSelectFilter("topic", e.target.value)}
-          style={{ minWidth: 180 }}
-        >
+        <Form.Select value={filters.topic} onChange={e => handleSelectFilter("topic", e.target.value)} style={{ minWidth: 180 }}>
           <option value="">All Topics</option>
-          {filterOptions.topic.map(t => (
-            <option key={t} value={t}>
-              {t}
-            </option>
-          ))}
+          {filterOptions.topic.map(t => <option key={t} value={t}>{t}</option>)}
         </Form.Select>
-
-        {/* Sort */}
-        <Form.Select
-          onChange={handleSortChange}
-          value={sortBy}
-          style={{ minWidth: 220 }}
-        >
+        <Form.Select onChange={handleSortChange} value={sortBy} style={{ minWidth: 220 }}>
           <option value="title">Title ↑</option>
           <option value="-title">Title ↓</option>
           <option value="published">Published Date ↑</option>
@@ -192,58 +110,29 @@ function ResourcesList() {
         </Form.Select>
       </div>
 
-      {/* CARDS */}
       <Row xs={1} sm={2} md={3} lg={4} className="g-4">
         {resources.map(r => (
           <Col key={r.id}>
             <Card>
               <Card.Body>
                 <Card.Title>{r.title}</Card.Title>
-
                 <Card.Text>
-                  <strong>Source:</strong> {r.source || "N/A"}
-                  <br />
-                  <strong>Topic:</strong> {r.topic || "N/A"}
-                  <br />
-                  <strong>Published:</strong>{" "}
-                  {r.published ? new Date(r.published).toLocaleDateString() : "N/A"}
-                  <br />
-                  <strong>Description:</strong>{" "}
-                  {r.description
-                    ? r.description.length > 60
-                      ? r.description.slice(0, 60) + "..."
-                      : r.description
-                    : "N/A"}
+                  <strong>Source:</strong> {r.source || "N/A"}<br />
+                  <strong>Topic:</strong> {r.topic || "N/A"}<br />
+                  <strong>Published:</strong> {r.published ? new Date(r.published).toLocaleDateString() : "N/A"}<br />
+                  <strong>Description:</strong> {r.description ? (r.description.length > 60 ? r.description.slice(0, 60) + "..." : r.description) : "N/A"}
                 </Card.Text>
-
-                <Link to={`/resources/${r.id}`} className="btn btn-primary">
-                  View Details
-                </Link>
+                <Link to={`/resources/${r.id}`} className="btn btn-primary">View Details</Link>
               </Card.Body>
             </Card>
           </Col>
         ))}
       </Row>
 
-      {/* PAGINATION */}
       <div className="d-flex justify-content-between align-items-center mt-4">
-        <Button
-          disabled={!pagination.has_prev}
-          onClick={() => setPage(page - 1)}
-        >
-          Previous
-        </Button>
-
-        <span>
-          Page {pagination.page || 1} of {pagination.total_pages || 1}
-        </span>
-
-        <Button
-          disabled={!pagination.has_next}
-          onClick={() => setPage(page + 1)}
-        >
-          Next
-        </Button>
+        <Button disabled={!pagination.has_prev} onClick={() => setPage(page - 1)}>Previous</Button>
+        <span>Page {pagination.page || 1} of {pagination.total_pages || 1}</span>
+        <Button disabled={!pagination.has_next} onClick={() => setPage(page + 1)}>Next</Button>
       </div>
     </Container>
   );

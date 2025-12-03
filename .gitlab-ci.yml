@@ -1,3 +1,106 @@
+const { Builder, By, until } = require("selenium-webdriver");
+const chrome = require("selenium-webdriver/chrome");
+
+let driver;
+
+jest.setTimeout(30000);
+
+describe("Bevo Watch Selenium E2E Tests", () => {
+  beforeAll(async () => {
+    const options = new chrome.Options();
+    options.addArguments("--headless=new");
+    options.addArguments("--no-sandbox");
+    options.addArguments("--disable-dev-shm-usage");
+
+    driver = await new Builder()
+      .forBrowser("chrome")
+      .setChromeOptions(options)
+      .build();
+
+    await driver.get("http://localhost:3000");
+  });
+
+  afterAll(async () => {
+    if (driver) await driver.quit();
+  });
+
+  test("Home page loads and shows welcome text", async () => {
+    const el = await driver.wait(
+      until.elementLocated(By.css(".display-4")),
+      5000
+    );
+    const text = await el.getText();
+    expect(text).toContain("Welcome to BevoGuard");
+  });
+
+  test("Locations page displays header", async () => {
+    await driver.get("http://localhost:3000/locations");
+    const el = await driver.wait(
+      until.elementLocated(By.xpath("//*[contains(text(),'Locations')]")),
+      5000
+    );
+    expect(el).toBeDefined();
+  });
+
+  test("Events page displays header", async () => {
+    await driver.get("http://localhost:3000/events");
+    const el = await driver.wait(
+      until.elementLocated(By.xpath("//*[contains(text(),'Events')]")),
+      5000
+    );
+    expect(el).toBeDefined();
+  });
+
+  test("Resources page displays header", async () => {
+    await driver.get("http://localhost:3000/resources");
+    const el = await driver.wait(
+      until.elementLocated(By.xpath("//*[contains(text(),'Resources')]")),
+      5000
+    );
+    expect(el).toBeDefined();
+  });
+
+  test("Home link exists in the navigation bar", async () => {
+    await driver.get("http://localhost:3000");
+    const el = await driver.wait(
+      until.elementLocated(By.xpath("//a[contains(text(),'BevoGuard')]")),
+      5000
+    );
+    expect(el).toBeDefined();
+  });
+
+  test("Navigation bar is present", async () => {
+    await driver.get("http://localhost:3000");
+    const nav = await driver.wait(until.elementLocated(By.css("nav")), 5000);
+    expect(nav).toBeDefined();
+  });
+
+  test("Home page has a background image", async () => {
+    await driver.get("http://localhost:3000");
+    const container = await driver.findElement(By.css(".home-background"));
+    const bgImage = await container.getCssValue("background-image");
+    expect(bgImage).toMatch(/url\(/);
+  });
+
+  test("Locations page has at least one location card", async () => {
+    await driver.get("http://localhost:3000/locations");
+    const el = await driver.wait(until.elementLocated(By.css(".card")), 5000);
+    expect(el).toBeDefined();
+  });
+
+  test("Events page has at least one event card", async () => {
+    await driver.get("http://localhost:3000/events");
+    const el = await driver.wait(until.elementLocated(By.css(".card")), 5000);
+    expect(el).toBeDefined();
+  });
+
+  test("Resources page has at least one resource card", async () => {
+    await driver.get("http://localhost:3000/resources");
+    const el = await driver.wait(until.elementLocated(By.css(".card")), 5000);
+    expect(el).toBeDefined();
+  });
+});
+
 stages:
   - check
   - test
@@ -73,11 +176,28 @@ frontend-selenium-tests:
   variables:
     FRONTEND_DIR: "$CI_PROJECT_DIR/bevo_watch/frontend"
     CI: "true"
-  before_script:
-    - cd $FRONTEND_DIR
-    - npm ci
-    - npm start -- --host 0.0.0.0 &
-    - npx wait-on http://localhost:3000
+before_script:
+  - apt-get update && apt-get install -y wget unzip
+  - wget -q -O google-chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+  - apt-get install -y ./google-chrome.deb
+
+  # Get installed Chrome version
+  - CHROME_VERSION=$(google-chrome --version | grep -oP '\d+\.\d+\.\d+')
+  - CHROME_MAJOR=$(echo $CHROME_VERSION | cut -d. -f1)
+
+  # Download matching ChromeDriver
+  - LATEST_CHROMEDRIVER=$(wget -qO- https://chromedriver.storage.googleapis.com/LATEST_RELEASE_$CHROME_MAJOR)
+  - wget -q -O chromedriver.zip "https://chromedriver.storage.googleapis.com/${LATEST_CHROMEDRIVER}/chromedriver_linux64.zip"
+  - unzip -o chromedriver.zip -d /usr/local/bin/
+  - chmod +x /usr/local/bin/chromedriver
+
+  - google-chrome --version
+  - chromedriver --version
+
+  - cd $FRONTEND_DIR
+  - npm ci
+  - npm start &
+  - npx wait-on http://localhost:3000
   script:
     - npm test -- --watchAll=false --testPathPattern="Acceptance.test.js"
   cache:
@@ -93,3 +213,6 @@ frontend-selenium-tests:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
 
+
+
+it passes when i do npm start and run localhost but fails in the pipeline on gitlab

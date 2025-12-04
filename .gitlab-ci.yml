@@ -75,18 +75,21 @@ frontend-selenium-tests:
     CI: "true"
   before_script:
     - apt-get update && apt-get install -y wget unzip
-    - wget -q -O google-chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+    # Hard-coded Google Chrome version 142.0.7444.175
+    - wget -q -O google-chrome.deb https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_142.0.7444.175-1_amd64.deb
     - apt-get install -y ./google-chrome.deb
-    - LATEST_CHROMEDRIVER=$(wget -qO- https://chromedriver.storage.googleapis.com/LATEST_RELEASE)
-    - wget -q -O chromedriver.zip "https://chromedriver.storage.googleapis.com/${LATEST_CHROMEDRIVER}/chromedriver_linux64.zip"
+    # Fetch ChromeDriver for Chrome 142.0.7444.175
+    - CHROME_VERSION="142.0.7444.175"
+    - CHROMEDRIVER_VERSION=$(wget -qO- "https://googlechromelabs.github.io/chrome-for-testing/known-good-versions-with-downloads.json" \| jq -r ".versions[] | select(.version==\"$CHROME_VERSION\") | .downloads.chromedriver[] | select(.platform==\"linux64\") | .url")
+    - wget -q -O chromedriver.zip "$CHROMEDRIVER_VERSION"
     - unzip -o chromedriver.zip -d /usr/local/bin/
     - chmod +x /usr/local/bin/chromedriver
     - google-chrome --version
     - chromedriver --version
     - cd $FRONTEND_DIR
     - npm ci
-    - npm start &          # run in background
-    - npx wait-on http://localhost:3000   # wait for frontend to be ready
+    - npm start &
+    - npx wait-on http://localhost:3000
   script:
     - npm test -- --watchAll=false --testPathPattern="Acceptance.test.js"
   cache:

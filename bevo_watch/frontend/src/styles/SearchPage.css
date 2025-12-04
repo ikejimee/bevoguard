@@ -57,3 +57,8 @@
 .card .btn {
   margin-top: 10px;
 }
+
+.highlight {
+  background: yellow;
+  padding: 0 2px;
+}

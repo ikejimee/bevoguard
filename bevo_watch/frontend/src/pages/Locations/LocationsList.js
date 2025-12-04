@@ -10,6 +10,20 @@ import {
 } from "react-bootstrap";
 import { Link, useLocation } from "react-router-dom"; // added useLocation
 
+const highlightMatch = (value, query) => {
+  if (!value) return "";
+  const text = String(value);
+  if (!query) return text;
+
+  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const regex = new RegExp(escaped, "gi");
+
+  return text.replace(
+    regex,
+    (match) => `<span class="highlight-text">${match}</span>`
+  );
+};
+
 function LocationsList() {
   const location = useLocation();
   const searchParams = new URLSearchParams(location.search);
@@ -135,6 +149,13 @@ function LocationsList() {
 
   return (
     <Container className="mt-4" style={{ paddingBottom: "50px" }}>
+      <style>{`
+        .highlight-text {
+          background-color: yellow !important;
+          display: inline;
+        }
+      `}</style>
+
       <h2>Locations</h2>
       <p>
         <strong>Total Locations:</strong> {pagination.total_items || 0}
@@ -193,21 +214,62 @@ function LocationsList() {
           <Col key={loc.id}>
             <Card>
               <Card.Body>
-                <Card.Title>{loc.name}</Card.Title>
+                <Card.Title>
+                  <span
+                    dangerouslySetInnerHTML={{
+                      __html: highlightMatch(loc.name, searchText),
+                    }}
+                  />
+                </Card.Title>
+
                 <Card.Subtitle className="mb-2 text-muted">
-                  {loc.city}
+                  <span
+                    dangerouslySetInnerHTML={{
+                      __html: highlightMatch(loc.city, searchText),
+                    }}
+                  />
                 </Card.Subtitle>
+
                 <Card.Text>
-                  <strong>Total Incidents:</strong> {loc._events_count}
+                  <strong>Total Incidents:</strong>{" "}
+                  <span
+                    dangerouslySetInnerHTML={{
+                      __html: highlightMatch(loc._events_count, searchText),
+                    }}
+                  />
                   <br />
-                  <strong>Crime Rate:</strong> {loc.crime_rate}
+                  <strong>Crime Rate:</strong>{" "}
+                  <span
+                    dangerouslySetInnerHTML={{
+                      __html: highlightMatch(loc.crime_rate, searchText),
+                    }}
+                  />
                   <br />
-                  <strong>Risk:</strong> {loc.risk}
+                  <strong>Risk:</strong>{" "}
+                  <span
+                    dangerouslySetInnerHTML={{
+                      __html: highlightMatch(loc.risk, searchText),
+                    }}
+                  />
                   <br />
-                  <strong>Safety Score:</strong> {loc.safety_score}
+                  <strong>Safety Score:</strong>{" "}
+                  <span
+                    dangerouslySetInnerHTML={{
+                      __html: highlightMatch(loc.safety_score, searchText),
+                    }}
+                  />
                   <br />
-                  <strong>On Campus:</strong> {loc.on_campus ? "Yes" : "No"}
+                  <strong>On Campus:</strong>{" "}
+                  <span
+                    dangerouslySetInnerHTML={{
+                      __html: highlightMatch(
+                        loc.on_campus ? "Yes" : "No",
+                        searchText
+                      ),
+                    }}
+                  />
                 </Card.Text>
+
                 <Link to={`/locations/${loc.id}`} className="btn btn-primary">
                   View Details
                 </Link>

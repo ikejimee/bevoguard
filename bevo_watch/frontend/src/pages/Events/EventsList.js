@@ -11,6 +11,21 @@ import {
 } from "react-bootstrap";
 import { Link, useLocation } from "react-router-dom"; // added useLocation
 
+const highlightMatch = (value, query) => {
+  if (!value) return "";
+  const text = String(value);
+
+  if (!query) return text;
+
+  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const regex = new RegExp(escaped, "gi");
+
+  return text.replace(
+    regex,
+    (match) => `<span class="highlight">${match}</span>`
+  );
+};
+
 function EventsList() {
   const location = useLocation(); // get location from react-router
   const searchParams = new URLSearchParams(location.search);
@@ -20,7 +35,11 @@ function EventsList() {
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [pagination, setPagination] = useState({});
-  const [filters, setFilters] = useState({ type: "", status: "", q: initialQuery }); // initialize q
+  const [filters, setFilters] = useState({
+    type: "",
+    status: "",
+    q: initialQuery,
+  }); // initialize q
   const [sortBy, setSortBy] = useState("report_date");
   const [searchText, setSearchText] = useState(initialQuery); // initialize search input
 
@@ -231,22 +250,52 @@ function EventsList() {
           <Col key={e.id}>
             <Card>
               <Card.Body>
-                <Card.Title>{e.type}</Card.Title>
+                <Card.Title
+                  dangerouslySetInnerHTML={{
+                    __html: highlightMatch(e.type, searchText),
+                  }}
+                />
+
                 <Card.Text>
-                  <strong>Occurrence Date:</strong> {e.date}
+                  <strong>Occurrence Date:</strong>{" "}
+                  <span
+                    dangerouslySetInnerHTML={{
+                      __html: highlightMatch(e.date, searchText),
+                    }}
+                  />
                   <br />
-                  <strong>Reported Date:</strong> {e.report_date}
+                  <strong>Reported Date:</strong>{" "}
+                  <span
+                    dangerouslySetInnerHTML={{
+                      __html: highlightMatch(e.report_date, searchText),
+                    }}
+                  />
                   <br />
                   <strong>Severity:</strong>{" "}
                   <Badge bg={getSeverityInfo(e.severity).color}>
-                    {getSeverityInfo(e.severity).label}
+                    <span
+                      dangerouslySetInnerHTML={{
+                        __html: highlightMatch(
+                          getSeverityInfo(e.severity).label,
+                          searchText
+                        ),
+                      }}
+                    />
                   </Badge>
                   <br />
                   <strong>Status:</strong>{" "}
                   <Badge bg={getStatusInfo(e.status).color}>
-                    {getStatusInfo(e.status).label}
+                    <span
+                      dangerouslySetInnerHTML={{
+                        __html: highlightMatch(
+                          getStatusInfo(e.status).label,
+                          searchText
+                        ),
+                      }}
+                    />
                   </Badge>
                 </Card.Text>
+
                 <Link to={`/events/${e.id}`} className="btn btn-primary">
                   View Details
                 </Link>

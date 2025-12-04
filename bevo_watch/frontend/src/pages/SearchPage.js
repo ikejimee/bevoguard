@@ -26,7 +26,8 @@ const SearchPage = () => {
       const response = await fetch(
         `${baseURL}?q=${encodeURIComponent(query)}&page=1&per_page=10`
       );
-      if (!response.ok) throw new Error(`API returned status ${response.status}`);
+      if (!response.ok)
+        throw new Error(`API returned status ${response.status}`);
       const data = await response.json();
       setResults({
         events: data.sections.events || { items: [], total_items: 0 },
@@ -46,9 +47,24 @@ const SearchPage = () => {
     }
   };
 
+  const highlightMatch = (value) => {
+    if (!value) return "";
+    const text = String(value);
+  
+    if (!searchInput) return text;
+  
+    const escaped = searchInput.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const regex = new RegExp(escaped, "gi");
+  
+    return text.replace(regex, (match) => `<span class="highlight">${match}</span>`);
+  };
+  
+
   const renderSection = (title, data, type) => (
     <div className="section">
-      <h2>{title} ({data.total_items})</h2>
+      <h2>
+        {title} ({data.total_items})
+      </h2>
 
       {data.total_items > 10 && (
         <Link
@@ -66,24 +82,94 @@ const SearchPage = () => {
           <div key={item.id} className="card">
             {type === "events" && (
               <>
-                <p><strong>Type:</strong> {item.type}</p>
-                <p><strong>Date:</strong> {item.date}</p>
-                <p><strong>Severity:</strong> {item.severity}</p>
-                <p><strong>Status:</strong> {item.status}</p>
+                <p>
+                  <strong>Type:</strong>{" "}
+                  <span
+                    dangerouslySetInnerHTML={{
+                      __html: highlightMatch(item.type),
+                    }}
+                  />
+                </p>
+                <p>
+                  <strong>Date:</strong>{" "}
+                  <span
+                    dangerouslySetInnerHTML={{
+                      __html: highlightMatch(item.date),
+                    }}
+                  />
+                </p>
+                <p>
+                  <strong>Severity:</strong>{" "}
+                  <span
+                    dangerouslySetInnerHTML={{
+                      __html: highlightMatch(item.severity),
+                    }}
+                  />
+                </p>
+                <p>
+                  <strong>Status:</strong>{" "}
+                  <span
+                    dangerouslySetInnerHTML={{
+                      __html: highlightMatch(item.status),
+                    }}
+                  />
+                </p>
               </>
             )}
             {type === "locations" && (
               <>
-                <p><strong>Name:</strong> {item.name}</p>
-                <p><strong>Risk:</strong> {item.risk}</p>
-                <p><strong>Crime Rate:</strong> {item.crime_rate}</p>
+                <p>
+                  <strong>Name:</strong>{" "}
+                  <span
+                    dangerouslySetInnerHTML={{
+                      __html: highlightMatch(item.name),
+                    }}
+                  />
+                </p>
+                <p>
+                  <strong>Risk:</strong>{" "}
+                  <span
+                    dangerouslySetInnerHTML={{
+                      __html: highlightMatch(item.risk),
+                    }}
+                  />
+                </p>
+                <p>
+                  <strong>Crime Rate:</strong>{" "}
+                  <span
+                    dangerouslySetInnerHTML={{
+                      __html: highlightMatch(item.crime_rate),
+                    }}
+                  />
+                </p>
               </>
             )}
             {type === "resources" && (
               <>
-                <p><strong>Title:</strong> {item.title}</p>
-                <p><strong>Source:</strong> {item.source}</p>
-                <p><strong>Topic:</strong> {item.topic}</p>
+                <p>
+                  <strong>Title:</strong>{" "}
+                  <span
+                    dangerouslySetInnerHTML={{
+                      __html: highlightMatch(item.title),
+                    }}
+                  />
+                </p>
+                <p>
+                  <strong>Source:</strong>{" "}
+                  <span
+                    dangerouslySetInnerHTML={{
+                      __html: highlightMatch(item.source),
+                    }}
+                  />
+                </p>
+                <p>
+                  <strong>Topic:</strong>{" "}
+                  <span
+                    dangerouslySetInnerHTML={{
+                      __html: highlightMatch(item.topic),
+                    }}
+                  />
+                </p>
               </>
             )}
             <Link to={`/${type}/${item.id}`} className="btn btn-primary">

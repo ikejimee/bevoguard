@@ -117,7 +117,7 @@ function EventDetail() {
           <Card className="mb-3 shadow-sm">
             <Card.Body>
               <Card.Title>🌍 Satellite View</Card.Title>
-              <SatelliteImageView location={event.location_name || "Austin"} />
+              <SatelliteImageView location={event.location_raw} />
             </Card.Body>
           </Card>
         </Col>

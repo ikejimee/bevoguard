@@ -48,8 +48,7 @@ def seed_resources():
             published=published_dt,
             page=r.get("page"),
             per_page=r.get("per_page"),
-            # If you have these in your model add them too:
-            # link=r.get("link"),
+            link=r.get("link")
             # image=r.get("image"),
         )
 

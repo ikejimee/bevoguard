@@ -77,55 +77,55 @@ function About() {
       try {
         const PROJECT_ID = process.env.REACT_APP_PROJECT_ID || "76036099";
         const TOKEN = process.env.REACT_APP_GITLAB_TOKEN;
-
+  
         const headers = {
           Accept: "application/json",
           ...(TOKEN && { "PRIVATE-TOKEN": TOKEN }),
         };
-
+  
         // helper to fetch all pages from GitLab
         async function fetchAllPages(url) {
           let page = 1;
           const results = [];
-
+  
           while (true) {
             const response = await fetch(`${url}&page=${page}`, { headers });
             const data = await response.json();
-
+  
             if (!data.length) break; // stop when no more data
             results.push(...data);
             page++;
           }
-
+  
           return results;
         }
-
+  
         const updated = Object.fromEntries(
           Object.entries(memberStats).map(([name, data]) => [
             name,
             { ...data, commits: 0, issues: 0 },
           ])
         );
-
+  
         // 🔹 Fetch ALL commits across pages
         const commitsData = await fetchAllPages(
           `https://gitlab.com/api/v4/projects/${PROJECT_ID}/repository/commits?per_page=100`
         );
-
+  
         // reset commit counts
         for (const name in updated) updated[name].commits = 0;
-
-        // count commits per member (better name matching)
+  
+        // count commits per member
         for (const commit of commitsData) {
           const authorName = (commit.author_name || "").toLowerCase().trim();
           const authorEmail = (commit.author_email || "").toLowerCase().trim();
-
+  
           for (const name in updated) {
             const authorKeys = Array.isArray(updated[name].gitlabAuthor)
               ? updated[name].gitlabAuthor.map((k) => k.toLowerCase().trim())
               : [updated[name].gitlabAuthor.toLowerCase().trim()];
             const usernameKey = updated[name].username.toLowerCase().trim();
-
+  
             if (
               authorKeys.includes(authorName) ||
               authorKeys.some((k) => authorName.includes(k)) ||
@@ -135,39 +135,48 @@ function About() {
             }
           }
         }
-
-        // 🔹 Fetch ALL issues across pages
-        const issuesData = await fetchAllPages(
-          `https://gitlab.com/api/v4/projects/${PROJECT_ID}/issues?per_page=100`
-        );
-
+  
+        const PROJECT_IDS = ["76036099", "74742654"];
+  
+        let issuesData = [];
+  
+        for (const id of PROJECT_IDS) {
+          const repoIssues = await fetchAllPages(
+            `https://gitlab.com/api/v4/projects/${id}/issues?per_page=100`
+          );
+          issuesData = [...issuesData, ...repoIssues];
+        }
+  
+        console.log("Total combined issues:", issuesData.length);
+  
         // reset issue counts
         for (const name in updated) updated[name].issues = 0;
-
+  
         // count issues by author username
         for (const issue of issuesData) {
           const issueAuthor = (issue.author?.username || "")
             .toLowerCase()
             .trim();
+  
           for (const name in updated) {
             if (issueAuthor === updated[name].username.toLowerCase().trim()) {
               updated[name].issues++;
             }
           }
         }
-
+  
         const mergeRequests = await fetchAllPages(
           `https://gitlab.com/api/v4/projects/${PROJECT_ID}/merge_requests?per_page=100`
         );
-
+  
         setProjectStats({
           totalCommits: commitsData.length,
           totalIssues: issuesData.length,
           totalMRs: mergeRequests.length,
         });
-
+  
         setMemberStats(updated);
-
+  
         console.log("✅ Final member stats:", updated);
         console.log(`Total commits fetched: ${commitsData.length}`);
         console.log(`Total issues fetched: ${issuesData.length}`);
@@ -175,10 +184,10 @@ function About() {
         console.error("❌ Error fetching GitLab stats:", error);
       }
     }
-
+  
     fetchStats();
   }, []);
-
+  
   return (
     <div className="container mt-4" style={{ paddingBottom: "50px" }}>
       <h2>About BevoGuard</h2>

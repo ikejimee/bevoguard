@@ -31,6 +31,8 @@ class Resource(db.Model):
     page = db.Column(db.Integer)
     per_page = db.Column(db.Integer)
     keywords = db.Column(db.JSON, default=[])
+    link = db.Column(db.String(500))
+
 
     # Relationships
     events = db.relationship('Event', secondary=resource_event, back_populates='resources')
@@ -48,7 +50,8 @@ class Resource(db.Model):
             "description": self.description,
             "published": self.published.isoformat() if self.published else None,
             "page": self.page,
-            "per_page": self.per_page
+            "per_page": self.per_page,
+            "link": self.link 
         }
 
 

@@ -1,171 +1,170 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
-function ResourcesMedia() {
-  const [resources, setResources] = useState([]);
+export default function ResourcesMedia() {
   const { id } = useParams();
+  const [resource, setResource] = useState(null);
+
+  // 🔥 Helper to fetch all pages of API
+  async function fetchAllPages(baseUrl) {
+    let page = 1;
+    let allItems = [];
+
+    while (true) {
+      console.log(`📡 Fetching page ${page}...`);
+
+      const res = await fetch(`${baseUrl}?page=${page}`);
+      const data = await res.json();
+
+      if (!data.items || data.items.length === 0) {
+        console.log("❌ No items returned on this page, stopping.");
+        break;
+      }
+
+      allItems = [...allItems, ...data.items];
+
+      if (!data.pagination?.has_next) {
+        console.log("✅ No more pages left.");
+        break;
+      }
+
+      page++;
+    }
+
+    console.log("📦 TOTAL RESOURCES LOADED:", allItems.length);
+    return allItems;
+  }
 
   useEffect(() => {
-    async function loadResources() {
+    async function loadResource() {
       try {
-        const res = await fetch("/tempres.json");
-        const data = await res.json();
-        if (!Array.isArray(data) || data.length === 0) return;
+        console.log("🔍 Starting resource lookup for ID:", id);
 
-        console.log("Loaded data:", data);
-        console.log("Current ID from URL:", id);
+        const resourcesArray = await fetchAllPages(
+          "https://api.bevoguard.me/resources"
+        );
 
-        // Normalize numeric IDs (e.g., "1" → "res_001")
-        let normalizedId = id;
-        if (!id.startsWith("res_")) {
-          const num = parseInt(id, 10);
-          normalizedId = `res_${num.toString().padStart(3, "0")}`;
-        }
+        const numericId = parseInt(id, 10);
+        console.log("Converted numeric ID:", numericId);
 
-        console.log("Normalized ID:", normalizedId);
+        const match = resourcesArray.find((r) => r.id === numericId);
 
-        const mainResource = data.find((r) => r.id === normalizedId);
-        if (!mainResource) {
-          console.warn("No matching resource found for:", normalizedId);
+        if (!match) {
+          console.warn("⚠️ No matching resource found:", numericId);
+          setResource(null);
           return;
         }
 
-        // --- Strict Filtering Logic ---
-        // 1️⃣ Same source only
-        let related = data.filter(
-          (r) => r.id !== mainResource.id && r.source === mainResource.source
-        );
-
-        // 2️⃣ If no same-source found, fallback to strong keyword match
-        if (related.length === 0) {
-          const titleWords = (mainResource.title || "")
-            .toLowerCase()
-            .split(/\W+/)
-            .filter(
-              (w) =>
-                w.length > 3 &&
-                !["report", "safety", "update", "disaster", "fire"].includes(w)
-            );
-
-          // Require at least *two* overlapping words to count as "related"
-          related = data.filter((r) => {
-            if (r.id === mainResource.id) return false;
-            const rWords = (r.title || "").toLowerCase().split(/\W+/);
-            const overlap = titleWords.filter((w) => rWords.includes(w));
-            return overlap.length >= 2;
-          });
-        }
-
-        console.log("✅ Related resources:", related);
-        setResources(related);
+        console.log("✅ MATCH FOUND:", match);
+        setResource(match);
       } catch (err) {
-        console.error("Error loading related resources:", err);
+        console.error("❌ Error loading resources:", err);
       }
     }
 
-    loadResources();
+    loadResource();
   }, [id]);
+
+  if (!resource) {
+    return (
+      <div className="container mt-4">
+        <h4>Resource Media</h4>
+        <p style={{ color: "#888", fontStyle: "italic" }}>
+          Resource not found.
+        </p>
+      </div>
+    );
+  }
+
+  // Build preview + QR
+  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?data=${encodeURIComponent(
+    resource.link
+  )}&size=180x180`;
+
+  const snapshotApi = `https://api.microlink.io?url=${encodeURIComponent(
+    resource.link
+  )}&screenshot=true&meta=false&embed=screenshot.url`;
+
+  // Extract 2-sentence summary
+  const desc = resource.description || "";
+  const summary =
+    desc
+      .split(".")
+      .filter((s) => s.trim().length > 3)
+      .slice(0, 2)
+      .join(". ") + ".";
 
   return (
     <div className="container mt-4">
-      <h4>📰 Resource Media (Article Snapshots + QR Codes)</h4>
-      <p>
-        Each resource below includes a link preview generated automatically
-        from its source URL, along with a QR code for mobile access.
-      </p>
+      <h4>📄 Resource Media (Snapshot + QR Code)</h4>
 
-      <div className="row">
-        {resources.length === 0 && (
-          <p style={{ color: "#888", fontStyle: "italic" }}>
-            No related media found for this resource.
-          </p>
-        )}
+      <div
+        style={{
+          border: "1px solid #ccc",
+          padding: "1rem",
+          borderRadius: "12px",
+          maxWidth: "700px",
+          margin: "1rem auto",
+          background: "white",
+        }}
+      >
+        <h5 style={{ textAlign: "center", fontWeight: 600 }}>
+          {resource.title}
+        </h5>
 
-        {resources.map((r, i) => {
-          const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?data=${encodeURIComponent(
-            r.url
-          )}&size=150x150`;
+        <p style={{ textAlign: "center", fontSize: "0.9rem", color: "#666" }}>
+          {resource.source} —{" "}
+          {resource.published
+            ? new Date(resource.published).toLocaleDateString()
+            : "Unknown date"}
+        </p>
 
-          const previewImg = `https://api.microlink.io?url=${encodeURIComponent(
-            r.url
-          )}&screenshot=true&meta=false&embed=screenshot.url`;
+        {/* 🔹 Two-sentence summary */}
+        <p style={{ fontSize: "0.95rem", lineHeight: "1.4" }}>{summary}</p>
 
-          return (
-            <div key={i} className="col-md-6 mb-4">
-              <div
-                style={{
-                  border: "1px solid #ddd",
-                  borderRadius: "10px",
-                  padding: "1rem",
-                  boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
-                  backgroundColor: "#fff",
-                }}
-              >
-                <h6 style={{ fontWeight: "600", textAlign: "center" }}>
-                  {r.title.length > 80
-                    ? r.title.substring(0, 80) + "..."
-                    : r.title}
-                </h6>
+        {/* 🔹 Snapshot */}
+        <img
+          src={snapshotApi}
+          alt="snapshot"
+          style={{
+            width: "100%",
+            height: "250px",
+            objectFit: "cover",
+            borderRadius: "8px",
+            marginBottom: "1rem",
+          }}
+        />
 
-                <p style={{ fontSize: "0.85rem", color: "#666" }}>
-                  {r.source} —{" "}
-                  {r.published
-                    ? new Date(r.published).toLocaleDateString()
-                    : "N/A"}
-                </p>
+        {/* 🔹 QR Code */}
+        <img
+          src={qrUrl}
+          alt="QR"
+          style={{
+            width: "140px",
+            height: "140px",
+            display: "block",
+            margin: "0 auto",
+            marginBottom: "1rem",
+            borderRadius: "8px",
+          }}
+        />
 
-                <img
-                  src={previewImg}
-                  alt={`Preview for ${r.title}`}
-                  style={{
-                    width: "100%",
-                    height: "200px",
-                    objectFit: "cover",
-                    borderRadius: "8px",
-                    marginBottom: "0.8rem",
-                  }}
-                  onError={(e) => {
-                    e.target.style.display = "none";
-                  }}
-                />
-
-                {/* 🔳 QR Code */}
-                <img
-                  src={qrUrl}
-                  alt={`QR for ${r.title}`}
-                  style={{
-                    width: "120px",
-                    height: "120px",
-                    margin: "0.5rem auto",
-                    display: "block",
-                    borderRadius: "6px",
-                    boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
-                  }}
-                />
-
-                <a
-                  href={r.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    fontSize: "0.9rem",
-                    fontWeight: "500",
-                    color: "#0d6efd",
-                    textDecoration: "none",
-                    display: "block",
-                    textAlign: "center",
-                    marginTop: "0.3rem",
-                  }}
-                >
-                  🔗 View Full Article
-                </a>
-              </div>
-            </div>
-          );
-        })}
+        <a
+          href={resource.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            display: "block",
+            textAlign: "center",
+            fontSize: "1rem",
+            fontWeight: 500,
+            color: "#0d6efd",
+            textDecoration: "none",
+          }}
+        >
+          🔗 View Full Article
+        </a>
       </div>
     </div>
   );
 }
-
-export default ResourcesMedia;

@@ -76,11 +76,11 @@ frontend-selenium-tests:
   before_script:
     - apt-get update && apt-get install -y wget unzip
     # Hard-coded Google Chrome version 142.0.7444.175
-    - wget -q -O google-chrome.deb \
+    - wget -O google-chrome.deb \
         https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_142.0.7444.175-1_amd64.deb
     - apt-get install -y ./google-chrome.deb
     # Hard-coded ChromeDriver version 114.0.5735.90 (known compatible)
-    - wget -q -O chromedriver.zip \
+    - wget -O chromedriver.zip \
         https://chromedriver.storage.googleapis.com/114.0.5735.90/chromedriver_linux64.zip
     - unzip -o chromedriver.zip -d /usr/local/bin/
     - chmod +x /usr/local/bin/chromedriver

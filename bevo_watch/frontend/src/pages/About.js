@@ -314,169 +314,70 @@ function About() {
       <h4>Data Sources</h4>
       <ul>
         <li>
-          Austin City Data
+          University Campus Recent Police Logs
           <ul>
             <li>
               <a
-                href="https://data.austintexas.gov/"
+                href="https://police.utexas.edu/reports/daily-crime-log"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                https://data.austintexas.gov/
+                https://police.utexas.edu/reports/daily-crime-log
               </a>
             </li>
             <li>
-              Public dataset of incidents, traffic, and safety data in Austin.
-            </li>
-            <li>
-              Plan for Phase II:
-              <ul>
-                <li>
-                  Use the Socrata Open Data API (SoQL queries) to pull JSON data
-                  on incidents and traffic.
-                </li>
-                <li>
-                  Filter by date and location to limit results to recent,
-                  relevant events.
-                </li>
-                <li>
-                  Store in our database with attributes mapped to the{" "}
-                  <strong>Events</strong> and <strong>Locations</strong> models.
-                </li>
-              </ul>
+              Provides up-to-date reports of recent crimes and incidents occurring on or near the University of Texas at Austin campus.
             </li>
           </ul>
         </li>
 
         <li>
-          SpotCrime API
+          Open-Meteo Archive Weather API (RESTful)
           <ul>
             <li>
               <a
-                href="https://spotcrime.com/"
+                href="https://archive-api.open-meteo.com/v1/archive"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                https://spotcrime.com/
+                https://archive-api.open-meteo.com/v1/archive
               </a>
             </li>
             <li>
-              Provides crime incident data such as thefts, assaults, and
-              vandalism.
-            </li>
-            <li>
-              Plan for Phase II:
-              <ul>
-                <li>
-                  Call the SpotCrime REST endpoint with bounding box (lat/long)
-                  parameters to get JSON crime data.
-                </li>
-                <li>
-                  Extract fields like type of crime, timestamp, and location
-                  coordinates.
-                </li>
-                <li>
-                  Normalize this data and merge with Austin City Data to avoid
-                  duplicates.
-                </li>
-              </ul>
+              Provides the weather at a specific location
             </li>
           </ul>
         </li>
 
         <li>
-          Google Maps API
+          NewsData.io (RESTful)
           <ul>
             <li>
               <a
-                href="https://developers.google.com/maps/documentation/javascript/trafficlayer"
+                href="https://newsdata.io/api/1/news"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                https://developers.google.com/maps/documentation/javascript/trafficlayer
+                https://newsdata.io/api/1/news
               </a>
             </li>
             <li>
-              Used for displaying maps, traffic layers, and converting between
-              addresses and coordinates.
-            </li>
-            <li>
-              Plan for Phase II:
-              <ul>
-                <li>Use the Geocoding API to map addresses to coordinates.</li>
-                <li>
-                  Use the Traffic Layer and Maps JavaScript API to visualize
-                  event locations on an interactive map.
-                </li>
-                <li>
-                  Only store metadata (coordinates, traffic conditions), not
-                  full map tiles.
-                </li>
-              </ul>
+              Delivers structured news articles from worldwide sources, allowing queries by keyword, topic, location, and date to retrieve relevant real-time or historical news.
             </li>
           </ul>
         </li>
 
         <li>
-          National Weather Service API
+          MapTiler Geocoding API
           <ul>
-            <li>
-              <a
-                href="https://www.weather.gov"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                https://www.weather.gov
-              </a>
-            </li>
-            <li>Provides real-time alerts for weather-related hazards.</li>
-            <li>
-              Plan for Phase II:
-              <ul>
-                <li>Query the Alerts endpoint for Texas regions.</li>
-                <li>
-                  Parse JSON alert data (hazard type, severity, start/end times,
-                  affected counties).
-                </li>
-                <li>
-                  Link weather events to locations and connect to relevant
-                  resources (e.g. hurricane preparedness).
-                </li>
-              </ul>
-            </li>
+            <li>Converts location names and addresses into geographic coordinates used for mapping, heatmaps, and satellite views.</li>
           </ul>
         </li>
 
         <li>
-          FEMA Preparedness Guides
+          MapTiler Maps / Satellite Tiles API
           <ul>
-            <li>
-              <a
-                href="https://www.ready.gov"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                https://www.ready.gov
-              </a>
-            </li>
-            <li>Curated safety and emergency preparedness resources.</li>
-            <li>
-              Plan for Phase II:
-              <ul>
-                <li>
-                  Curate content by scraping HTML and/or linking directly to
-                  FEMA’s published guides.
-                </li>
-                <li>
-                  Extract metadata (title, type, last updated) for the{" "}
-                  <strong>Resources</strong> model.
-                </li>
-                <li>
-                  Store URLs or PDFs instead of raw scraping to preserve
-                  accuracy and accessibility.
-                </li>
-              </ul>
-            </li>
+            <li>Provides satellite imagery and map tiles used to display interactive maps and event-specific satellite views.</li>
           </ul>
         </li>
       </ul>

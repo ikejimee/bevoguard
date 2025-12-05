@@ -257,8 +257,13 @@ function LocationDetail() {
   }
 
   const neighborhoods = [
-    ...new Set(allLocations.map((loc) => toNeighborhoodName(loc.name))),
+    ...new Set(
+      allLocations
+        .map((loc) => toNeighborhoodName(loc.name))
+        .filter((n) => n && n.length > 1)
+    ),
   ];
+  
 
   const risks = Array.isArray(location.risk)
     ? location.risk
@@ -448,6 +453,7 @@ function LocationDetail() {
 
           <select
             className="form-select mb-3"
+            value={selectedNeighborhood || ""}
             onChange={(e) => setSelectedNeighborhood(e.target.value)}
           >
             <option value="">Select a neighborhood…</option>

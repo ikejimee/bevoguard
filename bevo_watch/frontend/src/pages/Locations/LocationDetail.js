@@ -241,10 +241,13 @@ function LocationDetail() {
 
   function getIncidentsFor(name) {
     const hood = toNeighborhoodName(name);
-    return allEvents.filter((ev) =>
-      toNeighborhoodName(ev.location).includes(hood)
+  
+    return allEvents.filter(ev =>
+      toNeighborhoodName(ev.location_raw || ev.location || "")
+        .includes(hood)
     );
   }
+  
 
   function getTopCrimeType(incidents) {
     const freq = {};

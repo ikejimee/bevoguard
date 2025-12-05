@@ -163,21 +163,21 @@ function LocationDetail() {
   useEffect(() => {
     async function loadCompare() {
       try {
-        const locRes = await fetch(
-          process.env.PUBLIC_URL + "/data/locations1.json"
-        );
-        setAllLocations(await locRes.json());
-
-        const evtRes = await fetch(
-          process.env.PUBLIC_URL + "/data/events1.json"
-        );
-        setAllEvents(await evtRes.json());
+        const locRes = await fetch("https://api.bevoguard.me/locations?per_page=500");
+        const locJson = await locRes.json();
+        setAllLocations(locJson.items || locJson.data || []);
+  
+        const evtRes = await fetch("https://api.bevoguard.me/events?per_page=500");
+        const evtJson = await evtRes.json();
+        setAllEvents(evtJson.items || evtJson.data || []);
       } catch (err) {
         console.error("Compare load failed:", err);
       }
     }
+  
     loadCompare();
   }, []);
+  
 
   useEffect(() => {
     async function fetchData() {

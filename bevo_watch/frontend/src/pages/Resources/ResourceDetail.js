@@ -160,9 +160,6 @@ function ResourceDetail() {
           <div key={loc.id} className="card mb-3 shadow-sm">
             <div className="card-body">
               <h5 className="mb-1">{loc.name}</h5>
-              <p className="text-muted mb-2">
-                {loc.address || "No address available"}
-              </p>
 
               <Link
                 to={`/locations/${loc.id}`}

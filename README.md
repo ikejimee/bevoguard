@@ -23,35 +23,19 @@ Residents can use BevoGuard to:
 BevoGuard promotes civic awareness by making Austin city data transparent, interpretable, and useful, helping underserved groups feel safer, informed, and more confident navigating unfamiliar environments.
 
 ## Data sources 
-- Austin City Data
-  - https://data.austintexas.gov/
-  - Public dataset of incidents, traffic, and safety data in Austin.
-  - Plan for Phase II:
-    - Use the Socrata Open Data API (SoQL queries) to pull JSON data on incidents and traffic. 
-    - Filter by date and location to limit results to recent, relevant events.
-    - Store in our database with attributes mapped to the Events and Locations models.
-- Google Maps API
-  - https://developers.google.com/maps/documentation/javascript/trafficlayer
-  - Used for displaying maps, traffic layers, and converting between addresses and coordinates.
-  - Plan for Phase II:
-    - Use the Geocoding API to map addresses to coordinates.
-    - Use the Traffic Layer and Maps JavaScript API to visualize event locations on an interactive map.
-    - Only store metadata (coordinates, traffic conditions), not full map tiles.
-- National Weather Service API
-  - https://www.weather.gov
-  - Provides real-time alerts for weather-related hazards.
-  - Plan for Phase II:
-    - Query the Alerts endpoint for Texas regions.
-    - Parse JSON alert data (hazard type, severity, start/end times, affected counties).
-    - Link weather events to locations and connect to relevant Resources (e.g. hurricane preparedness).
-- FEMA Preparedness Guides
-  - https://www.ready.gov
-  - Curated safety and emergency preparedness resources.
-  - Plan for Phase II:
-    - Curate content by scraping HTML and/or linking directly to FEMA’s published guides.
-    - Extract metadata (title, type, last updated) for the Resources model.
-    - Store URLs or PDFs instead of raw scraping to preserve accuracy and accessibility.
-
+- University Campus Recent Police Logs
+  - https://police.utexas.edu/reports/daily-crime-log
+  - Provides up-to-date reports of recent crimes and incidents occurring on or near the University of Texas at Austin campus.
+- Open-Meteo Archive Weather API (RESTful)
+  - https://archive-api.open-meteo.com/v1/archive
+  - Provides the weather at a specific location
+- NewsData.io (RESTful)
+  - https://newsdata.io/api/1/news
+  - Delivers structured news articles from worldwide sources, allowing queries by keyword, topic, location, and date to retrieve relevant real-time or historical news.
+- MapTiler Geocoding API
+  - Converts location names and addresses into geographic coordinates used for mapping, heatmaps, and satellite views.
+- MapTiler Maps / Satellite Tiles API
+  - Provides satellite imagery and map tiles used to display interactive maps and event-specific satellite views.
 ## Model Pages
 - Locations (Austin neighbourhoods and streets)
 - Events (city-reported incidents such as crime, traffic, or weather-related alerts)
@@ -59,7 +43,7 @@ BevoGuard promotes civic awareness by making Austin city data transparent, inter
 
 ## Number of instances of each model
 - Location: ~400 instances
-- Events: ~6000 instances
+- Events: ~900 instances
 - Resources: ~100 instances
 
 ## Five Attributes per Model

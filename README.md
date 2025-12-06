@@ -178,7 +178,8 @@ BevoGuard promotes civic awareness by making Austin city data transparent, inter
 
 ### Project leaders (one per phase, pick and describe responsibilities)
 - Seher
-- 
+- Implemented searching in backend, deployed new frontend on Amplify, deployed new backend to EC2, created uml diagram, worked on fixing relationships between models, and added tests for search implementation.
+
 
 ### Link to GitLab pipelines
 - https://gitlab.com/gautham.saravanan-cs373/cs373-bevoguard/-/pipelines
